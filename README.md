@@ -1,0 +1,96 @@
+# Pixhawk 6X Reference
+
+**Status: REFERENCE COMPILED from public official sources on 2026-12-25. Not yet checked against HawkWorks hardware.** The exact Pixhawk 6X variant, module revision, baseboard and firmware used on HW-610 / HW-620 / HW-630 are **TBC**.
+
+This repository is the shared reference for designing a **custom carrier for the Pixhawk 6X**. It collects, in one place, what the Pixhawk standards and Holybro's official documentation say about:
+
+- the **Pixhawk 6X module** (Holybro, FMUv6X): variants, revisions, sensors, ratings;
+- the **Pixhawk Autopilot Bus (PAB)**: the 100-pin + 50-pin board-to-board interface a carrier has to provide, with full X1/X2 pinouts and mechanical placement;
+- the **baseboard blocks** a PAB carrier needs: power inputs and power-path selector, current-limited 5 V switches, baseboard ID, the IO/RC MCU, Ethernet PHY, CAN, debug and port connectors;
+- where to download **Holybro's official reference schematics and 3D CAD**, and the port pinouts of the stock Standard and Mini baseboards.
+
+It is a **reference, not a carrier design**. The unfinished HawkWorks carrier PCB is [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate); this repo is where the interface facts behind that design are gathered. Nothing here is fabrication-ready.
+
+## Read this first: the 6X is two boards
+
+The Pixhawk 6X is a **System-on-Module (SoM)** design. It is split into:
+
+1. the **FMU module** (STM32H7/H7 series MCU, sensors, vibration isolation, USB-C, microSD, metal case), and
+2. a **baseboard** that the module plugs into through two Hirose DF40 board-to-board connectors, **PAB X1 (100-pin, mandatory)** and **PAB X2 (50-pin, optional)**.
+
+Most of what an aircraft needs is on the **baseboard**, not in the module: the 5 V power path, the current-limited 5 V peripheral supplies, the baseboard ID, CAN transceivers, the Ethernet PHY, the 8 "MAIN OUT" PWM channels and their STM32F103 IO processor, and RC input decoding.
+
+So **"a custom carrier for the Pixhawk 6X" means designing a PAB baseboard** (or a purely mechanical plate under a stock 6X + baseboard). Start with [`docs/carrier-design.md`](docs/carrier-design.md); the electrical contract is in [`docs/pab-interface.md`](docs/pab-interface.md).
+
+## Quick facts
+
+| Item | Value | Source |
+|---|---|---|
+| Autopilot standard | Pixhawk Autopilot **FMUv6X** (DS-012), built on the **Pixhawk Autopilot Bus** (DS-010) | DS-010, DS-012 |
+| Module PCB | **36.00 × 29.00 mm**, R2.30 corners, 4× Ø2.00 mm grounded mounting holes on a **31.40 × 24.40 mm** pattern (2.30 mm in from each edge) | DS-010 / DS-012 mechanical drawing; checked against Holybro 3D CAD |
+| Module with case | **38.8 × 31.8 × 14.6 mm**, 23 g (Holybro current specification) | Holybro docs |
+| Carrier-side receptacles | **X1:** Hirose `DF40HC(3.0)-100DS-0.4V(58)` · **X2:** Hirose `DF40HC(3.0)-50DS-0.4V(51)` | DS-010 |
+| Module-side plugs | **X1:** `DF40C-100DP-0.4V(51)` · **X2:** `DF40C-50DP-0.4V(51)` | DS-010 |
+| Mated board-to-board spacing | **3.00 mm** | DS-010 |
+| Main power input | `VDD_5V_IN` on X1 pins **49, 51, 53, 55**; max input **6 V** | DS-010 pinout; Holybro docs |
+| Normal supply ranges | POWER1/POWER2 **4.9–5.5 V**, USB **4.75–5.25 V**; servo rail `VDD_SERVO` **0–36 V** | Holybro / PX4 docs |
+| Port 5 V budget | TELEM1 + GPS2: **1.5 A** limiter; all other ports combined: **1.5 A** limiter | Holybro docs |
+| FMU PWM on PAB | `FMU_CH1`–`FMU_CH8` on X1, `FMU_CH9`–`FMU_CH12` on X2 (3.3 V logic) | DS-010 pinout |
+| IO ("MAIN OUT") PWM | 8 × `IO_CH1`–`IO_CH8` from a **baseboard** STM32F103 IO MCU — *not* part of the 6X module | Holybro reference schematic |
+| Baseboard ID | `HW_VER_SENSE` / `HW_VER_REV_DRIVE` (X1 pins 27 / 25); new baseboards must use the **EEPROM ID** scheme | DS-019 |
+
+## What is in this repository
+
+| Path | Contents |
+|---|---|
+| [`docs/pixhawk-6x.md`](docs/pixhawk-6x.md) | The 6X module: variants, revisions, sensors, ratings, serial-port map, source discrepancies |
+| [`docs/pab-interface.md`](docs/pab-interface.md) | PAB connectors, mechanical placement (carrier top view), full X1/X2 pinouts, PCB layout rules, power and baseboard-ID rules |
+| [`docs/carrier-design.md`](docs/carrier-design.md) | What a custom carrier involves: block list, IO MCU question, official reference files, checklist |
+| [`docs/baseboard-pinouts.md`](docs/baseboard-pinouts.md) | Port pinouts of Holybro's stock Standard Baseboard v2 and Mini Baseboard, for port-level planning |
+| [`docs/open-questions.md`](docs/open-questions.md) | What must be confirmed before committing to a carrier design |
+| [`docs/provenance.md`](docs/provenance.md) | Every source, its version/date, and how reliable it is |
+| [`docs/decisions/`](docs/decisions/) | Why this repository exists and how it is scoped (ADR 0001) |
+| [`docs/images/pab_carrier_top_view.png`](docs/images/pab_carrier_top_view.png) | Carrier-top-view placement diagram of the module footprint and PAB connectors |
+| [`reference/`](reference/) | Machine-readable X1/X2 pinout CSVs and module geometry JSON |
+| [`tools/`](tools/) | Diagram generator and a consistency checker for the reference data |
+| [`CHANGELOG.md`](CHANGELOG.md) | Version history |
+
+## Official sources (download these)
+
+These are the authoritative documents. They are **linked, not copied** into this repo.
+
+- **Pixhawk Standards** — <https://github.com/pixhawk/Pixhawk-Standards>
+  - DS-010 *Pixhawk Autopilot Bus Standard* v0.7.0 (PAB connectors, pinouts, mechanical, design examples)
+  - DS-012 *Pixhawk Autopilot v6X Standard* v0.4.0 (FMUv6X)
+  - DS-009 *Pixhawk Connector Standard* (JST-GH external ports, debug ports)
+  - DS-019 *Pixhawk versions and revisions* (HW_VER/HW_REV resistor and EEPROM ID scheme)
+- **Holybro Pixhawk 6X documentation** — <https://docs.holybro.com/autopilot/pixhawk-6x>
+  - [Overview](https://docs.holybro.com/autopilot/pixhawk-6x/overview), [Technical Specification](https://docs.holybro.com/autopilot/pixhawk-6x/technical-specification), [Dimensions](https://docs.holybro.com/autopilot/pixhawk-6x/dimensions)
+  - **[Download page](https://docs.holybro.com/autopilot/pixhawk-6x/download)** — module CAD files
+- **Holybro baseboard reference & downloads** — <https://docs.holybro.com/autopilot/pixhawk-baseboards/download>
+  - `PAB-BASE-V2.pdf` — PAB-BASE RC14 reference schematic, sheets 1–11 (the Standard Baseboard v2 full schematic)
+  - `BASE-MINI-RC04.pdf` — Mini Baseboard reference schematic
+  - `Pixhawk-FC-Module-REV8.stp`, `pixhawk6x-REV8-basev2-A-rc08.stp`, and other 3D STEP files
+  - Port pinouts: [Baseboard v2 ports](https://docs.holybro.com/autopilot/pixhawk-baseboards/pixhawk-baseboard-v2-ports), [Mini Baseboard ports](https://docs.holybro.com/autopilot/pixhawk-baseboards/pixhawk-mini-baseboard-ports), [Baseboard changelog](https://docs.holybro.com/autopilot/pixhawk-baseboards/baseboard-changelog)
+- **PX4 Guide** — [Holybro Pixhawk 6X](https://docs.px4.io/main/en/flight_controller/pixhawk6x.html), [Pixhawk Autopilot Bus & Carriers](https://docs.px4.io/main/en/flight_controller/pixhawk_autopilot_bus.html)
+
+Full citations and access dates are in [`docs/provenance.md`](docs/provenance.md).
+
+## Related HawkWorks repositories
+
+- [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate) — the unfinished KiCad Pixhawk 6X carrier / avionics plate PCB (currently a recovery stub; design files not yet recovered)
+- [`avionics-standards`](https://github.com/viterbo-hawkworks/avionics-standards) — the recovered third-year payload and avionics plate geometry the carrier has to fit on
+- [`hw-610`](https://github.com/viterbo-hawkworks/hw-610), [`hw-620`](https://github.com/viterbo-hawkworks/hw-620), [`hw-630`](https://github.com/viterbo-hawkworks/hw-630) — the aircraft that used the Pixhawk 6X
+- [HawkWorks Handbook](https://github.com/viterbo-hawkworks/hawkworks-handbook) — program context, naming, custody
+
+## How to use this reference
+
+1. Read [`docs/carrier-design.md`](docs/carrier-design.md) to understand what a carrier must contain and which decisions come first.
+2. Treat [`docs/pab-interface.md`](docs/pab-interface.md), [`reference/pab_x1_pinout.csv`](reference/pab_x1_pinout.csv) and [`reference/pab_x2_pinout.csv`](reference/pab_x2_pinout.csv) as the pin-level contract.
+3. Download the official `PAB-BASE-V2.pdf` schematic and the 3D STEP files from the Holybro links above; the reference schematic is the worked example for almost every baseboard block.
+4. Check [`docs/open-questions.md`](docs/open-questions.md) before choosing a variant, a connector footprint or firmware.
+5. **Verify against a physical 6X module and the actual HawkWorks hardware before releasing any board.** Nothing here has been bench-checked yet.
+
+## Licensing and trademarks
+
+No license has been chosen for this repository yet, consistent with the rest of the Viterbo HawkWorks organization until Viterbo and contributors decide. The Pixhawk Standards, Holybro documents, CAD files and trademarks belong to their respective owners; this repo only summarizes publicly documented facts, links to the originals, and records its own diagrams and transcriptions. Pixhawk is a registered trademark of the Pixhawk Special Interest Group / Dronecode Foundation; Holybro is a trademark of Holybro. This repository is not affiliated with or endorsed by Holybro, the Pixhawk SIG or Dronecode.

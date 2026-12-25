@@ -1,0 +1,76 @@
+{
+  "frame": {
+    "description": "Carrier top view: looking down on the carrier component side with the Pixhawk 6X module seated and its microSD card slot on the left. Origin at the centre of the module PCB.",
+    "x": "right",
+    "y": "up",
+    "units": "mm"
+  },
+  "module_pcb": {
+    "width": 36.0,
+    "height": 29.0,
+    "corner_radius": 2.3
+  },
+  "case_envelope": {
+    "width": 38.8,
+    "height": 31.8,
+    "note": "DS-010/DS-012 maximum outer case footprint; Holybro current module height 14.6 mm (not used in the 2D diagram)"
+  },
+  "module_height": 14.6,
+  "board_to_board_spacing": 3.0,
+  "mounting_holes": {
+    "count": 4,
+    "drill": 2.0,
+    "pad_diameter": 3.6,
+    "grounded": true,
+    "pattern_x": 31.4,
+    "pattern_y": 24.4,
+    "edge_inset": 2.3,
+    "positions": [
+      [-15.7, 12.2],
+      [15.7, 12.2],
+      [-15.7, -12.2],
+      [15.7, -12.2]
+    ]
+  },
+  "connectors": {
+    "X1": {
+      "role": "PAB X1, mandatory main bus, 100-pin",
+      "pins": 100,
+      "carrier_receptacle": "Hirose DF40HC(3.0)-100DS-0.4V(58)",
+      "module_plug": "Hirose DF40C-100DP-0.4V(51)",
+      "centre": [10.9, 0.0],
+      "from_pcb_left_edge": 28.9,
+      "from_pcb_right_edge": 7.1,
+      "length_a_carrier_receptacle": 22.6,
+      "length_b": 19.6,
+      "width_indicative": 3.38,
+      "long_axis": "y",
+      "pin1_end": "-y",
+      "odd_pin_column": "+x",
+      "note": "Odd pins 1..99 run up the +x (right) column from pin 1 at the bottom; even pins 2..100 run up the -x (left) column. Pin 1 is bottom-right."
+    },
+    "X2": {
+      "role": "PAB X2, optional advanced bus, 50-pin",
+      "pins": 50,
+      "carrier_receptacle": "Hirose DF40HC(3.0)-50DS-0.4V(51)",
+      "module_plug": "Hirose DF40C-50DP-0.4V(51)",
+      "centre": [-15.0, 0.0],
+      "from_pcb_left_edge": 3.0,
+      "from_pcb_right_edge": 33.0,
+      "length_a_carrier_receptacle": 12.6,
+      "length_b": 9.6,
+      "width_indicative": 3.38,
+      "long_axis": "y",
+      "pin1_end": "-y",
+      "odd_pin_column": "+x",
+      "note": "Odd pins 1..49 run up the +x (right) column from pin 1 at the bottom; even pins 2..50 run up the -x (left) column. Pin 1 is bottom-right."
+    }
+  },
+  "connector_centre_spacing": 25.9,
+  "orientation_note": "DS-010 p.11 and DS-012 p.9 draw the module BOTTOM view, which is mirrored left-to-right relative to this carrier top view. The x positions here were checked against the official Holybro assembly pixhawk6x-REV8-basev2-A-rc08.stp. Pin-1 end and odd/even column are derived by mirroring the bottom-view figure and have not been checked on physical hardware.",
+  "sources": [
+    "DS-010 Pixhawk Autopilot Bus Standard v0.7.0, pp. 7-12",
+    "DS-012 Pixhawk Autopilot v6X Standard v0.4.0, pp. 8-9",
+    "Holybro pixhawk6x-REV8-basev2-A-rc08.stp (connector x positions)"
+  ]
+}
