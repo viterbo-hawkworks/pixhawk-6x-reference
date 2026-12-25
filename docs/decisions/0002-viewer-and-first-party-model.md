@@ -1,7 +1,7 @@
 # 0002 — Add a HawkWorks-branded 3D viewer with first-party models; do not redistribute Holybro CAD
 
 - **Date:** 2026-12-25
-- **Status:** Accepted
+- **Status:** Superseded by [ADR 0003](0003-official-cad-and-shared-viewer.md) (2026-12-25) — kept for history
 - **Deciders:** Jon Fortney (HawkWorks alumnus, interim org custodian)
 
 ## Context
@@ -17,7 +17,7 @@ Findings from the rights review in [`../rights.md`](../rights.md):
 
 ## Decision
 
-1. **Build the viewer from first-party models only.** [`tools/generate_viewer_models.py`](../../tools/generate_viewer_models.py) generates a simplified Pixhawk 6X module envelope, PAB X1/X2 receptacles, a generic demo carrier PCB and a placement overlay from published dimensions. No Holybro STEP/PDF is read by the generator, committed, or converted to GLB.
+1. **Build the viewer from first-party models only.** `tools/generate_viewer_models.py` *(removed by ADR 0003; in git history)* generated a simplified Pixhawk 6X module envelope, PAB X1/X2 receptacles, a generic demo carrier PCB and a placement overlay from published dimensions. No Holybro STEP/PDF is read by the generator, committed, or converted to GLB.
 2. **Fork the viewer into this repository as `viewer/`** under **GPL-3.0-only**, with the upstream copyright headers, the GPL license text and a `NOTICE` recording the source commit and exact modifications. Replace the masthead and favicon with new HawkWorks marks; do not use FortneyMFG brand assets. Rename the schema id to `hawkworks.hardware-viewer/v1` so the manifest is not mistaken for an upstream FortneyMFG manifest.
 3. **Isolate the GPL component.** GPL-3.0-only applies to the viewer code in `viewer/` (and the viewer code embedded in the generated HTML). The GLB models, manifest content and docs remain first-party works under the organization's pending-license policy; they are not relicensed by the GPL. This is recorded in `viewer/NOTICE`, [`../rights.md`](../rights.md) and the README.
 4. **Publish via GitHub Pages** (Actions build from the in-repo viewer code, no dependency on FortneyMFG's reusable workflow) and keep a committed offline copy at `exports/pixhawk-6x-viewer.html`.

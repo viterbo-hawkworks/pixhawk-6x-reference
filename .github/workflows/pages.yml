@@ -1,5 +1,3 @@
-# Build the self-contained HawkWorks viewer from the in-repo viewer/ fork and deploy docs/ to GitHub Pages.
-# Viewer code is GPL-3.0-only (modified from FortneyMFG hardware-viewer; see viewer/NOTICE).
 name: Pages
 
 on:
@@ -12,49 +10,9 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: true
-
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-
-      - name: Validate viewer manifest
-        run: python viewer/build_viewer.py viewer.json --check
-
-      - name: Build self-contained viewer
-        run: python viewer/build_viewer.py viewer.json
-
-      - name: Check reference data and links
-        run: python tools/check_reference.py
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    permissions:
-      pages: write
-      id-token: write
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+  viewer:
+    uses: FortneyManufacturingLLC/hardware-viewer/.github/workflows/pages.yml@main
+    with:
+      viewer-config: viewer.json
+      artifact-path: docs

@@ -1,71 +1,87 @@
 # 3D viewer
 
-The live viewer is published with GitHub Pages:
+Live viewer (GitHub Pages): **<https://viterbo-hawkworks.github.io/pixhawk-6x-reference/>**
 
-**<https://viterbo-hawkworks.github.io/pixhawk-6x-reference/>**
+Offline copy: [`../exports/pixhawk-6x-viewer.html`](../exports/pixhawk-6x-viewer.html) (same file as [`index.html`](index.html); both embed the GLB and need no network once downloaded).
 
-A self-contained offline copy is in [`../exports/pixhawk-6x-viewer.html`](../exports/pixhawk-6x-viewer.html) (same file as [`index.html`](index.html); both embed the GLBs and need no network once downloaded).
+![HawkWorks Pixhawk 6X + PAB Baseboard viewer](images/viewer-hero.png)
 
-![HawkWorks Pixhawk 6X carrier reference viewer](images/viewer-hero.png)
-
-*Exploded state with the placement overlay switched on.*
+*Module exploded off the baseboard bay with the official Holybro CAD.*
 
 ## What it shows
 
-A simplified **first-party** 3D reference of the Holybro Pixhawk 6X module on a generic PAB carrier coupon. It is built for the carrier-design conversation, not for fabrication.
+The **official Holybro CAD** of the complete assembly: the **Pixhawk 6X module (REV8)** seated on the **Pixhawk Standard Baseboard v2A (RC08)**. Source file: `pixhawk6x-REV8-basev2-A-rc08.stp` from [Holybro's baseboard download page](https://docs.holybro.com/autopilot/pixhawk-baseboards/download). The viewer is hosted under **Viterbo HawkWorks** branding using the upstream FortneyMFG hardware-viewer with a manifest `brand` override (no fork — see [`rights.md`](rights.md)).
 
-| Layer | Node names | What it is |
+| Layer / item | GLB nodes | What it is in the official CAD |
 |---|---|---|
-| **Pixhawk 6X module** (lifts with the Explode slider) | `module_case`, `module_pcb`, `module_microsd`, `pab_x1_plug`, `pab_x2_plug` | Module envelope 38.8 × 31.8 × 14.6 mm (Holybro spec) with a 36.00 × 29.00 mm, R2.30 PCB; microSD slot indicator on the left flank; underside PAB plugs at X1 (+10.90, 0) and X2 (−15.00, 0) |
-| **Demo carrier PCB** — *not a real HawkWorks carrier* | `carrier_pcb` | 74 × 48 × 1.6 mm rounded coupon with four M3 corner holes; the module sits at its centre |
-| **PAB receptacles** | `pab_x1_receptacle`, `pab_x2_receptacle` | Hirose DF40 receptacle bodies: X1 100-pin 22.6 × 3.38 mm, X2 50-pin 12.6 × 3.38 mm, 3.00 mm tall; gold contact rows; **red dot = pin 1** at the bottom-right (+X, −Y) corner in carrier top view |
-| **Module standoffs** | `carrier_standoffs` | Four hexagonal brass standoffs on the 31.40 × 24.40 mm hole pattern reaching the 3.00 mm gap |
-| **Placement overlay** (reference, off by default) | `overlay_pcb_outline`, `overlay_case_envelope`, `overlay_holes` | Cyan = 36.00 × 29.00 mm PCB outline (R2.30); amber = 38.8 × 31.8 mm case envelope; white rings = 4× Ø2.00 mm holes |
+| **Pixhawk 6X module (REV8)** — *lifts with the Explode slider* | `pixhawk6x_module` → `module_case`, `module_pcb`, `module_pab_plugs`, `module_details` | Top, mid and base metal housings with four corner screws; the 36.00 × 29.00 mm module PCB; internal shields/boards, card sockets and small components; the underside PAB X1 (100-pin) and X2 (50-pin) DF40 plugs, highlighted **gold** |
+| **Baseboard housing** | `baseboard_case` | Top shell (forms the recessed PAB bay and the port cut-outs), bottom shell and front block of the Standard Baseboard v2A RC08 |
+| **Baseboard main PCB** | `baseboard_pcb` | The carrier PCB visible around the module bay |
+| **Ports + internal PCBA** | `baseboard_ports` | Connector/PCBA assembly and side bracket — one combined high-detail solid in the STEP; includes the PAB receptacle area and the external port connectors |
 
-Controls: orbit/zoom, `3/4 Top`, `3/4 Bottom`, `Top`, `Front`, `Side`, `Fit`, `Reset`, `PNG`, `Full`; **Explode module** slider (lifts the 6X module up to 26 mm); **Layers** popover for per-part visibility and Solo; click any part for the inspector card (dimensions and links back to the docs).
+Controls: orbit/zoom, `3/4 Top`, `3/4 Bottom`, `Top`, `Front`, `Side`, `Fit`, `Reset`, `PNG`, `Full`; **Explode module** slider (lifts the 6X up to 34 mm off the baseboard); **Layers** popover for per-part visibility and Solo; click any part for its inspector card with dimensions and links back to the docs.
 
-The **first frame** is the assembled stack; drag **Explode module** to 100 % and switch on the overlay (Layers → *Placement overlay*) for the view above.
+For the view in the hero image: drag **Explode module** to 100 % and press **Fit**. The first frame is the assembled 6X on its baseboard.
 
-## What it deliberately does not show
-
-- **No Holybro CAD.** No official STEP file is read by the generator and no official geometry is embedded. The shapes are simple prisms and rings authored from published dimensions. See [`rights.md`](rights.md) for why, and what to do if you want vendor-accurate CAD.
-- **No baseboard circuitry.** The power path, current-limited 5 V switches, IO MCU (STM32F103), Ethernet PHY, CAN transceivers, EEPROM, connectors etc. live on a PAB baseboard but are not modelled or drawn here — see [`carrier-design.md`](carrier-design.md).
-- **No real HawkWorks carrier.** The 74 × 48 mm carrier is a neutral coupon; the real carrier geometry (outline, mounting to the airframe and Avionics Plate) is a future design decision.
-- **No claim of dimensional accuracy beyond the cited facts.** Case shape, PCB thickness, connector body form, standoff size, microSD slot shape and the top-cap step are visual simplifications. The model is not for mechanical fit checks or fabrication.
-
-## How it is built
+## How the model was made
 
 | Path | Purpose |
 |---|---|
-| [`../tools/generate_viewer_models.py`](../tools/generate_viewer_models.py) | CadQuery + pygltflib generator for the three GLBs (geometry is fully parametric in the script; placement constants come from `reference/pab_module_geometry.json`) |
-| [`../models/pixhawk6x_module.glb`](../models/pixhawk6x_module.glb) | Module model, gLTF Y-up, metres |
-| [`../models/pab_reference_carrier.glb`](../models/pab_reference_carrier.glb) | Demo carrier, receptacles and standoffs |
-| [`../models/pab_placement_overlay.glb`](../models/pab_placement_overlay.glb) | Placement overlay rings |
-| [`../viewer.json`](../viewer.json) | Viewer manifest: page text, layer groups, explode settings, inspector cards, output paths |
-| [`../viewer/`](../viewer/README.md) | Modified GPL-3.0-only fork of the FortneyMFG hardware-viewer (HawkWorks masthead/favicon, flat layout, schema `hawkworks.hardware-viewer/v1`); see [`../viewer/NOTICE`](../viewer/NOTICE) |
-| [`../docs/index.html`](index.html), [`../exports/pixhawk-6x-viewer.html`](../exports/pixhawk-6x-viewer.html) | Built single-file viewer (embedded GLBs, CSS and JS) |
-| [`../.github/workflows/pages.yml`](../.github/workflows/pages.yml) | Builds the viewer on push and deploys `docs/` to GitHub Pages |
+| [`../tools/generate_official_viewer_model.py`](../tools/generate_official_viewer_model.py) | Reads the official STEP with XCAF, tessellates each solid, vertex-clusters solids with more than 3000 triangles (0.35 mm grid), assigns node groups and HawkWorks colours, and writes an indexed flat-shaded GLB (Y up, metres) |
+| [`../models/pixhawk6x_basev2a.glb`](../models/pixhawk6x_basev2a.glb) | The committed model: 5.35 MB, 88,449 triangles, 28 nodes (root → 2 groups → 7 named nodes → colour meshes) |
+| [`../viewer.json`](../viewer.json) | Manifest: `brand` override, page text, groups, explode settings, inspector cards, output paths |
+| [`../docs/index.html`](index.html), [`../exports/pixhawk-6x-viewer.html`](../exports/pixhawk-6x-viewer.html) | Built single-file viewer (7.3 MB; embeds GLB, CSS and JS) |
+| [`../docs/assets/hawkw-wordmark-white.svg`](assets/hawkw-wordmark-white.svg), [`../docs/assets/hawkw-favicon.svg`](assets/hawkw-favicon.svg) | HawkWorks masthead wordmark and favicon used through the manifest `brand` override |
+| [`../.github/workflows/pages.yml`](../.github/workflows/pages.yml) | Calls the shared `FortneyManufacturingLLC/hardware-viewer/.github/workflows/pages.yml@main` reusable workflow, which builds `viewer.json` and deploys `docs/` |
 
-Rebuild locally (from the repository root):
+Model generation facts:
+
+- **Source:** `pixhawk6x-REV8-basev2-A-rc08.stp`, SHA-256 `0610fa7762f88b5eb867647702c6a34bd2f6fe98ff04c158efb860ad077ac11c` (the revision published on Holybro's download page on 2026-12-25). The STEP file itself is **not committed** — only the converted GLB is.
+- **Geometry:** 6 baseboard solids + 125 module solids = 131 solids; 246,458 raw tessellation triangles reduced to **88,449** triangles by vertex clustering the heavy solids (≤ 0.35 mm grid). No vendor colours are available in the STEP; colours are HawkWorks' own palette (metal greys for housings, dark green for PCBs, gold for the PAB plugs, a neutral mix for small parts).
+- **Simplifications:** meshes are tessellated and clustered for web display; very small fillets, text, silk-screen, copper and internal structure below the clustering resolution are not represented. Treat the viewer as a visual/assembly reference, **not** as dimensional or fabrication data.
+
+Rebuild the GLB (optional — only needed if you change the generator):
 
 ```powershell
-# 1. Regenerate the GLBs after changing geometry (needs cadquery + pygltflib)
-python tools/generate_viewer_models.py
-
-# 2. Validate and rebuild the self-contained HTML
-python viewer/build_viewer.py viewer.json --check
-python viewer/build_viewer.py viewer.json
-
-# 3. Optional: re-check the reference data and links
-python tools/check_reference.py
+# 1. Download pixhawk6x-REV8-basev2-A-rc08.stp from
+#    https://docs.holybro.com/autopilot/pixhawk-baseboards/download
+# 2. Install CadQuery + pygltflib, then:
+python tools/generate_official_viewer_model.py --step "C:\path\to\pixhawk6x-REV8-basev2-A-rc08.stp"
 ```
 
-`viewer/build_viewer.py` reads relative paths from the repository root; GitHub Pages is set to deploy from **GitHub Actions** (Settings → Pages → Source: GitHub Actions), not from a branch folder.
+Rebuild the self-contained HTML after editing `viewer.json` or the GLB:
 
-## Viewer fork and licensing
+```powershell
+# from a sibling checkout of the shared viewer (or let GitHub Actions do it):
+python ..\hardware-viewer\tools\build_viewer.py viewer.json --check
+python ..\hardware-viewer\tools\build_viewer.py viewer.json
+python tools\check_reference.py
+```
 
-The viewer code in `viewer/` is a modified copy of [`FortneyManufacturingLLC/hardware-viewer`](https://github.com/FortneyManufacturingLLC/hardware-viewer) (commit `b9ab675`, 2026-12-23) under **GPL-3.0-only**. The FortneyMFG wordmark/icon/favicon were **not** copied; new HawkWorks marks are in `viewer/brand/`. The GLBs, manifest and docs are first-party works and are **not** relicensed by the GPL. The full reasoning and source checks are in [`rights.md`](rights.md).
+GitHub Pages is set to deploy from **GitHub Actions** (Settings → Pages → Source: GitHub Actions); every push to `main` runs the shared workflow.
 
-## Screenshot notes
+## Branding without a fork
 
-`docs/images/viewer-hero.png` was captured from the local built page with headless Chrome (1440 × 900 CSS px, 1.25× scale) after moving the Explode slider to 100 % and enabling the placement overlay. The attached state and the canvas are rendered by the viewer itself; the image is not a vendor drawing.
+The shared `FortneyManufacturingLLC/hardware-viewer` now supports a top-level manifest object:
+
+```json
+"brand": {
+  "wordmark": "docs/assets/hawkw-wordmark-white.svg",
+  "favicon": "docs/assets/hawkw-favicon.svg"
+}
+```
+
+Paths are relative to `viewer.json`; both files must be SVG (≤ 512 KB). Omitted fields keep the FortneyMFG defaults. This repo supplies only its own two small SVG marks — it does not copy or modify the viewer code, and its `.github/workflows/pages.yml` is the same three-line reuse pattern as the FortneyMFG design repos. The upstream feature was added on 2026-12-25 in commit `014feab` (see the upstream README, "Per-project branding").
+
+## What the viewer is not
+
+- **Not affiliated with or endorsed by Holybro.** "Pixhawk" and "Holybro" are used only to identify the hardware.
+- **Not a licensed vendor CAD distribution.** Holybro publishes the STEP without a license statement; this repo uses a converted GLB at the interim custodian's discretion and will remove it on request. See [`rights.md`](rights.md).
+- **Not a substitute for the official files.** Download `PAB-BASE-V2.pdf` and the STEP files from Holybro for design work.
+- **Not fabrication or fit-check data.** The RC08 baseboard assembly in this download may lag the currently shipping baseboard revision; check real hardware.
+
+## Licensing of the viewer files
+
+- Viewer code embedded in `docs/index.html` and `exports/pixhawk-6x-viewer.html`: **GPL-3.0-only**, unmodified from [`FortneyManufacturingLLC/hardware-viewer`](https://github.com/FortneyManufacturingLLC/hardware-viewer) (license text: [`../LICENSES/GPL-3.0-only.txt`](../LICENSES/GPL-3.0-only.txt)).
+- `models/pixhawk6x_basev2a.glb`: converted from Holybro's official STEP; not licensed to HawkWorks under an open license; used with the custodian's risk acceptance.
+- `viewer.json`, generator script, docs and HawkWorks marks: first-party; no license chosen yet under the organization's pending-license policy.
