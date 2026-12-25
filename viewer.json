@@ -1,0 +1,288 @@
+{
+  "schema": "hawkworks.hardware-viewer/v1",
+  "page": {
+    "title": "Pixhawk 6X Carrier Reference | HawkWorks",
+    "eyebrow": [
+      "Viterbo HawkWorks",
+      "Pixhawk 6X / PAB",
+      "First-party reference model"
+    ],
+    "kicker": "HAWKWORKS / PIXHAWK 6X",
+    "heading_html": "Pixhawk 6X <span>carrier reference</span>",
+    "lead_html": "A simplified <strong>first-party</strong> 3D reference of the Holybro Pixhawk 6X module seated on a demo Pixhawk Autopilot Bus (PAB) carrier. Use the <strong>Explode module</strong> slider to lift the 6X off its X1/X2 connectors, hide the module to inspect the receptacles, or switch on the placement overlay.",
+    "specs": [
+      { "label": "Module PCB", "value": "36.00 × 29.00 mm" },
+      { "label": "PAB link", "value": "X1 100 · X2 50 pin" },
+      { "label": "Mated gap", "value": "3.00 mm" },
+      { "label": "Mounting", "value": "4× Ø2.00 mm" }
+    ],
+    "hints": [
+      "Drag to orbit",
+      "Scroll to zoom",
+      "Click a part to inspect"
+    ],
+    "mark_html": "HawkWorks <span class=\"sep\">/</span> Viterbo University",
+    "note_html": "First-party <strong>simplified envelope geometry</strong> built from published dimensions (Pixhawk DS-010 v0.7.0, DS-012 v0.4.0 and Holybro specifications). It is <strong>not</strong> Holybro CAD and not fabrication-ready. Connector placement and pin 1 follow the carrier top view in <code>docs/pab-interface.md</code>; confirm on a physical module. Power path, IO MCU, Ethernet PHY and other baseboard circuitry are not shown.",
+    "labels": {
+      "count_noun": "parts visible",
+      "show_all": "Show all",
+      "hide_all": "Hide all"
+    }
+  },
+  "groups": [
+    {
+      "id": "module",
+      "title": "Pixhawk 6X module",
+      "badge": "envelope",
+      "items": [
+        {
+          "id": "pixhawk6x_module",
+          "label": "Pixhawk 6X module",
+          "tag": "first-party model",
+          "tag_style": "navy",
+          "meta": [
+            "38.8 × 31.8 × 14.6 mm envelope (Holybro) · 36.00 × 29.00 mm PCB · R2.30 corners",
+            "Sits 3.00 mm above the carrier on the PAB board-to-board link. Explode to expose the underside X1/X2 plugs."
+          ],
+          "glb": "models/pixhawk6x_module.glb",
+          "default": true,
+          "solo": true,
+          "explode": 1.0
+        }
+      ]
+    },
+    {
+      "id": "carrier",
+      "title": "Demo PAB carrier",
+      "badge": "footprint",
+      "items": [
+        {
+          "id": "carrier_pcb",
+          "label": "Demo carrier PCB",
+          "tag": "74 × 48 mm",
+          "tag_style": "silver",
+          "meta": [
+            "Reference coupon only — not a real HawkWorks carrier. 1.6 mm thick, rounded R2.5 corners, four M3 corner holes.",
+            "Use it to judge module overhang and connector access."
+          ],
+          "glb": "models/pab_reference_carrier.glb",
+          "node": "carrier_pcb",
+          "default": true,
+          "solo": false
+        },
+        {
+          "id": "pab_receptacles",
+          "label": "PAB X1 + X2 receptacles",
+          "tag": "DF40",
+          "tag_style": "navy",
+          "meta": [
+            "X1 100-pin Hirose DF40HC(3.0)-100DS-0.4V(58) · 22.6 mm long · centre 7.10 mm from the module PCB right edge",
+            "X2 50-pin Hirose DF40HC(3.0)-50DS-0.4V(51) · 12.6 mm long · centre 3.00 mm from the module PCB left edge",
+            "Red dot = pin 1 at the bottom-right (+X, −Y) corner in carrier top view"
+          ],
+          "dockline": "3.00 mm mated board-to-board spacing",
+          "glb": "models/pab_reference_carrier.glb",
+          "nodes": ["pab_x1_receptacle", "pab_x2_receptacle"],
+          "default": true,
+          "solo": true,
+          "solo_anchor": true
+        },
+        {
+          "id": "carrier_standoffs",
+          "label": "Module standoffs (4× M2)",
+          "tag": "3.00 mm",
+          "tag_style": "silver",
+          "meta": [
+            "Four grounded Ø2.00 mm module holes with 3.6 mm pads on a 31.40 × 24.40 mm pattern (2.30 mm from each PCB edge).",
+            "Brass standoffs reach the 3.00 mm gap; the overlay marks the hole axes."
+          ],
+          "glb": "models/pab_reference_carrier.glb",
+          "node": "carrier_standoffs",
+          "default": true,
+          "solo": false
+        }
+      ]
+    },
+    {
+      "id": "overlay",
+      "title": "Placement overlay",
+      "badge": "optional",
+      "kind": "reference",
+      "items": [
+        {
+          "id": "placement_overlay",
+          "label": "Footprint + case envelope",
+          "tag": "overlay",
+          "tag_style": "silver",
+          "meta": [
+            "Cyan: 36.00 × 29.00 mm module PCB outline (R2.30) · Amber: 38.8 × 31.8 mm maximum case envelope",
+            "White rings: 4× Ø2.00 mm holes on the 31.40 × 24.40 mm pattern",
+            "Reference only — switch on with the module hidden or exploded."
+          ],
+          "glb": "models/pab_placement_overlay.glb",
+          "default": false,
+          "solo": false
+        }
+      ]
+    }
+  ],
+  "explode": {
+    "enabled": true,
+    "max_mm": 26.0,
+    "label": "Explode module"
+  },
+  "camera": {
+    "fov": 32,
+    "default_view": "iso",
+    "zoom_min_m": 0.04,
+    "zoom_max_m": 0.7,
+    "padding": 1.1
+  },
+  "inspector": {
+    "module_case": {
+      "title": "Pixhawk 6X module — case envelope",
+      "subtitle": "First-party simplified envelope, not Holybro CAD",
+      "badge": "module",
+      "description": "The metal module sits over the 36.00 × 29.00 mm PCB. Envelope limit 38.8 × 31.8 mm from DS-010 / DS-012; Holybro quotes 14.6 mm overall height for the current module. The microSD slot is on the left flank, the same side as PAB X2 when viewed from above.",
+      "fields": [
+        { "label": "Envelope", "value": "38.8 × 31.8 × 14.6 mm (Holybro)" },
+        { "label": "Module PCB", "value": "36.00 × 29.00 mm, R2.30" },
+        { "label": "Mated gap", "value": "3.00 mm board-to-board" },
+        { "label": "Case limit", "value": "≤ 38.8 × 31.8 mm (DS-010)" }
+      ],
+      "link": { "label": "Module details", "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/pixhawk-6x.md" }
+    },
+    "module_pcb": {
+      "title": "Module PCB",
+      "subtitle": "36.00 × 29.00 mm, R2.30 corners",
+      "badge": "module",
+      "description": "The module's underside PCB sits 3.00 mm above the carrier top on the DF40 link. Its four Ø2.00 mm grounded mounting holes sit at (±15.70, ±12.20) mm from the PCB centre — 2.30 mm in from each edge.",
+      "fields": [
+        { "label": "Outline", "value": "36.00 × 29.00 mm, R2.30" },
+        { "label": "Mounting holes", "value": "4× Ø2.00 on 31.40 × 24.40 mm" },
+        { "label": "Holes", "value": "3.6 mm pads tied to GND" }
+      ],
+      "link": { "label": "Mechanical placement", "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/pab-interface.md#3-mechanical-placement-on-the-carrier" }
+    },
+    "module_microsd": {
+      "title": "microSD slot side",
+      "subtitle": "Orientation feature — left flank",
+      "badge": "module",
+      "description": "The microSD card slot is on the same side of the module as PAB X2. This viewer uses that side as the left edge of the carrier top view; X2 ends up on the left and X1 on the right.",
+      "fields": [
+        { "label": "Same side as", "value": "PAB X2 (50-pin)" },
+        { "label": "Carrier top view", "value": "X2 left · X1 right" }
+      ]
+    },
+    "pab_x1_plug": {
+      "title": "PAB X1 plug (module side)",
+      "subtitle": "Hirose DF40C-100DP-0.4V(51) — 100-pin",
+      "badge": "X1",
+      "description": "Module-side plug for the mandatory 100-pin main bus. Overall length 21.52 mm (DS-010 dimension A). In this simplified model it extends below the module PCB toward the carrier receptacle.",
+      "fields": [
+        { "label": "Part", "value": "DF40C-100DP-0.4V(51)" },
+        { "label": "Length A", "value": "21.52 mm" },
+        { "label": "Carrier centre", "value": "x = +10.90 mm, y = 0" }
+      ],
+      "link": { "label": "X1 pinout", "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/pab-interface.md#4-x1-pinout-100-pin-mandatory" }
+    },
+    "pab_x2_plug": {
+      "title": "PAB X2 plug (module side)",
+      "subtitle": "Hirose DF40C-50DP-0.4V(51) — 50-pin",
+      "badge": "X2",
+      "description": "Module-side plug for the optional advanced bus (Ethernet RMII, external SPI6, CAN3, FMU_CH9–CH12, GPIOs, spares). Overall length 11.52 mm (DS-010 dimension A).",
+      "fields": [
+        { "label": "Part", "value": "DF40C-50DP-0.4V(51)" },
+        { "label": "Length A", "value": "11.52 mm" },
+        { "label": "Carrier centre", "value": "x = −15.00 mm, y = 0" }
+      ],
+      "link": { "label": "X2 pinout", "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/pab-interface.md#5-x2-pinout-50-pin-optional" }
+    },
+    "carrier_pcb": {
+      "title": "Demo carrier PCB",
+      "subtitle": "Reference coupon only — not a HawkWorks carrier",
+      "badge": "carrier",
+      "description": "A generic 74 × 48 mm two-layer-style coupon that carries the PAB footprint. It exists only to give the viewer a carrier plane and context; the real HawkWorks carrier does not exist yet (see avionics-plate).",
+      "fields": [
+        { "label": "Size", "value": "74 × 48 × 1.6 mm, R2.5" },
+        { "label": "Corner holes", "value": "4× M3 (3.2 mm), visual only" },
+        { "label": "Module origin", "value": "carrier centre (0, 0)" }
+      ],
+      "link": { "label": "Carrier design notes", "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/carrier-design.md" }
+    },
+    "pab_x1_receptacle": {
+      "title": "PAB X1 receptacle (carrier side)",
+      "subtitle": "Hirose DF40HC(3.0)-100DS-0.4V(58) — 100-pin",
+      "badge": "X1",
+      "description": "Mandatory main-bus receptacle on the carrier. Body 22.6 × 3.38 mm (DS-010 dimension A), 3.00 mm high, centre 7.10 mm from the module PCB right edge (28.90 mm from the left). Pin 1 is the red dot at the bottom-right when viewed from above with the microSD slot on the left; odd pins run up the right-hand column.",
+      "fields": [
+        { "label": "Carrier part", "value": "DF40HC(3.0)-100DS-0.4V(58)" },
+        { "label": "Centre", "value": "x = +10.90 mm, y = 0" },
+        { "label": "Length A", "value": "22.6 mm" },
+        { "label": "Pin 1", "value": "bottom-right (+X, −Y)" }
+      ],
+      "link": { "label": "X1 pinout", "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/pab-interface.md#4-x1-pinout-100-pin-mandatory" }
+    },
+    "pab_x2_receptacle": {
+      "title": "PAB X2 receptacle (carrier side)",
+      "subtitle": "Hirose DF40HC(3.0)-50DS-0.4V(51) — 50-pin",
+      "badge": "X2",
+      "description": "Optional advanced-bus receptacle on the carrier. Body 12.6 × 3.38 mm (DS-010 dimension A), 3.00 mm high, centre 3.00 mm from the module PCB left edge. Pin 1 is the red dot at the bottom-right; odd pins run up the right-hand column.",
+      "fields": [
+        { "label": "Carrier part", "value": "DF40HC(3.0)-50DS-0.4V(51)" },
+        { "label": "Centre", "value": "x = −15.00 mm, y = 0" },
+        { "label": "Length A", "value": "12.6 mm" },
+        { "label": "Pin 1", "value": "bottom-right (+X, −Y)" }
+      ],
+      "link": { "label": "X2 pinout", "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/pab-interface.md#5-x2-pinout-50-pin-optional" }
+    },
+    "carrier_standoffs": {
+      "title": "Module standoffs",
+      "subtitle": "4× M2 metal standoffs, 3.00 mm high",
+      "badge": "mechanical",
+      "description": "Standoffs sit under the module's four grounded Ø2.00 mm holes at the corners of the 31.40 × 24.40 mm pattern. In the real design they provide the ground return from the module to the carrier; here they are visual layout markers.",
+      "fields": [
+        { "label": "Pattern", "value": "31.40 × 24.40 mm" },
+        { "label": "Positions", "value": "(±15.70, ±12.20) mm" },
+        { "label": "Height", "value": "3.00 mm to module PCB" }
+      ]
+    },
+    "overlay_pcb_outline": {
+      "title": "Overlay — module PCB outline",
+      "subtitle": "36.00 × 29.00 mm, R2.30 (cyan)",
+      "badge": "overlay",
+      "description": "Cyan ring showing where the module PCB sits relative to the carrier and the case envelope.",
+      "fields": [
+        { "label": "Outline", "value": "36.00 × 29.00 mm" },
+        { "label": "Corner radius", "value": "R2.30 mm" }
+      ]
+    },
+    "overlay_case_envelope": {
+      "title": "Overlay — case envelope",
+      "subtitle": "38.8 × 31.8 mm maximum (amber)",
+      "badge": "overlay",
+      "description": "Amber ring showing the DS-010 / DS-012 maximum case footprint. Keep this area clear above the carrier for the module body; the module overhangs its PCB by 1.4 mm on each side.",
+      "fields": [
+        { "label": "Envelope", "value": "38.8 × 31.8 mm" },
+        { "label": "Overhang", "value": "1.4 mm per side beyond PCB" }
+      ]
+    },
+    "overlay_holes": {
+      "title": "Overlay — mounting holes",
+      "subtitle": "4× Ø2.00 mm on a 31.40 × 24.40 mm pattern",
+      "badge": "overlay",
+      "description": "White rings mark the four grounded module mounting holes (3.6 mm pads) at (±15.70, ±12.20) mm from the module PCB centre — 2.30 mm in from each edge.",
+      "fields": [
+        { "label": "Drill", "value": "Ø2.00 mm" },
+        { "label": "Pad", "value": "3.6 mm, tied to GND" },
+        { "label": "Pattern", "value": "31.40 × 24.40 mm" }
+      ]
+    }
+  },
+  "build": {
+    "outputs": [
+      "docs/index.html",
+      "exports/pixhawk-6x-viewer.html"
+    ]
+  }
+}

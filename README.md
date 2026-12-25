@@ -11,6 +11,14 @@ This repository is the shared reference for designing a **custom carrier for the
 
 It is a **reference, not a carrier design**. The unfinished HawkWorks carrier PCB is [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate); this repo is where the interface facts behind that design are gathered. Nothing here is fabrication-ready.
 
+## 3D viewer
+
+[![HawkWorks Pixhawk 6X carrier reference viewer](docs/images/viewer-hero.png)](https://viterbo-hawkworks.github.io/pixhawk-6x-reference/)
+
+**[Open the live viewer →](https://viterbo-hawkworks.github.io/pixhawk-6x-reference/)** · self-contained offline copy: [`exports/pixhawk-6x-viewer.html`](exports/pixhawk-6x-viewer.html)
+
+Explode the module off its X1/X2 connectors, click parts for dimensions, or switch on the footprint / case-envelope overlay. The model is **first-party simplified geometry** built from published dimensions — **not Holybro CAD**. The viewer code is a HawkWorks-branded fork of the FortneyMFG `hardware-viewer` (GPL-3.0-only); the rights review explaining why we do **not** host Holybro's official STEP/schematic files and how the licensing works is in [`docs/rights.md`](docs/rights.md). Model and build notes: [`docs/viewer.md`](docs/viewer.md).
+
 ## Read this first: the 6X is two boards
 
 The Pixhawk 6X is a **System-on-Module (SoM)** design. It is split into:
@@ -47,12 +55,20 @@ So **"a custom carrier for the Pixhawk 6X" means designing a PAB baseboard** (or
 | [`docs/pab-interface.md`](docs/pab-interface.md) | PAB connectors, mechanical placement (carrier top view), full X1/X2 pinouts, PCB layout rules, power and baseboard-ID rules |
 | [`docs/carrier-design.md`](docs/carrier-design.md) | What a custom carrier involves: block list, IO MCU question, official reference files, checklist |
 | [`docs/baseboard-pinouts.md`](docs/baseboard-pinouts.md) | Port pinouts of Holybro's stock Standard Baseboard v2 and Mini Baseboard, for port-level planning |
+| [`docs/viewer.md`](docs/viewer.md) | 3D viewer guide: what the model shows, node names, rebuild commands, limitations |
+| [`docs/rights.md`](docs/rights.md) | Rights review for the viewer, Holybro CAD, Pixhawk Standards and the FortneyMFG viewer fork |
 | [`docs/open-questions.md`](docs/open-questions.md) | What must be confirmed before committing to a carrier design |
 | [`docs/provenance.md`](docs/provenance.md) | Every source, its version/date, and how reliable it is |
-| [`docs/decisions/`](docs/decisions/) | Why this repository exists and how it is scoped (ADR 0001) |
+| [`docs/decisions/`](docs/decisions/) | Why this repository exists and how it is scoped (ADR 0001) and why the viewer uses first-party models (ADR 0002) |
 | [`docs/images/pab_carrier_top_view.png`](docs/images/pab_carrier_top_view.png) | Carrier-top-view placement diagram of the module footprint and PAB connectors |
+| [`docs/images/viewer-hero.png`](docs/images/viewer-hero.png) | Screenshot of the 3D viewer (exploded, placement overlay on) |
+| [`docs/index.html`](docs/index.html) | Built live viewer (single self-contained page served by GitHub Pages) |
+| [`viewer.json`](viewer.json) | Viewer manifest (layers, explode setting, inspector cards) |
+| [`models/`](models/) | First-party simplified GLB models: 6X module, demo carrier + PAB receptacles, placement overlay |
+| [`viewer/`](viewer/README.md) | HawkWorks-branded fork of the FortneyMFG hardware-viewer (GPL-3.0-only; see [`viewer/NOTICE`](viewer/NOTICE)) |
+| [`exports/pixhawk-6x-viewer.html`](exports/pixhawk-6x-viewer.html) | Offline copy of the built viewer |
 | [`reference/`](reference/) | Machine-readable X1/X2 pinout CSVs and module geometry JSON |
-| [`tools/`](tools/) | Diagram generator and a consistency checker for the reference data |
+| [`tools/`](tools/) | Diagram generator, 3D model generator (`generate_viewer_models.py`) and a consistency checker for the reference data |
 | [`CHANGELOG.md`](CHANGELOG.md) | Version history |
 
 ## Official sources (download these)
@@ -93,4 +109,8 @@ Full citations and access dates are in [`docs/provenance.md`](docs/provenance.md
 
 ## Licensing and trademarks
 
-No license has been chosen for this repository yet, consistent with the rest of the Viterbo HawkWorks organization until Viterbo and contributors decide. The Pixhawk Standards, Holybro documents, CAD files and trademarks belong to their respective owners; this repo only summarizes publicly documented facts, links to the originals, and records its own diagrams and transcriptions. Pixhawk is a registered trademark of the Pixhawk Special Interest Group / Dronecode Foundation; Holybro is a trademark of Holybro. This repository is not affiliated with or endorsed by Holybro, the Pixhawk SIG or Dronecode.
+- **This repo's own content** (docs, reference data, first-party diagrams, generator scripts, `models/`, `viewer.json`, HawkWorks wordmark/favicon): **no license has been chosen yet**, consistent with the rest of the Viterbo HawkWorks organization until Viterbo and contributors decide.
+- **Viewer code:** `viewer/` is a modified fork of the [FortneyMFG hardware-viewer](https://github.com/FortneyManufacturingLLC/hardware-viewer) under **GPL-3.0-only** (`viewer/LICENSE`). The same GPL-3.0-only code is embedded in `docs/index.html` and `exports/pixhawk-6x-viewer.html`. Upstream copyright notices are kept, the modifications are listed in [`viewer/NOTICE`](viewer/NOTICE), and the FortneyMFG brand assets are **not** used. The GPL covers the viewer code only, not the embedded GLB models or docs.
+- **Third-party material:** the Pixhawk Standards, Holybro documents/CAD and trademarks belong to their respective owners. This repo summarizes publicly documented facts, links to the originals, and does not redistribute Holybro CAD or schematics. `Pixhawk` is a registered trademark of the Pixhawk SIG / Dronecode Foundation; `Holybro` is a trademark of Holybro. This repository and its viewer are not affiliated with or endorsed by Holybro, the Pixhawk SIG, Dronecode or Fortney Manufacturing LLC.
+
+The full rights review is in [`docs/rights.md`](docs/rights.md).
