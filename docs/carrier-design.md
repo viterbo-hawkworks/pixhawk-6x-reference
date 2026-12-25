@@ -76,7 +76,7 @@ The PAB-BASE RC14 revision record on its first sheet shows how much the referenc
 
 **Schematic**
 
-- [ ] PAB X1 (100-pin DF40) and, if needed, X2 (50-pin DF40) wired with the exact DS-010 signal names.
+- [ ] PAB X1 (100-pin DF40) and, if needed, X2 (50-pin DF40) wired with the exact DS-010 signal names. The `Pixhawk6X` symbols in [`kicad/`](../kicad/) already carry those names, paired with the carrier-top-view footprints ([`kicad.md`](kicad.md)).
 - [ ] Power path to `VDD_5V_IN` with priority, OV/UV behaviour and `nPOWER_IN_A/B/C` status as intended.
 - [ ] Current-limited peripheral rails with fault feedback (`_nEN` / `_nOC`).
 - [ ] Baseboard ID divider/EEPROM + `HW_VER_SENSE`/`HW_VER_REV_DRIVE`; I2C pull-ups left to the module.
@@ -89,7 +89,7 @@ The PAB-BASE RC14 revision record on its first sheet shows how much the referenc
 **PCB**
 
 - [ ] Follow the DS-010 layout rules in [`pab-interface.md`](pab-interface.md#8-pcb-layout-rules-from-ds-010): 50/90/100 Ω impedance, RMII lengths, ≥ 1 mm power trace with ≥ 2 vias, no plane splits.
-- [ ] DF40 footprint and pin-1 orientation verified against a physical module (see the mirroring warning in [`pab-interface.md`](pab-interface.md#reading-the-datasheet-drawings-without-getting-mirrored)).
+- [ ] DF40 footprint and pin-1 orientation verified against a physical module (see the mirroring warning in [`pab-interface.md`](pab-interface.md#reading-the-datasheet-drawings-without-getting-mirrored)). Start from the generated `Pixhawk6X` footprints in [`kicad/`](../kicad/), which follow the Hirose land pattern, then check pin 1 on a real 6X.
 - [ ] Module outline, 4× Ø2.0 mm grounded holes, 3.0 mm board-to-board spacing, standoff heights and M2 hardware verified.
 - [ ] Thermal relief under the module for the bottom-side M7.
 - [ ] Mechanical check against the Avionics Plate STEP / recovered geometry.
@@ -102,7 +102,7 @@ The PAB-BASE RC14 revision record on its first sheet shows how much the referenc
 
 ## 6. What this reference repo does not contain yet
 
-- **No KiCad symbols or footprints.** The next concrete asset would be a populated carrier footprint for the 6X module (PCB outline, 4 grounded holes, X1/X2 DF40 receptacles, orientation markers) plus schematic symbols. It should be built from the Hirose land pattern and verified on hardware before use.
-- **No 3D model.** Holybro's official STEP files cover the module and a mated v2A assembly; use those links above.
+- **KiCad footprints, symbols and plain carriers exist — as reference only.** [`kicad/`](../kicad/) provides the `Pixhawk6X` footprint library (X1/X2 DF40HC(3.0) receptacles, composite module footprints with the PCB outline and four grounded holes, a grounded-hole footprint) and symbol library, plus two **power-only reference plain carriers** (`pixhawk6x-plain-x1`, `pixhawk6x-plain-pab`) that are ERC/DRC clean in KiCad 8.0.4. They are generated from the `reference/` data and checked by `tools/check_kicad.py`, but have **not** been verified on hardware: pin-1 orientation comes from mirroring the DS-010/DS-012 bottom view, and standoff/screw fit and fabrication still need a physical and DFM check. See [`kicad.md`](kicad.md). The plain carriers are not complete baseboards — they have no power path, protection, ID EEPROM, USB, IO MCU, transceivers, connectors or signal routing.
+- **No 3D model for the KiCad footprints.** Holybro's official STEP files cover the module and a mated v2A assembly; use those links above for mechanical CAD. The footprint library assigns no 3D model and contains no Holybro geometry.
 - **No firmware or board-ID work.** PX4 board files for a custom HAWK WORKS baseboard are a separate task.
-- **No HAWK WORKS-specific requirements.** Those belong with the carrier project in [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate) and the recovered standard in [`payload-standard`](https://github.com/viterbo-hawkworks/payload-standard) (the Avionics Plate is Part B of the Payload Standard).
+- **No HAWK WORKS-specific requirements.** Those belong with the carrier project in [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate) and the recovered standard in [`payload-standard`](https://github.com/viterbo-hawkworks/payload-standard) (the Avionics Plate is Part B of the Payload Standard). In particular, whether an `avionics-plate` PCB replaces the mechanical plate or stacks on it — and how the 6X footprint rotation lines up with the plate's Ø6 access holes at (±12.2, ±15.7) mm — is still open (see [`kicad.md`](kicad.md#5-using-the-library-in-a-carrier-project-eg-avionics-plate)).

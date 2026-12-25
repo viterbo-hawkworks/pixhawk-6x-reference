@@ -8,5 +8,6 @@ Short records of why this repository is set up the way it is. Each decision is a
 | [0002](0002-viewer-and-first-party-model.md) | Add a HAWK WORKS-branded 3D viewer with first-party models; do not redistribute Holybro CAD | Superseded by 0003 (2026-12-25) |
 | [0003](0003-official-cad-and-shared-viewer.md) | Use Holybro's official CAD for the viewer; use the shared upstream viewer with a brand override | Accepted (2026-12-25) |
 | [0004](0004-configurable-viewer.md) | Configurable viewer: FC/baseboard options, Mini Baseboard, Payload Standard stack, ribbon-like tab excluded | Accepted (2026-12-25) |
+| [0005](0005-kicad-footprints-and-reference-carriers.md) | KiCad footprints, symbols and reference plain carriers for the Pixhawk 6X | Accepted (2026-12-25) |
 
 Program-level decisions that apply to every HAWK WORKS repository (org home, public docs repos, no license yet, TBC over guesses) are in the [HAWK WORKS Handbook ADR 0001](https://github.com/viterbo-hawkworks/hawkworks-handbook/blob/main/docs/decisions/0001-organization-home-and-name.md).

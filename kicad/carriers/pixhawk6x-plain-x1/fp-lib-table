@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Pixhawk6X")(type "KiCad")(uri "${KIPRJMOD}/../../Pixhawk6X.pretty")(options "")(descr "Pixhawk 6X PAB carrier footprints (reference, not hardware-validated)"))
+)

@@ -13,9 +13,10 @@ This repository is the shared reference for designing a **custom carrier for the
 - the **Pixhawk 6X module** (Holybro, FMUv6X): variants, revisions, sensors, ratings;
 - the **Pixhawk Autopilot Bus (PAB)**: the 100-pin + 50-pin board-to-board interface a carrier has to provide, with full X1/X2 pinouts and mechanical placement;
 - the **baseboard blocks** a PAB carrier needs: power inputs and power-path selector, current-limited 5 V switches, baseboard ID, the IO/RC MCU, Ethernet PHY, CAN, debug and port connectors;
-- where to download **Holybro's official reference schematics and 3D CAD**, and the port pinouts of the stock Standard and Mini baseboards.
+- where to download **Holybro's official reference schematics and 3D CAD**, and the port pinouts of the stock Standard and Mini baseboards;
+- reusable **KiCad footprints, schematic symbols and two reference plain carriers** (X1-only and full X1+X2, power/ground hookup) generated from that interface data — see [`docs/kicad.md`](docs/kicad.md).
 
-It is a **reference, not a carrier design**. The unfinished HAWK WORKS carrier PCB is [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate); this repo is where the interface facts behind that design are gathered. Nothing here is fabrication-ready.
+It is a **reference, not a carrier design**. The unfinished HAWK WORKS carrier PCB is [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate); this repo is where the interface facts behind that design are gathered, along with the KiCad library and plain reference carriers it can start from. Nothing here is fabrication-ready or hardware-validated.
 
 ## 3D viewer
 
@@ -67,14 +68,18 @@ So **"a custom carrier for the Pixhawk 6X" means designing a PAB baseboard** (or
 | [`docs/pixhawk-6x.md`](docs/pixhawk-6x.md) | The 6X module: variants, revisions, sensors, ratings, serial-port map, source discrepancies |
 | [`docs/pab-interface.md`](docs/pab-interface.md) | PAB connectors, mechanical placement (carrier top view), full X1/X2 pinouts, PCB layout rules, power and baseboard-ID rules |
 | [`docs/carrier-design.md`](docs/carrier-design.md) | What a custom carrier involves: block list, IO MCU question, official reference files, checklist |
+| [`docs/kicad.md`](docs/kicad.md) | KiCad footprints, symbols and reference plain carriers: orientation contract, library reference, usage in another project, limits, validation |
+| [`kicad/`](kicad/) | KiCad 8 footprint library (`Pixhawk6X.pretty/`: X1, X2, composite module, X1-only composite, grounded hole), symbol library (`Pixhawk6X.kicad_sym`), and two reference plain carrier projects under [`kicad/carriers/`](kicad/carriers/) — `pixhawk6x-plain-x1` and `pixhawk6x-plain-pab`, both ERC/DRC-clean for +5 V and GND only |
+| [`reports/kicad-validation.json`](reports/kicad-validation.json) | Latest KiCad validation result from `tools/check_kicad.py` (KiCad 8.0.4: 77/77 checks; ERC 0; DRC 0 violations / 0 unconnected / 0 parity issues) |
 | [`docs/baseboard-pinouts.md`](docs/baseboard-pinouts.md) | Port pinouts of Holybro's stock Standard Baseboard v2 and Mini Baseboard, for port-level planning |
 | [`docs/viewer.md`](docs/viewer.md) | 3D viewer guide: what the official-CAD model shows, node names, rebuild commands, branding and limitations |
 | [`docs/rights.md`](docs/rights.md) | Rights review: Holybro CAD risk and removal plan, Pixhawk Standards, shared viewer + brand override, GPL-3.0-only |
 | [`docs/open-questions.md`](docs/open-questions.md) | What must be confirmed before committing to a carrier design |
 | [`docs/provenance.md`](docs/provenance.md) | Every source, its version/date, and how reliable it is |
-| [`docs/decisions/`](docs/decisions/) | Why this repository exists (ADR 0001), the superseded first-party-model decision (ADR 0002), official CAD + shared viewer (ADR 0003) and the multi-baseboard / payload-stack configuration (ADR 0004) |
+| [`docs/decisions/`](docs/decisions/) | Why this repository exists (ADR 0001), the superseded first-party-model decision (ADR 0002), official CAD + shared viewer (ADR 0003), the multi-baseboard / payload-stack configuration (ADR 0004) and the KiCad library + reference plain carriers (ADR 0005) |
 | [`docs/images/pab_carrier_top_view.png`](docs/images/pab_carrier_top_view.png) | Carrier-top-view placement diagram of the module footprint and PAB connectors |
 | [`docs/images/viewer-hero.png`](docs/images/viewer-hero.png) | Screenshot of the 3D viewer (module exploded off the baseboard) |
+| [`docs/images/kicad-plain-x1-pcb.png`](docs/images/kicad-plain-x1-pcb.png), [`kicad-plain-pab-pcb.png`](docs/images/kicad-plain-pab-pcb.png), [`kicad-plain-x1-sch.png`](docs/images/kicad-plain-x1-sch.png), [`kicad-plain-pab-sch.png`](docs/images/kicad-plain-pab-sch.png) | PCB and schematic previews of the two reference plain carriers |
 | [`assets/brand/`](assets/brand/) | HAWK WORKS brand kit: banner, stacked lockups, V-Hawk mascot, viewer wordmark/favicon, Viterbo University signatures — supplied to the viewer through the manifest `brand` override |
 | [`docs/index.html`](docs/index.html) | Built live viewer (single self-contained page served by GitHub Pages) |
 | [`viewer.json`](viewer.json) | Viewer manifest: `brand` (theme/wordmark), configurable controls and presets, conditional layers, explode setting, inspector cards |
@@ -84,7 +89,7 @@ So **"a custom carrier for the Pixhawk 6X" means designing a PAB baseboard** (or
 | [`models/payload_standard_stack.glb`](models/payload_standard_stack.glb) | HAWK WORKS Payload Standard stack (Bottom Plate, Avionics Plate, sleeves, standoffs, inserts) in the viewer frame, from [`payload-standard`](https://github.com/viterbo-hawkworks/payload-standard) (1.2 MB) |
 | [`exports/pixhawk-6x-viewer.html`](exports/pixhawk-6x-viewer.html) | Offline copy of the built viewer |
 | [`reference/`](reference/) | Machine-readable X1/X2 pinout CSVs and module geometry JSON |
-| [`tools/`](tools/) | 2D diagram generator, viewer model generator (`generate_viewer_models.py`) and consistency checker |
+| [`tools/`](tools/) | 2D diagram generator, viewer model generator, KiCad library/carrier generators, consistency and KiCad checkers, preview renderer |
 | [`LICENSES/GPL-3.0-only.txt`](LICENSES/GPL-3.0-only.txt) | License text for the GPL-3.0-only viewer code embedded in the built HTML |
 | [`CHANGELOG.md`](CHANGELOG.md) | Version history |
 
@@ -120,14 +125,16 @@ Full citations and access dates are in [`docs/provenance.md`](docs/provenance.md
 
 1. Read [`docs/carrier-design.md`](docs/carrier-design.md) to understand what a carrier must contain and which decisions come first.
 2. Treat [`docs/pab-interface.md`](docs/pab-interface.md), [`reference/pab_x1_pinout.csv`](reference/pab_x1_pinout.csv) and [`reference/pab_x2_pinout.csv`](reference/pab_x2_pinout.csv) as the pin-level contract.
-3. Download the official `PAB-BASE-V2.pdf` schematic and the 3D STEP files from the Holybro links above; the reference schematic is the worked example for almost every baseboard block.
-4. Check [`docs/open-questions.md`](docs/open-questions.md) before choosing a variant, a connector footprint or firmware.
-5. **Verify against a physical 6X module and the actual HAWK WORKS hardware before releasing any board.** Nothing here has been bench-checked yet.
+3. For a carrier PCB, add the KiCad library in [`kicad/`](kicad/) (footprints + symbols) to your project and start from the reference plain carriers in [`kicad/carriers/`](kicad/carriers/); read [`docs/kicad.md`](docs/kicad.md) first for the orientation contract, pin-1 caveat and what the plain carriers deliberately leave out.
+4. Download the official `PAB-BASE-V2.pdf` schematic and the 3D STEP files from the Holybro links above; the reference schematic is the worked example for almost every baseboard block.
+5. Check [`docs/open-questions.md`](docs/open-questions.md) before choosing a variant, a connector footprint or firmware.
+6. **Verify against a physical 6X module and the actual HAWK WORKS hardware before releasing any board** — including the KiCad footprints' pin-1 orientation and standoff fit. Nothing here has been bench-checked yet.
 
 ## Licensing and trademarks
 
 - **This repo's own content** (docs, reference data, 2D diagrams, generator scripts, `viewer.json`, `models/payload_standard_stack.glb` derived from `payload-standard`): **no license has been chosen yet**, consistent with the rest of the Viterbo HAWK WORKS organization until Viterbo and contributors decide.
 - **HAWK WORKS and Viterbo University marks** in `assets/brand/` (banner, lockups, V-Hawk mascot, viewer wordmark/favicon, Viterbo University signatures): Viterbo University and HAWK WORKS trademarks used to identify the program. They are **not** licensed under an open license and are reconstructed from the 2021 Viterbo Brand Guidelines for this interim record; Viterbo Marketing and Communications should review the branding before handover. See the [HAWK WORKS brand guide](https://github.com/viterbo-hawkworks/hawkworks-handbook/blob/main/docs/brand.md).
+- **KiCad library and reference carriers** (`kicad/`): generated by this repo's scripts from published facts (Hirose DF40 land-pattern dimensions, Pixhawk Standards pin names, DS-010/DS-012 module geometry). This is this repo's own content, with **no license chosen yet**. No third-party KiCad library file is copied; the carriers use standard KiCad symbols/footprints (`Device:C`, `Connector_Generic:Conn_01x02` / `Conn_02x02_Odd_Even`, `Mechanical:MountingHole`, `MountingHole:MountingHole_3.2mm_M3`, `Connector_PinHeader_2.54mm:PinHeader_*`, `Capacitor_SMD:C_0805_2012Metric` / `C_0603_1608Metric`), which come from the user's own KiCad installation. The footprints carry no 3D model and contain no Holybro CAD.
 - **Viewer code:** built with the shared [FortneyMFG `hardware-viewer`](https://github.com/FortneyManufacturingLLC/hardware-viewer) via its reusable Pages workflow; no viewer code is copied here. The GPL-3.0-only viewer code embedded in `docs/index.html` and `exports/pixhawk-6x-viewer.html` is unmodified upstream code, licensed **GPL-3.0-only** ([`LICENSES/GPL-3.0-only.txt`](LICENSES/GPL-3.0-only.txt)). The FortneyMFG brand assets are not used; this repo supplies the Viterbo HAWK WORKS marks and theme through the manifest `brand` override.
 - **Official CAD in the viewer:** `models/pixhawk6x_module_rev8.glb`, `models/pab_baseboard_v2a_rc08.glb` and `models/pab_baseboard_mini.glb` are converted from Holybro's official STEP files (`pixhawk6x-REV8-basev2-A-rc08.stp` and `Pixhawk-Basemini-3D-simple.stp`). Holybro's downloads carry no license, so these are used **without explicit permission**, at the interim custodian's discretion, with removal on request — see [`docs/rights.md`](docs/rights.md) for the risk record and removal plan. The original STEP/schematic PDFs are not committed.
 - **Third-party material:** the Pixhawk Standards, Holybro documents/CAD and trademarks belong to their respective owners. This repo summarizes publicly documented facts and links to the originals where they are not part of the viewer model. `Pixhawk` is a registered trademark of the Pixhawk SIG / Dronecode Foundation; `Holybro` is a trademark of Holybro. This repository and its viewer are not affiliated with or endorsed by Holybro, the Pixhawk SIG, Dronecode or Fortney Manufacturing LLC.

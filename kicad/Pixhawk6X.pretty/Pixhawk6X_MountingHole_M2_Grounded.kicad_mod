@@ -1,0 +1,73 @@
+(footprint "Pixhawk6X_MountingHole_M2_Grounded"
+	(version 20240108)
+	(generator "pixhawk6x-reference")
+	(generator_version "1.0")
+	(layer "F.Cu")
+	(descr "Grounded M2 mounting hole for the Pixhawk 6X module: 2.0 mm plated drill, 3.6 mm pad (connect to GND); one of four on a 31.40 x 24.40 mm pattern (2.30 mm in from the 36.00 x 29.00 mm module PCB edge). Use with the standalone X1/X2 DF40 footprints placed separately, or use Pixhawk6X_Carrier_Module. Reference footprint - verify M2 screw/standoff fit on hardware.")
+	(tags "pixhawk 6x mounting hole M2 grounded standoff PTH")
+	(property "Reference" "REF**"
+		(at 0 -2.9 0)
+		(layer "F.SilkS")
+		(uuid "7b12e400-dcc1-52d7-a8a6-0f50c0a8aee4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Pixhawk6X_MountingHole_M2_Grounded"
+		(at 0 3.2 0)
+		(layer "F.Fab")
+		(uuid "a61f4c38-7628-5c72-9f5d-c629ef6ee9bc")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Footprint" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "33343760-f5fd-5ccb-afc9-f8ff8c95539e")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "33969378-9776-5aaf-b0c5-68eee21b08a4")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Grounded M2 mounting hole for the Pixhawk 6X module: 2.0 mm plated drill, 3.6 mm pad (connect to GND); one of four on a 31.40 x 24.40 mm pattern (2.30 mm in from the 36.00 x 29.00 mm module PCB edge). Use with the standalone X1/X2 DF40 footprints placed separately, or use Pixhawk6X_Carrier_Module. Reference footprint - verify M2 screw/standoff fit on hardware."
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "86302ab1-071f-51ce-84db-65bdb55a7346")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(pad "H1" thru_hole circle (at 0 0) (size 3.6 3.6) (drill 2) (layers "*.Cu" "*.Mask") (uuid "11313f0a-3705-5d80-bef5-80a98fd12bb4"))
+	(fp_circle (center 0 0) (end 1.8 0) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab") (uuid "f3b1a2bd-9681-5ef2-9116-933106971ae8"))
+	(fp_circle (center 0 0) (end 1 0) (stroke (width 0.08) (type solid)) (fill none) (layer "F.Fab") (uuid "de23b5cc-b8ad-53ab-abeb-2e39c34e414d"))
+	(fp_circle (center 0 0) (end 2.05 0) (stroke (width 0.12) (type solid)) (fill none) (layer "F.SilkS") (uuid "3d32caa5-2b21-5bae-a796-0588e6411d92"))
+	(fp_circle (center 0 0) (end 2.05 0) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") (uuid "0a5c79e3-4dca-5c76-81d2-0367f1f7cb6e"))
+	(fp_text user "${REFERENCE}" (at 0 0 0) (layer "F.Fab") (uuid "eab130f6-770d-5d3f-bed5-9d3f177e220c") (effects (font (size 1 1) (thickness 0.15))))
+)

@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Pixhawk6X")(type "KiCad")(uri "${KIPRJMOD}/Pixhawk6X.kicad_sym")(options "")(descr "Pixhawk 6X PAB carrier symbols (reference, not hardware-validated)"))
+)
