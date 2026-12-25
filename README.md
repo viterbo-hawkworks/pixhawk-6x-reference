@@ -17,9 +17,14 @@ It is a **reference, not a carrier design**. The unfinished HawkWorks carrier PC
 
 **[Open the live viewer →](https://viterbo-hawkworks.github.io/pixhawk-6x-reference/)** · self-contained offline copy: [`exports/pixhawk-6x-viewer.html`](exports/pixhawk-6x-viewer.html)
 
-The model is the **official Holybro CAD** of the complete assembly: the **Pixhawk 6X module (REV8)** on the **Pixhawk Standard Baseboard v2A (RC08)**, converted to GLB for the web. Explode the module off the baseboard bay, toggle the housing / PCB / ports layers, and click parts for details. Colours are HawkWorks' own (the STEP carries none).
+A configurable 3D reference built from the **official Holybro CAD** plus the **HawkWorks Payload Standard** model:
 
-The viewer code is the **unmodified shared FortneyMFG `hardware-viewer`**, built by its reusable GitHub Pages workflow — no fork — using a per-project manifest `brand` override for the HawkWorks wordmark and favicon. The rights review (including the risk accepted on Holybro's unlicensed CAD and the removal plan) is in [`docs/rights.md`](docs/rights.md). Model, build and branding notes: [`docs/viewer.md`](docs/viewer.md).
+- **Flight controller on/off** — show the Pixhawk 6X module (REV8) on its own or hide it to inspect the baseboard.
+- **Multiple PAB baseboards** — switch between the **Standard Baseboard v2A (RC08)** and the **Mini Baseboard**, or choose *No baseboard*.
+- **Payload Standard stack** — add the recovered **Bottom Plate + Avionics Plate** (with sleeves, standoffs and inserts from [`payload-standard`](https://github.com/viterbo-hawkworks/payload-standard)) under the 6X. The top plate is not recovered yet; airframe frames can be added the same way when their models exist.
+- **Explode module** slider, quick presets, and click-to-inspect cards for every part. Colours are HawkWorks' own (the Holybro STEP files carry none); the ribbon-like flat tab hanging below the baseboard in the vendor CAD is excluded.
+
+The viewer code is the **unmodified shared FortneyMFG `hardware-viewer`**, built by its reusable GitHub Pages workflow — no fork — using per-project manifest `brand` overrides (wordmark, favicon, theme colours). The rights review (including the risk accepted on Holybro's unlicensed CAD and the removal plan) is in [`docs/rights.md`](docs/rights.md). Model, build and branding notes: [`docs/viewer.md`](docs/viewer.md).
 
 ## Read this first: the 6X is two boards
 
@@ -61,16 +66,19 @@ So **"a custom carrier for the Pixhawk 6X" means designing a PAB baseboard** (or
 | [`docs/rights.md`](docs/rights.md) | Rights review: Holybro CAD risk and removal plan, Pixhawk Standards, shared viewer + brand override, GPL-3.0-only |
 | [`docs/open-questions.md`](docs/open-questions.md) | What must be confirmed before committing to a carrier design |
 | [`docs/provenance.md`](docs/provenance.md) | Every source, its version/date, and how reliable it is |
-| [`docs/decisions/`](docs/decisions/) | Why this repository exists (ADR 0001), the superseded first-party-model decision (ADR 0002) and the official-CAD / shared-viewer decision (ADR 0003) |
+| [`docs/decisions/`](docs/decisions/) | Why this repository exists (ADR 0001), the superseded first-party-model decision (ADR 0002), official CAD + shared viewer (ADR 0003) and the multi-baseboard / payload-stack configuration (ADR 0004) |
 | [`docs/images/pab_carrier_top_view.png`](docs/images/pab_carrier_top_view.png) | Carrier-top-view placement diagram of the module footprint and PAB connectors |
-| [`docs/images/viewer-hero.png`](docs/images/viewer-hero.png) | Screenshot of the 3D viewer (module exploded off the official baseboard) |
-| [`docs/assets/`](docs/assets/) | HawkWorks wordmark and favicon supplied to the viewer through the manifest `brand` override |
+| [`docs/images/viewer-hero.png`](docs/images/viewer-hero.png) | Screenshot of the 3D viewer (module exploded off the baseboard) |
+| [`assets/brand/`](assets/brand/) | Hawk Works wordmark, favicon and brand assets supplied to the viewer through the manifest `brand` override |
 | [`docs/index.html`](docs/index.html) | Built live viewer (single self-contained page served by GitHub Pages) |
-| [`viewer.json`](viewer.json) | Viewer manifest: `brand` override, layers, explode setting, inspector cards |
-| [`models/pixhawk6x_basev2a.glb`](models/pixhawk6x_basev2a.glb) | Official-CAD GLB conversion: 6X REV8 module + Standard Baseboard v2A RC08 (5.35 MB) |
+| [`viewer.json`](viewer.json) | Viewer manifest: `brand` (theme/wordmark), configurable controls and presets, conditional layers, explode setting, inspector cards |
+| [`models/pixhawk6x_module_rev8.glb`](models/pixhawk6x_module_rev8.glb) | Official-CAD GLB: Pixhawk 6X module REV8 (3.4 MB) |
+| [`models/pab_baseboard_v2a_rc08.glb`](models/pab_baseboard_v2a_rc08.glb) | Official-CAD GLB: Standard Baseboard v2A RC08, loose flat tab excluded (1.9 MB) |
+| [`models/pab_baseboard_mini.glb`](models/pab_baseboard_mini.glb) | Official-CAD GLB: Mini Baseboard, aligned to the module PAB plugs (0.6 MB) |
+| [`models/payload_standard_stack.glb`](models/payload_standard_stack.glb) | HawkWorks Payload Standard stack (Bottom Plate, Avionics Plate, sleeves, standoffs, inserts) in the viewer frame, from [`payload-standard`](https://github.com/viterbo-hawkworks/payload-standard) (1.2 MB) |
 | [`exports/pixhawk-6x-viewer.html`](exports/pixhawk-6x-viewer.html) | Offline copy of the built viewer |
 | [`reference/`](reference/) | Machine-readable X1/X2 pinout CSVs and module geometry JSON |
-| [`tools/`](tools/) | 2D diagram generator, official-CAD model generator (`generate_official_viewer_model.py`) and consistency checker |
+| [`tools/`](tools/) | 2D diagram generator, viewer model generator (`generate_viewer_models.py`) and consistency checker |
 | [`LICENSES/GPL-3.0-only.txt`](LICENSES/GPL-3.0-only.txt) | License text for the GPL-3.0-only viewer code embedded in the built HTML |
 | [`CHANGELOG.md`](CHANGELOG.md) | Version history |
 
@@ -112,9 +120,9 @@ Full citations and access dates are in [`docs/provenance.md`](docs/provenance.md
 
 ## Licensing and trademarks
 
-- **This repo's own content** (docs, reference data, 2D diagrams, generator scripts, `viewer.json`, HawkWorks wordmark/favicon): **no license has been chosen yet**, consistent with the rest of the Viterbo HawkWorks organization until Viterbo and contributors decide.
-- **Viewer code:** built with the shared [FortneyMFG `hardware-viewer`](https://github.com/FortneyManufacturingLLC/hardware-viewer) via its reusable Pages workflow; no viewer code is copied here. The GPL-3.0-only viewer code embedded in `docs/index.html` and `exports/pixhawk-6x-viewer.html` is unmodified upstream code, licensed **GPL-3.0-only** ([`LICENSES/GPL-3.0-only.txt`](LICENSES/GPL-3.0-only.txt)). The FortneyMFG brand assets are not used; this repo supplies its own wordmark/favicon through the manifest `brand` override.
-- **Official CAD in the viewer:** `models/pixhawk6x_basev2a.glb` is converted from Holybro's official assembly `pixhawk6x-REV8-basev2-A-rc08.stp`. Holybro's downloads carry no license, so this is used **without explicit permission**, at the interim custodian's discretion, with removal on request — see [`docs/rights.md`](docs/rights.md) for the risk record and removal plan. The original STEP/schematic PDFs are not committed.
+- **This repo's own content** (docs, reference data, 2D diagrams, generator scripts, `viewer.json`, `models/payload_standard_stack.glb` derived from `payload-standard`, and the marks in `assets/brand/`): **no license has been chosen yet**, consistent with the rest of the Viterbo HawkWorks organization until Viterbo and contributors decide.
+- **Viewer code:** built with the shared [FortneyMFG `hardware-viewer`](https://github.com/FortneyManufacturingLLC/hardware-viewer) via its reusable Pages workflow; no viewer code is copied here. The GPL-3.0-only viewer code embedded in `docs/index.html` and `exports/pixhawk-6x-viewer.html` is unmodified upstream code, licensed **GPL-3.0-only** ([`LICENSES/GPL-3.0-only.txt`](LICENSES/GPL-3.0-only.txt)). The FortneyMFG brand assets are not used; this repo supplies its own marks and theme through the manifest `brand` override.
+- **Official CAD in the viewer:** `models/pixhawk6x_module_rev8.glb`, `models/pab_baseboard_v2a_rc08.glb` and `models/pab_baseboard_mini.glb` are converted from Holybro's official STEP files (`pixhawk6x-REV8-basev2-A-rc08.stp` and `Pixhawk-Basemini-3D-simple.stp`). Holybro's downloads carry no license, so these are used **without explicit permission**, at the interim custodian's discretion, with removal on request — see [`docs/rights.md`](docs/rights.md) for the risk record and removal plan. The original STEP/schematic PDFs are not committed.
 - **Third-party material:** the Pixhawk Standards, Holybro documents/CAD and trademarks belong to their respective owners. This repo summarizes publicly documented facts and links to the originals where they are not part of the viewer model. `Pixhawk` is a registered trademark of the Pixhawk SIG / Dronecode Foundation; `Holybro` is a trademark of Holybro. This repository and its viewer are not affiliated with or endorsed by Holybro, the Pixhawk SIG, Dronecode or Fortney Manufacturing LLC.
 
 The full rights review is in [`docs/rights.md`](docs/rights.md).

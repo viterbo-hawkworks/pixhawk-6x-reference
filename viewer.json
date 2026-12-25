@@ -1,112 +1,269 @@
 {
   "schema": "fortney.hardware-viewer/v1",
   "brand": {
-    "wordmark": "docs/assets/hawkw-wordmark-white.svg",
-    "favicon": "docs/assets/hawkw-favicon.svg"
+    "wordmark": "assets/brand/hawkworks-wordmark-white.svg",
+    "favicon": "assets/brand/hawkworks-favicon.svg",
+    "wordmark_width": 260,
+    "theme": {
+      "primary": "#1f2f5f",
+      "primary_dark": "#141f42",
+      "primary_soft": "#e9edf4",
+      "accent": "#a51e36",
+      "masthead_top": "#2a4079",
+      "masthead_bottom": "#18264d",
+      "masthead_border": "#74c4d6",
+      "stage": "#eef2f7"
+    }
   },
   "page": {
-    "title": "Pixhawk 6X + PAB Baseboard | HawkWorks Reference",
+    "title": "Pixhawk 6X + PAB Baseboards + Payload Stack | HAWK WORKS Reference",
     "eyebrow": [
-      "Viterbo HawkWorks",
+      "Viterbo HAWK WORKS",
       "Pixhawk 6X / PAB",
-      "Holybro official CAD"
+      "Holybro official CAD + payload-standard"
     ],
-    "kicker": "HAWKWORKS / PIXHAWK 6X",
+    "kicker": "HAWK WORKS / PIXHAWK 6X",
     "heading_html": "Pixhawk 6X <span>carrier reference</span>",
-    "lead_html": "The official Holybro <strong>Pixhawk 6X (REV8)</strong> module and <strong>Pixhawk Standard Baseboard v2A (RC08)</strong> assembly, converted for the web. Use <strong>Explode module</strong> to lift the 6X off its PAB connectors, toggle the baseboard layers to inspect the bay, and click parts for details.",
+    "lead_html": "Official Holybro CAD of the <strong>Pixhawk 6X (REV8)</strong> module and PAB baseboards. Switch between the <strong>Standard Baseboard v2A (RC08)</strong> and the <strong>Mini Baseboard</strong>, toggle the flight controller, or show the 6X on its own. Add the <strong>HAWK WORKS Payload Standard</strong> stack (Bottom Plate + Avionics Plate) for the full airframe view.",
     "specs": [
-      { "label": "Module PCB", "value": "36.00 × 29.00 mm" },
-      { "label": "PAB link", "value": "X1 100 · X2 50 pin" },
-      { "label": "Mated gap", "value": "3.00 mm" },
-      { "label": "CAD set", "value": "6X REV8 · v2A RC08" }
+      {
+        "label": "Module PCB",
+        "value": "36.00 × 29.00 mm"
+      },
+      {
+        "label": "PAB link",
+        "value": "X1 100 · X2 50 pin"
+      },
+      {
+        "label": "Baseboards",
+        "value": "v2A RC08 · Mini"
+      },
+      {
+        "label": "Stack",
+        "value": "Bottom + Avionics"
+      }
     ],
     "hints": [
       "Drag to orbit",
       "Scroll to zoom",
       "Click a part to inspect"
     ],
-    "mark_html": "HawkWorks <span class=\"sep\">/</span> Viterbo University",
-    "note_html": "Geometry: Holybro official assembly <code>pixhawk6x-REV8-basev2-A-rc08.stp</code> (6X REV8 module + Standard Baseboard v2A RC08), tessellated and vertex-clustered for the web. Colours are HawkWorks' own — the STEP file has no usable colour data. Not affiliated with or endorsed by Holybro; vendor CAD is used without an explicit license (see <code>docs/rights.md</code>) and will be removed on request. Not fabrication data — verify against the physical hardware.",
+    "mark_html": "HAWK WORKS <span class=\"sep\">/</span> Viterbo University",
+    "stage_badge": "PIXHAWK 6X · PAB + PAYLOAD STACK",
+    "note_html": "Geometry: official Holybro CAD (6X REV8 module, Standard Baseboard v2A RC08, Mini Baseboard) and the HAWK WORKS Payload Standard model from <code>payload-standard</code> (Bottom Plate, Avionics Plate, sleeves, standoffs, inserts). Colours are HAWK WORKS' own — the Holybro STEP files carry none. The 6X/baseboard placement on the Avionics Plate is <strong>illustrative</strong>: the baseboard rests on the plate with the module PCB footprint lined up with the plate's Ø6 access holes; the mounting method is TBC. Top plate and airframes are not in the viewer yet. Not affiliated with or endorsed by Holybro; vendor CAD is used without an explicit license (<code>docs/rights.md</code>) and will be removed on request. Not fabrication data.",
     "labels": {
       "count_noun": "parts visible",
       "show_all": "Show all",
       "hide_all": "Hide all"
     }
   },
-  "groups": [
+  "controls": [
     {
-      "id": "module",
-      "title": "Pixhawk 6X module",
-      "badge": "REV8 CAD",
-      "items": [
+      "id": "show_fc",
+      "type": "checkbox",
+      "label": "Show Pixhawk 6X module (REV8)",
+      "default": true,
+      "section": "Flight controller",
+      "wide": true
+    },
+    {
+      "id": "baseboard",
+      "type": "select",
+      "label": "PAB baseboard",
+      "default": "v2a",
+      "section": "PAB baseboards",
+      "wide": true,
+      "options": [
         {
-          "id": "pixhawk6x_module",
-          "label": "Pixhawk 6X module (REV8)",
-          "tag": "official CAD",
-          "tag_style": "navy",
-          "meta": [
-            "Official Holybro REV8 module assembly: top, mid and base housings, PCB, internal boards, corner screws and the underside PAB X1/X2 plugs.",
-            "Lifts off the baseboard with Explode; Solo to inspect the module on its own."
-          ],
-          "dockline": "36.00 × 29.00 mm PCB · 38.8 × 31.8 mm case · 4× Ø2.00 mm holes",
-          "glb": "models/pixhawk6x_basev2a.glb",
-          "node": "pixhawk6x_module",
-          "default": true,
-          "solo": true,
-          "explode": 1.0
+          "value": "v2a",
+          "label": "Standard Baseboard v2A (RC08)",
+          "code": "V2A-RC08"
+        },
+        {
+          "value": "mini",
+          "label": "Mini Baseboard",
+          "code": "MINI"
+        },
+        {
+          "value": "none",
+          "label": "No baseboard (module only)",
+          "code": "NONE"
         }
       ]
     },
     {
-      "id": "baseboard",
-      "title": "PAB Standard Baseboard v2A",
-      "badge": "RC08 CAD",
-      "items": [
-        {
-          "id": "baseboard_case",
-          "label": "Baseboard housing",
-          "tag": "top · bottom · front",
-          "tag_style": "silver",
-          "meta": [
-            "Official housings from the RC08 assembly: top shell (forms the PAB bay and port cut-outs), bottom shell and front block.",
-            "Toggle off to see the internal PCBA and port assembly."
-          ],
-          "glb": "models/pixhawk6x_basev2a.glb",
-          "node": "baseboard_case",
-          "default": true,
-          "solo": false
-        },
-        {
-          "id": "baseboard_pcb",
-          "label": "Baseboard main PCB",
-          "tag": "carrier PCB",
-          "tag_style": "silver",
-          "meta": [
-            "The carrier PCB of the official v2A RC08 baseboard, visible around the module bay.",
-            "PAB receptacles and the port connectors sit in the separate Ports + internal PCBA layer."
-          ],
-          "glb": "models/pixhawk6x_basev2a.glb",
-          "node": "baseboard_pcb",
-          "default": true,
-          "solo": false
-        },
-        {
-          "id": "baseboard_ports",
-          "label": "Ports + internal PCBA",
-          "tag": "DF40 · connectors",
-          "tag_style": "navy",
-          "meta": [
-            "Connector/PCBA assembly and side bracket from the official CAD (bundled as one high-detail solid in the STEP).",
-            "Includes the PAB receptacle area in the bay and the external port connectors behind the housing openings."
-          ],
-          "dockline": "PAB X1 100-pin + X2 50-pin receptacles · TELEM · GPS · CAN · PWM · USB · ETH · POWER",
-          "glb": "models/pixhawk6x_basev2a.glb",
-          "node": "baseboard_ports",
-          "default": true,
-          "solo": true,
-          "solo_anchor": true
-        }
-      ]
+      "id": "show_stack",
+      "type": "checkbox",
+      "label": "Include Payload Standard stack (Bottom Plate + Avionics Plate)",
+      "default": false,
+      "section": "HAWK WORKS stack",
+      "wide": true,
+      "help": "Plates and hardware from payload-standard. The top plate is not recovered yet; airframe frames will be added when their models exist."
+    }
+  ],
+  "canvas_controls": [
+    {
+      "control": "show_fc",
+      "label": "6X module"
+    },
+    {
+      "control": "show_stack",
+      "label": "Payload stack"
+    }
+  ],
+  "presets": [
+    {
+      "id": "v2a",
+      "label": "6X + v2A",
+      "description": "Pixhawk 6X module on the Standard Baseboard v2A (RC08)",
+      "view": "iso",
+      "controls": {
+        "show_fc": true,
+        "baseboard": "v2a",
+        "show_stack": false
+      }
+    },
+    {
+      "id": "mini",
+      "label": "6X + Mini",
+      "description": "Pixhawk 6X module on the Mini Baseboard",
+      "view": "iso",
+      "controls": {
+        "show_fc": true,
+        "baseboard": "mini",
+        "show_stack": false
+      }
+    },
+    {
+      "id": "fc_only",
+      "label": "6X only",
+      "description": "Module alone — inspect the underside PAB plugs",
+      "view": "iso",
+      "controls": {
+        "show_fc": true,
+        "baseboard": "none",
+        "show_stack": false
+      }
+    },
+    {
+      "id": "v2a_only",
+      "label": "v2A only",
+      "description": "Standard Baseboard v2A with the module hidden",
+      "view": "iso",
+      "controls": {
+        "show_fc": false,
+        "baseboard": "v2a",
+        "show_stack": false
+      }
+    },
+    {
+      "id": "stack_v2a",
+      "label": "Stack + 6X",
+      "description": "Payload Standard stack with the 6X on the Standard Baseboard v2A",
+      "view": "iso",
+      "controls": {
+        "show_fc": true,
+        "baseboard": "v2a",
+        "show_stack": true
+      }
+    },
+    {
+      "id": "stack_only",
+      "label": "Plates only",
+      "description": "Payload Standard stack without a flight controller",
+      "view": "iso",
+      "controls": {
+        "show_fc": false,
+        "baseboard": "none",
+        "show_stack": true
+      }
+    }
+  ],
+  "layers": [
+    {
+      "id": "fc_module",
+      "glb": "models/pixhawk6x_module_rev8.glb",
+      "node": "pixhawk6x_module",
+      "when": {
+        "show_fc": true
+      },
+      "explode": 1.0
+    },
+    {
+      "id": "v2a_case",
+      "glb": "models/pab_baseboard_v2a_rc08.glb",
+      "node": "baseboard_case",
+      "when": {
+        "baseboard": "v2a"
+      }
+    },
+    {
+      "id": "v2a_pcb",
+      "glb": "models/pab_baseboard_v2a_rc08.glb",
+      "node": "baseboard_pcb",
+      "when": {
+        "baseboard": "v2a"
+      }
+    },
+    {
+      "id": "v2a_ports",
+      "glb": "models/pab_baseboard_v2a_rc08.glb",
+      "node": "baseboard_ports",
+      "when": {
+        "baseboard": "v2a"
+      }
+    },
+    {
+      "id": "mini_case",
+      "glb": "models/pab_baseboard_mini.glb",
+      "node": "mini_case",
+      "when": {
+        "baseboard": "mini"
+      }
+    },
+    {
+      "id": "mini_pcb",
+      "glb": "models/pab_baseboard_mini.glb",
+      "node": "mini_pcb",
+      "when": {
+        "baseboard": "mini"
+      }
+    },
+    {
+      "id": "mini_ports",
+      "glb": "models/pab_baseboard_mini.glb",
+      "node": "mini_ports",
+      "when": {
+        "baseboard": "mini"
+      }
+    },
+    {
+      "id": "stack_bottom",
+      "glb": "models/payload_standard_stack.glb",
+      "node": "bottom_plate",
+      "when": {
+        "show_stack": true
+      }
+    },
+    {
+      "id": "stack_avionics",
+      "glb": "models/payload_standard_stack.glb",
+      "node": "avionics_plate",
+      "when": {
+        "show_stack": true
+      }
+    },
+    {
+      "id": "stack_hardware",
+      "glb": "models/payload_standard_stack.glb",
+      "nodes": [
+        "sleeves",
+        "standoffs",
+        "m3_inserts"
+      ],
+      "when": {
+        "show_stack": true
+      }
     }
   ],
   "explode": {
@@ -117,92 +274,323 @@
   "camera": {
     "fov": 32,
     "default_view": "iso",
-    "zoom_min_m": 0.04,
-    "zoom_max_m": 0.7,
-    "padding": 1.08
+    "zoom_min_m": 0.03,
+    "zoom_max_m": 2.5,
+    "padding": 1.08,
+    "auto_fit_controls": true
   },
   "inspector": {
     "module_case": {
       "title": "Pixhawk 6X module housing",
       "subtitle": "Official Holybro REV8 CAD — top, mid and base shells",
       "badge": "module",
-      "description": "Metal module housing from the official REV8 assembly, with four silver corner screws. The envelope limit is 38.8 × 31.8 mm (DS-010 / DS-012); Holybro quotes 14.6 mm overall height for the current module. Use Explode to lift the whole module off the baseboard bay.",
+      "description": "Metal module housing from the official REV8 assembly, with four silver corner screws. The envelope limit is 38.8 × 31.8 mm (DS-010 / DS-012); Holybro quotes 14.6 mm overall height for the current module. Use Explode to lift the whole module off the baseboard.",
       "fields": [
-        { "label": "Envelope", "value": "38.8 × 31.8 mm (DS-010 maximum)" },
-        { "label": "Module PCB", "value": "36.00 × 29.00 mm, R2.30" },
-        { "label": "Mated gap", "value": "3.00 mm board-to-board" },
-        { "label": "Source", "value": "Holybro REV8 assembly (official CAD)" }
+        {
+          "label": "Envelope",
+          "value": "38.8 × 31.8 mm (DS-010 maximum)"
+        },
+        {
+          "label": "Module PCB",
+          "value": "36.00 × 29.00 mm, R2.30"
+        },
+        {
+          "label": "Mated gap",
+          "value": "3.00 mm board-to-board"
+        },
+        {
+          "label": "Source",
+          "value": "Holybro REV8 assembly (official CAD)"
+        }
       ],
-      "link": { "label": "Module details", "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/pixhawk-6x.md" }
+      "link": {
+        "label": "Module details",
+        "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/pixhawk-6x.md"
+      }
     },
     "module_pcb": {
       "title": "Module PCB",
       "subtitle": "36.00 × 29.00 mm, R2.30 corners",
       "badge": "module",
-      "description": "The module's underside PCB sits 3.00 mm above the baseboard on the DF40 PAB link. Its four Ø2.00 mm grounded mounting holes sit at (±15.70, ±12.20) mm from the PCB centre — 2.30 mm in from each edge.",
+      "description": "The module's underside PCB sits 3.00 mm above the baseboard on the DF40 PAB link. Its four Ø2.00 mm grounded mounting holes sit at (±15.70, ±12.20) mm from the PCB centre — 2.30 mm in from each edge. On the Payload Standard stack the PCB is rotated 90° so this pattern lines up with the plate's Ø6 access holes at (±12.2, ±15.7) mm.",
       "fields": [
-        { "label": "Outline", "value": "36.00 × 29.00 mm, R2.30" },
-        { "label": "Mounting holes", "value": "4× Ø2.00 on 31.40 × 24.40 mm" },
-        { "label": "Holes", "value": "3.6 mm pads tied to GND" }
+        {
+          "label": "Outline",
+          "value": "36.00 × 29.00 mm, R2.30"
+        },
+        {
+          "label": "Mounting holes",
+          "value": "4× Ø2.00 on 31.40 × 24.40 mm"
+        },
+        {
+          "label": "Holes",
+          "value": "3.6 mm pads tied to GND"
+        }
       ],
-      "link": { "label": "Mechanical placement", "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/pab-interface.md#3-mechanical-placement-on-the-carrier" }
+      "link": {
+        "label": "Mechanical placement",
+        "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/pab-interface.md#3-mechanical-placement-on-the-carrier"
+      }
     },
     "module_pab_plugs": {
       "title": "PAB X1 / X2 plugs (module side)",
-      "subtitle": "Highlighted gold — HawkWorks colour, not the real part colour",
+      "subtitle": "Highlighted gold — HAWK WORKS colour, not the real part colour",
       "badge": "X1 · X2",
       "description": "The module-side Hirose DF40 plugs: X1 100-pin DF40C-100DP-0.4V(51) and X2 50-pin DF40C-50DP-0.4V(51). They mate with the carrier-side receptacles in the baseboard bay across a 3.00 mm board-to-board gap. They are coloured gold here so they stand out when the module is exploded.",
       "fields": [
-        { "label": "X1 plug", "value": "DF40C-100DP-0.4V(51), 100-pin" },
-        { "label": "X2 plug", "value": "DF40C-50DP-0.4V(51), 50-pin" },
-        { "label": "Mated spacing", "value": "3.00 mm" }
+        {
+          "label": "X1 plug",
+          "value": "DF40C-100DP-0.4V(51), 100-pin"
+        },
+        {
+          "label": "X2 plug",
+          "value": "DF40C-50DP-0.4V(51), 50-pin"
+        },
+        {
+          "label": "Mated spacing",
+          "value": "3.00 mm"
+        }
       ],
-      "link": { "label": "PAB connector table", "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/pab-interface.md#2-connectors" }
+      "link": {
+        "label": "PAB connector table",
+        "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/pab-interface.md#2-connectors"
+      }
     },
     "module_details": {
       "title": "Module internals and small parts",
-      "subtitle": "Official REV8 geometry with HawkWorks colours",
+      "subtitle": "Official REV8 geometry with HAWK WORKS colours",
       "badge": "module",
-      "description": "Internal shields/boards, card sockets, small SMD components and corner features from the official REV8 assembly. Most are hidden when the housing is closed. The STEP file carries no usable colour data, so colours here are HawkWorks' own neutral scheme, not vendor colours.",
+      "description": "Internal shields/boards, card sockets, small SMD components and corner features from the official REV8 assembly. Most are hidden when the housing is closed. The STEP file carries no usable colour data, so colours here are HAWK WORKS' own neutral scheme, not vendor colours.",
       "fields": [
-        { "label": "Colour source", "value": "HawkWorks palette (STEP has no colours)" },
-        { "label": "Visible with", "value": "Assembled housing (hidden) / exploded" }
+        {
+          "label": "Colour source",
+          "value": "HAWK WORKS palette (STEP has no colours)"
+        },
+        {
+          "label": "Visible with",
+          "value": "Assembled housing (hidden) / exploded"
+        }
       ]
     },
     "baseboard_case": {
       "title": "Standard Baseboard v2A housing (RC08)",
       "subtitle": "Official top shell, bottom shell and front block",
-      "badge": "carrier",
-      "description": "The carrier housing in the official RC08 assembly: the top shell forms the recessed PAB bay where the 6X module seats and the cut-outs for the external ports; the bottom shell closes the underside and the front block sits at one end. Toggle this layer off to see the PCBA and connectors inside.",
+      "badge": "v2A",
+      "description": "The carrier housing in the official RC08 assembly: the top shell forms the recessed PAB bay where the 6X module seats and the cut-outs for the external ports; the bottom shell closes the underside and the front block sits at one end. One loose, thin flat piece that hangs below the board in the vendor CAD (the ribbon-like tab) is excluded from this model.",
       "fields": [
-        { "label": "Baseboard model", "value": "Pixhawk Standard Baseboard v2A, RC08" },
-        { "label": "Footprint in this CAD", "value": "92.3 × 40.2 mm (RC08 model)" },
-        { "label": "Top shell height", "value": "12.7 mm above PCB datum" }
+        {
+          "label": "Baseboard model",
+          "value": "Pixhawk Standard Baseboard v2A, RC08"
+        },
+        {
+          "label": "Footprint in this CAD",
+          "value": "92.3 × 40.2 mm (RC08 model)"
+        },
+        {
+          "label": "Top shell height",
+          "value": "12.7 mm above PCB datum"
+        }
       ],
-      "link": { "label": "Carrier design notes", "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/carrier-design.md" }
+      "link": {
+        "label": "Carrier design notes",
+        "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/carrier-design.md"
+      }
     },
     "baseboard_pcb": {
-      "title": "Baseboard main PCB",
+      "title": "Standard Baseboard v2A main PCB",
       "subtitle": "Official RC08 carrier PCB",
-      "badge": "carrier",
+      "badge": "v2A",
       "description": "The carrier PCB from the official RC08 assembly, visible around the module bay. It carries the PAB receptacles, connectors and the baseboard circuitry summarised in the carrier-design notes (power path, current-limited 5 V switches, IO MCU, Ethernet PHY, EEPROM, etc.).",
       "fields": [
-        { "label": "Outline in this CAD", "value": "78 × 37 mm (RC08 model)" },
-        { "label": "Copper/stackup", "value": "Not represented in this viewer" }
+        {
+          "label": "Outline in this CAD",
+          "value": "78 × 37 mm (RC08 model)"
+        },
+        {
+          "label": "Copper/stackup",
+          "value": "Not represented in this viewer"
+        }
       ],
-      "link": { "label": "Baseboard blocks", "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/carrier-design.md#2-what-a-pab-baseboard-must-contain" }
+      "link": {
+        "label": "Baseboard blocks",
+        "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/carrier-design.md#2-what-a-pab-baseboard-must-contain"
+      }
     },
     "baseboard_ports": {
-      "title": "Ports + internal PCBA (official CAD solid)",
-      "subtitle": "PAB receptacles, external connectors and side bracket",
-      "badge": "carrier",
-      "description": "The official STEP bundles the connector/PCBA assembly (and the side bracket) into one high-detail solid. The PAB X1/X2 receptacle area sits in the bay where the 6X seats; the external ports — telemetry, GPS, CAN, PWM, USB, Ethernet, power inputs and debug — sit behind the housing openings.",
+      "title": "Standard Baseboard v2A ports + internal PCBA",
+      "subtitle": "PAB receptacles and external connectors (one official CAD solid)",
+      "badge": "v2A",
+      "description": "The official STEP bundles the connector/PCBA assembly into one high-detail solid. The PAB X1/X2 receptacle area sits in the bay where the 6X seats; the external ports — telemetry, GPS, CAN, PWM, USB, Ethernet, power inputs and debug — sit behind the housing openings.",
       "fields": [
-        { "label": "Contains", "value": "PAB receptacles, port connectors, PCBA, side bracket" },
-        { "label": "Source", "value": "Official RC08 assembly (single solid)" },
-        { "label": "Colours", "value": "HawkWorks palette — STEP has no colour data" }
+        {
+          "label": "Contains",
+          "value": "PAB receptacles, port connectors, PCBA"
+        },
+        {
+          "label": "Source",
+          "value": "Official RC08 assembly (single solid)"
+        },
+        {
+          "label": "Colours",
+          "value": "HAWK WORKS palette — STEP has no colour data"
+        }
       ],
-      "link": { "label": "Stock baseboard pinouts", "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/baseboard-pinouts.md" }
+      "link": {
+        "label": "Stock baseboard pinouts",
+        "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/baseboard-pinouts.md"
+      }
+    },
+    "mini_case": {
+      "title": "Mini Baseboard housing",
+      "subtitle": "Official Holybro Mini Baseboard “3D simple” model",
+      "badge": "Mini",
+      "description": "Top and bottom housings of the Holybro Mini Baseboard from the vendor's 3D simple STEP, rotated 180° and shifted so its PAB receptacles line up under the 6X module plugs. The Mini Baseboard is 43.4 × 72.8 mm class per Holybro's specification; this simplified CAD measures 73.8 × 43.0 mm.",
+      "fields": [
+        {
+          "label": "Baseboard",
+          "value": "Holybro Pixhawk Mini Baseboard"
+        },
+        {
+          "label": "CAD envelope",
+          "value": "73.8 × 43.0 × 13.0 mm"
+        },
+        {
+          "label": "Pairing",
+          "value": "PAB X1 100-pin + X2 50-pin"
+        }
+      ],
+      "link": {
+        "label": "Mini Baseboard pinouts",
+        "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/baseboard-pinouts.md#2-mini-baseboard"
+      }
+    },
+    "mini_pcb": {
+      "title": "Mini Baseboard PCB",
+      "subtitle": "Official Mini Baseboard carrier PCB",
+      "badge": "Mini",
+      "description": "The Mini Baseboard carrier PCB from the vendor's simple STEP model. It carries the PAB receptacles and the 6-pin power-module connector; most of the Mini's port connectors are on the housing edges and not individually modelled in this simplified file.",
+      "fields": [
+        {
+          "label": "Outline in this CAD",
+          "value": "69.4 × 40.0 mm"
+        },
+        {
+          "label": "Source",
+          "value": "Pixhawk-Basemini-3D-simple.stp"
+        }
+      ]
+    },
+    "mini_ports": {
+      "title": "Mini Baseboard ports",
+      "subtitle": "PAB receptacles (gold) and 6-pin power connector",
+      "badge": "Mini",
+      "description": "The two DF40HC(3.0) PAB receptacles (X1 100-pin and X2 50-pin, highlighted gold) and the Molex 6-pin power-module connector from the official minimal Mini Baseboard model. Their positions set how the module is aligned on this baseboard.",
+      "fields": [
+        {
+          "label": "PAB",
+          "value": "DF40HC(3.0) 100-pin + 50-pin"
+        },
+        {
+          "label": "Power",
+          "value": "Molex 502443 6-pin (2.00 mm CLIK-Mate)"
+        }
+      ]
+    },
+    "bottom_plate": {
+      "title": "Payload Standard — Bottom Plate",
+      "subtitle": "380 × 480 × 3 mm reference plate (z = −3..0 mm)",
+      "badge": "payload-standard",
+      "description": "Bottom Plate from the recovered HAWK WORKS Payload Standard: 41-point diagonal M3 grid at 10 mm pitch, 21 inner M3 press-fit insert seats, 20 outer Ø3.0 mm holes, four Ø5.4 mm standoff holes, four Ø6.0 mm access holes and both wire cut-outs. Shown with the Avionics Plate 11 mm above it.",
+      "fields": [
+        {
+          "label": "Outline",
+          "value": "380 × 480 × 3 mm"
+        },
+        {
+          "label": "Grid",
+          "value": "41 points, 10 mm X-pattern"
+        },
+        {
+          "label": "Source",
+          "value": "payload-standard (recovered Fusion 360 export)"
+        }
+      ],
+      "link": {
+        "label": "Payload Standard",
+        "url": "https://github.com/viterbo-hawkworks/payload-standard"
+      }
+    },
+    "avionics_plate": {
+      "title": "Payload Standard — Avionics Plate",
+      "subtitle": "210 × 210 × 3 mm rounded diamond (z = 11..14 mm)",
+      "badge": "payload-standard",
+      "description": "Avionics Plate from the recovered Payload Standard: rounded 45° diamond with R5 tips, 3 mm thick, 11 mm above the Bottom Plate. Its 4× Ø6.0 mm access holes at (±12.2, ±15.7) mm line up with the 6X module PCB corner holes in this viewer's illustrative placement; its 4× Ø2.0 mm holes at (±21.5, −26/+32) mm were intended for holding a standard Holybro baseboard (exact mounting TBC).",
+      "fields": [
+        {
+          "label": "Outline",
+          "value": "210 × 210 × 3 mm diamond"
+        },
+        {
+          "label": "Stack height",
+          "value": "z = 11..14 mm above Bottom Plate top"
+        },
+        {
+          "label": "Placement",
+          "value": "Illustrative — mounting TBC"
+        }
+      ],
+      "link": {
+        "label": "Payload Standard",
+        "url": "https://github.com/viterbo-hawkworks/payload-standard"
+      }
+    },
+    "sleeves": {
+      "title": "Payload Standard — sleeves ×4",
+      "subtitle": "OD 10.0 / ID 5.5 × 11.0 mm at (±100, 0) and (0, ±100)",
+      "badge": "payload-standard",
+      "description": "Four sleeves set the required 11 mm gap between the Bottom Plate top face and the Avionics Plate bottom face. The spacing is required; the hardware method is up to the builder.",
+      "fields": [
+        {
+          "label": "Size",
+          "value": "OD 10.0 · ID 5.5 × 11.0 mm"
+        },
+        {
+          "label": "Positions",
+          "value": "4 cardinal points, ±100 mm"
+        }
+      ]
+    },
+    "standoffs": {
+      "title": "Payload Standard — press-fit standoffs ×4",
+      "subtitle": "McMaster-Carr 93090A646 simplified envelope",
+      "badge": "payload-standard",
+      "description": "Four press-fit threaded standoffs pass up through the Bottom Plate and sleeve bores to take the M3 screws from the Avionics Plate. Threads are not modelled in this viewer model.",
+      "fields": [
+        {
+          "label": "Part",
+          "value": "McMaster-Carr 93090A646 (M3 × 0.5, 14 mm class)"
+        },
+        {
+          "label": "Envelope",
+          "value": "5.4 mm OD body, hex flange under plate"
+        }
+      ]
+    },
+    "m3_inserts": {
+      "title": "Payload Standard — M3 press-fit inserts ×21",
+      "subtitle": "McMaster-Carr 95117A499 simplified envelope",
+      "badge": "payload-standard",
+      "description": "M3 press-fit nuts in the 21 inner grid seats under the Avionics Plate, so payloads can be bolted on without holding a nut underneath. Threads are not modelled.",
+      "fields": [
+        {
+          "label": "Part",
+          "value": "McMaster-Carr 95117A499 or equivalent"
+        },
+        {
+          "label": "Seats",
+          "value": "21 inner grid points (k = 0..5)"
+        }
+      ]
     }
   },
   "build": {

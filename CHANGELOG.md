@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-25 — Configurable viewer: FC/baseboard options, Mini Baseboard, Payload Standard stack, ribbon-like tab removed
+
+- **Ribbon-like tab removed.** The loose flat piece hanging ~20 mm below the Standard Baseboard v2A in Holybro's RC08 CAD (baseboard solid index 1) is now excluded by the generator; the other baseboard solids stay. Inspector/docs explain it.
+- **Viewer split into four GLBs** in one stack frame, produced by the rewritten `tools/generate_viewer_models.py`: `pixhawk6x_module_rev8.glb` (module), `pab_baseboard_v2a_rc08.glb` (v2A RC08, minus the tab), `pab_baseboard_mini.glb` (official Mini Baseboard "3D simple" CAD, aligned to the module PAB plugs) and `payload_standard_stack.glb` (Bottom Plate, Avionics Plate, sleeves, standoffs, M3 inserts from `payload-standard`). `pixhawk6x_basev2a.glb` and `generate_official_viewer_model.py` are removed.
+- **Configurator in `viewer.json`:** *Show Pixhawk 6X module* checkbox, *PAB baseboard* select (Standard v2A RC08 / Mini Baseboard / No baseboard), *Include Payload Standard stack* checkbox, canvas chips, six quick presets (`6X + v2A`, `6X + Mini`, `6X only`, `v2A only`, `Stack + 6X`, `Plates only`), conditional layers, and inspector cards for all 15 nodes.
+- **Payload stack placement is illustrative:** baseboard on the Avionics Plate top, module PCB footprint aligned with the plate's Ø6 access holes at (±12.2, ±15.7) mm; mounting method TBC. The top plate (no recovered CAD yet) and airframe frames (future) are documented as the next layers to add.
+- **Upstream shared viewer (no fork):** `camera.auto_fit_controls` added in `hardware-viewer` (`df68af6`, `7da2655`) so control/preset changes re-frame automatically; brand `theme` colours + `wordmark_width` completed upstream (`23ab760`). Hawk Works brand assets in `assets/brand/` and theme colours in `viewer.json` replace the earlier simple marks.
+- **Docs:** added ADR [`0004`](docs/decisions/0004-configurable-viewer.md); updated [`docs/viewer.md`](docs/viewer.md) (with [`docs/images/viewer-stack.png`](docs/images/viewer-stack.png)), [`docs/rights.md`](docs/rights.md), [`docs/provenance.md`](docs/provenance.md), [`docs/open-questions.md`](docs/open-questions.md), README and the hero screenshot.
+
 ## 2026-12-25 — Official CAD in the viewer; shared upstream viewer with brand override
 
 - **Upstream viewer (FortneyManufacturingLLC/hardware-viewer, commit `014feab`):** added optional per-project branding — top-level manifest `brand: { wordmark, favicon }` SVG paths relative to the manifest, validated by the builder, defaulting to the FortneyMFG marks. Schema, README ("Per-project branding"), `viewer/brand/README.md` and `TRADEMARKS.md` updated; existing FortneyMFG repos are unchanged. See the upstream commit.
