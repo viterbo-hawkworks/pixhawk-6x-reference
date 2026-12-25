@@ -1,7 +1,7 @@
 # 0006 — Avionics-Plate-shaped reference carrier; KiCad carriers in the README and 3D viewer
 
 - **Date:** 2026-12-25
-- **Status:** Accepted; extends [ADR 0005](0005-kicad-footprints-and-reference-carriers.md)
+- **Status:** Accepted; extends [ADR 0005](0005-kicad-footprints-and-reference-carriers.md). Superseded in part by [ADR 0007](0007-breakout-carrier-cm5-plate-stack-replacement.md) (2026-12-25): the Avionics-Plate carrier is renamed/expanded to `pixhawk6x-avionics-plate` (4-layer FMU breakout), the viewer GLB becomes `models/kicad_carriers.glb`, and the recovered Avionics Plate is replaced when the KiCad carrier is shown with the stack on. The rest of this record is kept as written.
 - **Deciders:** Jon Fortney (interim custodian, Viterbo HAWK WORKS)
 
 ## Context

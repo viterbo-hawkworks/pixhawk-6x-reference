@@ -4,9 +4,10 @@
 Uses KiCad 8's ``kicad-cli`` to plot PDFs, then PyMuPDF + Pillow to rasterise and
 compose them into ``docs/images/``:
 
-    kicad-plain-x1-pcb.png              kicad-plain-x1-sch.png
-    kicad-plain-pab-pcb.png             kicad-plain-pab-sch.png
-    kicad-plain-avionics-plate-pcb.png  kicad-plain-avionics-plate-sch.png
+    kicad-plain-x1-pcb.png         kicad-plain-x1-sch.png
+    kicad-plain-pab-pcb.png        kicad-plain-pab-sch.png
+    kicad-avionics-plate-pcb.png   kicad-avionics-plate-sch.png
+    kicad-cm5-avionics-pcb.png     kicad-cm5-avionics-sch.png
 
 Run with any Python that has ``kicad-cli`` on PATH or in the default KiCad 8
 location, plus ``pymupdf`` and ``pillow``::
@@ -87,9 +88,11 @@ def composite_board(copper_pdf: Path, over_pdf: Path, zoom: float, box_mm, light
 # the 62 x 46 mm carriers sit at (0..62, 0..46) mm, the Avionics-Plate-shaped carrier at
 # (5..215, 5..215) mm on an A3 sheet.  Stay inside the page so no off-page black is cropped.
 PROJECTS = [
-    ("pixhawk6x-plain-x1", "plain-x1", (0.0, 0.0, 63.4, 47.8), 10.0),
-    ("pixhawk6x-plain-pab", "plain-pab", (0.0, 0.0, 63.4, 47.8), 10.0),
-    ("pixhawk6x-plain-avionics-plate", "plain-avionics-plate", (3.4, 3.4, 216.6, 216.6), 3.0),
+    # project, short name, copper/overlay crop box (page mm), zoom px per pt, plotted copper layers
+    ("pixhawk6x-plain-x1", "plain-x1", (0.0, 0.0, 63.4, 47.8), 10.0, "F.Cu,Edge.Cuts"),
+    ("pixhawk6x-plain-pab", "plain-pab", (0.0, 0.0, 63.4, 47.8), 10.0, "F.Cu,Edge.Cuts"),
+    ("pixhawk6x-avionics-plate", "avionics-plate", (3.4, 3.4, 216.6, 216.6), 3.0, "F.Cu,In1.Cu,In2.Cu,Edge.Cuts"),
+    ("cm5-avionics-plate", "cm5-avionics", (3.4, 3.4, 216.6, 216.6), 3.0, "F.Cu,Edge.Cuts"),
 ]
 
 
@@ -98,12 +101,12 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="p6x-preview-") as td:
         t = Path(td)
-        for project, short, box_mm, zoom in PROJECTS:
+        for project, short, box_mm, zoom, copper_layers in PROJECTS:
             d = CARRIERS / project
             pcb = str(d / f"{project}.kicad_pcb")
 
             copper_pdf = t / f"{project}-copper.pdf"
-            subprocess.run([cli, "pcb", "export", "pdf", "--layers", "F.Cu,Edge.Cuts",
+            subprocess.run([cli, "pcb", "export", "pdf", "--layers", copper_layers,
                             "--output", str(copper_pdf), pcb], check=True, capture_output=True)
             over_pdf = t / f"{project}-over.pdf"
             subprocess.run([cli, "pcb", "export", "pdf",

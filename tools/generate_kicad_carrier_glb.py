@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
-"""Build ``models/kicad_plain_carriers.glb`` from the three KiCad reference carriers.
+"""Build ``models/kicad_carriers.glb`` from the four KiCad reference carriers.
 
 Reads the generated carrier boards (text S-expressions, no pcbnew/CAD kernel needed):
 
     kicad/carriers/pixhawk6x-plain-x1/pixhawk6x-plain-x1.kicad_pcb
     kicad/carriers/pixhawk6x-plain-pab/pixhawk6x-plain-pab.kicad_pcb
-    kicad/carriers/pixhawk6x-plain-avionics-plate/pixhawk6x-plain-avionics-plate.kicad_pcb
+    kicad/carriers/pixhawk6x-avionics-plate/pixhawk6x-avionics-plate.kicad_pcb
+    kicad/carriers/cm5-avionics-plate/cm5-avionics-plate.kicad_pcb
 
-and writes one GLB with three top-level group nodes (viewer layer `node` names):
+and writes one GLB with four top-level group nodes (viewer layer `node` names):
 
     kicad_carrier_x1              plain X1-only carrier, 62 x 46 mm
     kicad_carrier_pab             plain full-PAB carrier, 62 x 46 mm
-    kicad_carrier_avionics_plate  Avionics-Plate-shaped carrier, 210 x 210 mm R5 diamond
+    kicad_carrier_avionics_plate  Pixhawk 6X FMU-breakout carrier, 210 x 210 mm R5 diamond
+    kicad_carrier_cm5_avionics    Raspberry Pi CM5 socket-site carrier, 210 x 210 mm R5 diamond
 
 Coordinate frame ("stack frame" of the shared viewer, glTF Y up, metres in the GLB):
 the official assembly frame, where the module PCB centre is at X = +3.0 mm, Z = 0 and
@@ -52,7 +54,7 @@ from pygltflib import (
 TOOLS = Path(__file__).resolve().parent
 REPO = TOOLS.parent
 CARRIERS = REPO / "kicad" / "carriers"
-OUT = REPO / "models" / "kicad_plain_carriers.glb"
+OUT = REPO / "models" / "kicad_carriers.glb"
 sys.path.insert(0, str(TOOLS))
 
 import kicad_sexp  # noqa: E402
@@ -550,7 +552,7 @@ class Scene3D:
             root_children.append(len(g.nodes) - 1)
 
         g.nodes.append(Node(name=self.name, children=root_children))
-        g.scenes.append(Scene(name="kicad_plain_carriers", nodes=[len(g.nodes) - 1]))
+        g.scenes.append(Scene(name="kicad_carriers", nodes=[len(g.nodes) - 1]))
         g.scene = 0
         g.assets = [Asset(version="2.0", generator=generator)]
         g.buffers = [Buffer(byteLength=len(blob))]
@@ -711,12 +713,13 @@ class CarrierModel:
 CARRIERS_SPEC = [
     ("kicad_carrier_x1", "pixhawk6x-plain-x1", "small"),
     ("kicad_carrier_pab", "pixhawk6x-plain-pab", "small"),
-    ("kicad_carrier_avionics_plate", "pixhawk6x-plain-avionics-plate", "avionics"),
+    ("kicad_carrier_avionics_plate", "pixhawk6x-avionics-plate", "avionics"),
+    ("kicad_carrier_cm5_avionics", "cm5-avionics-plate", "avionics"),
 ]
 
 
 def main() -> None:
-    scene = Scene3D("KiCadPlainCarriers")
+    scene = Scene3D("KiCadCarriers")
     for carrier, project, kind in CARRIERS_SPEC:
         pcb = CARRIERS / project / f"{project}.kicad_pcb"
         board = load_board(pcb)

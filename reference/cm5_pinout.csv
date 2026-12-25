@@ -1,0 +1,201 @@
+pin,connector,signal,description
+1,A,GND,Ground (0?V)
+2,A,GND,Ground (0?V)
+3,A,Ethernet_Pair3_P,Ethernet pair 3 positive (connect to transformer or MagJack)
+4,A,Ethernet_Pair1_P,Ethernet pair 1 positive (connect to transformer or MagJack)
+5,A,Ethernet_Pair3_N,Ethernet pair 3 negative (connect to transformer or MagJack)
+6,A,Ethernet_Pair1_N,Ethernet pair 1 negative (connect to transformer or MagJack)
+7,A,GND,Ground (0?V)
+8,A,GND,Ground (0?V)
+9,A,Ethernet_Pair2_N,Ethernet pair 2 negative (connect to transformer or MagJack)
+10,A,Ethernet_Pair0_N,Ethernet pair 0 negative (connect to transformer or MagJack)
+11,A,Ethernet_Pair2_P,Ethernet pair 2 positive (connect to transformer or MagJack)
+12,A,Ethernet_Pair0_P,Ethernet pair 0 positive (connect to transformer or MagJack)
+13,A,GND,Ground (0?V)
+14,A,GND,Ground (0?V)
+15,A,Ethernet_nLED3,Active-low Ethernet activity indicator (CM5_3.3V signal): typica
+16,A,Fan_Tacho,Fan Tacho input pin internally pulled up with a 1.8?k? to CM5_3.
+17,A,Ethernet_nLED2,Active-low Ethernet speed indicator (CM5_3.3Vsignal): typically 
+18,A,Ethernet_SYNC_OUT,"IEEE1588 SYNC output pin, may be configured to be an input (CM5_"
+19,A,Fan_PWM,Open drain output
+20,A,EEPROM_nWP,Leave floating NB internally pulled up to CM5_3.3V through 100?k
+21,A,LED_nACT,"Active-low Pi activity LED; 20?mA max, 5?V tolerant (VOL?<?0.4?V"
+22,A,GND,Ground (0?V)
+23,A,GND,Ground (0?V)
+24,A,GPIO26,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+25,A,GPIO21,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+26,A,GPIO19,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+27,A,GPIO20,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+28,A,GPIO13,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+29,A,GPIO16,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+30,A,GPIO6,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+31,A,GPIO12,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+32,A,GND,Ground (0?V)
+33,A,GND,Ground (0?V)
+34,A,GPIO5,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+35,A,ID_SC,"(RP1 GPIO 1) GPIO: typically a 3.3?V signal, but can be a 1.8?V "
+36,A,ID_SD,"(RP1 GPIO 0) GPIO: typically a 3.3?V signal, but can be a 1.8?V "
+37,A,GPIO7,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+38,A,GPIO11,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+39,A,GPIO8,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+40,A,GPIO9,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+41,A,GPIO25,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+42,A,GND,Ground (0?V)
+43,A,GND,Ground (0?V)
+44,A,GPIO10,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+45,A,GPIO24,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+46,A,GPIO22,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+47,A,GPIO23,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+48,A,GPIO27,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+49,A,GPIO18,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+50,A,GPIO17,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+51,A,GPIO15,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+52,A,GND,Ground (0?V)
+53,A,GND,Ground (0?V)
+54,A,GPIO4,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+55,A,GPIO14,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+56,A,GPIO3,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+57,A,SD_CLK,SD card clock signal (only available on CM5Lite)
+58,A,GPIO2,"GPIO: typically a 3.3?V signal, but can be a 1.8?V signal by con"
+59,A,GND,Ground (0?V)
+60,A,GND,Ground (0?V)
+61,A,SD_DAT3,SD card/eMMC Data3 signal (only available on CM5Lite)
+62,A,SD_CMD,SD card/eMMC Command signal (only available on CM5Lite)
+63,A,SD_DAT0,SD card/eMMC Data0 signal (only available on CM5Lite)
+64,A,SD_DAT5,SD card/eMMC Data5 signal (only available on CM5Lite)
+65,A,GND,Ground (0?V)
+66,A,GND,Ground (0?V)
+67,A,SD_DAT1,SD card/eMMC Data1 signal (only available on CM5Lite)
+68,A,SD_DAT4,SD card/eMMC Data4 signal (only available on CM5Lite)
+69,A,SD_DAT2,SD card/eMMC Data2 signal (only available on CM5Lite)
+70,A,SD_DAT7,SD card/eMMC Data7 signal (only available on CM5Lite)
+71,A,GND,Ground (0?V)
+72,A,SD_DAT6,SD card/eMMC Data6 signal (only available on CM5Lite)
+73,A,SD_VDD_OVERRIDE,Connect to CM5_3.3V to force SD card/eMMC interface to 1.8?V sig
+74,A,GND,Ground (0?V)
+75,A,SD_PWR_ON,Output to power switch for the SD card; CM5 sets this pin high (
+76,A,VBAT,RTC battery input 2.5?V to 3.5?V; typically 3?V
+77,A,5V_IN,4.75?V to 5.25?V main power input
+78,A,GPIO_VREF,Must be connected to CM5_3.3V (pins 84 and 86) for 3.3?V GPIO0-2
+79,A,5V_IN,4.75?V to 5.25?V; main power input
+80,A,SCL0,I2C clock pin (GPIO39): typically used for camera and display; i
+81,A,5V_IN,4.75?V to 5.25?V; main power input
+82,A,SDA0,I2C data pin (GPIO38): typically used for camera and display; in
+83,A,5V_IN,4.75?V to 5.25?V; main power input
+84,A,CM5_3.3V (Output),3.3?V???5%. Power output max 300?mA per pin for a total of 600?m
+85,A,5V_IN,4.75?V to 5.25?V; main power input
+86,A,CM5_3.3V (Output),3.3?V???5%. Power output max 300?mA per pin for a total of 600?m
+87,A,5V_IN,4.75?V to 5.25?V; main power input
+88,A,CM5_1.8V (Output),1.8?V???5%. Power output max 300?mA per pin for a total of 600?m
+89,A,WL_nDisable,"Can be left floating; if driven low, the Wi?-?Fi interface will "
+90,A,CM5_1.8V (Output),1.8?V???5%. Power output max 300?mA per pin for a total of 600?m
+91,A,BT_nDisable,"Can be left floating; if driven low, the Bluetooth interface wil"
+92,A,PWR_Button,Pull low to force power off or power on from previous software p
+93,A,nRPIBOOT,A low on this pin forces booting from an RPI server (for example
+94,A,CC1,USB PSU PD signal; wire to a USB-C connector to enable 5?A at 5?
+95,A,LED_nPWR,3.3?V signal: active-low output to drive Power On LED; this sign
+96,A,CC2,USB PSU PD signal; wire to a USB-C connector to enable 5?A at 5?
+97,A,CAM_GPIO0,3.3?V signal: can be a GPIO (GPIO34) or part of the bus with pin
+98,A,GND,Ground (0?V)
+99,A,PMIC_Enable,Input; drive low to power off CM5 internally pulled up with a 10
+100,A,CAM_GPIO1,3.3?V signal (GPIO35): internally pulled up with 15?k? to CM5_3.
+101,B,USB_OTG_ID,Input (3.3?V signal): USB OTG pin; internally pulled up; when gr
+102,B,PCIe_CLK_nREQ,Input (3.3?V signal): PCIe clock request pin (low to request PCI
+103,B,USB_N,USB?2.0 D-
+104,B,PCIE_nWAKE,3.3?V signal: PCIe WAKE# signal can be left unconnected if wake 
+105,B,USB_P,USB?2.0 D+
+106,B,PCIE_PWR_EN,"3.3?V signal: active high, used to signal that a PCIe device can"
+107,B,GND,Ground (0?V)
+108,B,GND,Ground (0?V)
+109,B,PCIe_nRST,Output (3.3?V signal): PCIe reset active-low
+110,B,PCIe_CLK_P,PCIe clock-out positive (100?MHz)
+111,B,VBUS_EN,3.3?V signal: active high to signal USB?3.0 ports should be powe
+112,B,PCIe_CLK_N,PCIe clock out negative (100?MHz)
+113,B,GND,Ground (0?V)
+114,B,GND,Ground (0?V)
+115,B,MIPI0_D0_N,MIPI0 D0 negative
+116,B,PCIe_RX_P,Input PCIe GEN 2 RX positive NB external AC coupling capacitor r
+117,B,MIPI0_D0_P,MIPI0 D0 positive
+118,B,PCIe_RX_N,Input PCIe GEN 2 RX negative NB external AC coupling capacitor r
+119,B,GND,Ground (0?V)
+120,B,GND,Ground (0?V)
+121,B,MIPI0_D1_N,MIPI0 D1 negative
+122,B,PCIe_TX_P,Output PCIe GEN 2 TX positive NB AC coupling capacitor included 
+123,B,MIPI0_D1_P,MIPI0 D1 positive
+124,B,PCIe_TX_N,Output PCIe GEN 2 TX positive NB AC coupling capacitor included 
+125,B,GND,Ground (0?V)
+126,B,GND,Ground (0?V)
+127,B,MIPI0_C_N,MIPI0 clock negative
+128,B,USB3-0-RX_N,USB?3.0 port 0 RX input negative
+129,B,MIPI0_C_P,MIPI0 clock positive
+130,B,USB3-0-RX_P,USB?3.0 port 0 RX input positive
+131,B,GND,Ground (0?V)
+132,B,GND,Ground (0?V)
+133,B,MIPI0_D2_N,MIPI0 D2 negative
+134,B,USB3-0-DP,USB?3.0 port 0 DP
+135,B,MIPI0_D2_P,MIPI0 D2 positive
+136,B,USB3-0-DM,USB?3.0 port 0 DM
+137,B,GND,Ground (0?V)
+138,B,GND,Ground (0?V)
+139,B,MIPI0_D3_N,MIPI0 D3 negative
+140,B,USB3-0-TX_N,USB?3.0 port 0 TX output negative NB AC coupling capacitor inclu
+141,B,MIPI0_D3_P,MIPI0 D3 positive
+142,B,USB3-0-TX_P,USB?3.0 port 0 TX output positive NB AC coupling capacitor inclu
+143,B,HDMI1_HOTPLUG,Input HDMI1 hotplug; internally pulled down with a 100?k?. 5?V t
+144,B,GND,Ground (0?V)
+145,B,HDMI1_SDA,Bidirectional HDMI1 SDA; internally pulled up with a 1.8?k?. 5?V
+146,B,HDMI1_TX2_P,Output HDMI1 TX2 positive
+147,B,HDMI1_SCL,Bidirectional HDMI1 SCL; internally pulled up with a 1.8?k?. 5?V
+148,B,HDMI1_TX2_N,Output HDMI1 TX2 negative
+149,B,HDMI1_CEC,Input HDMI1 CEC; internally pulled up with a 27?k?. 5?V tolerant
+150,B,GND,Ground (0?V)
+151,B,HDMI0_CEC,Input HDMI0 CEC; internally pulled up with a 27?k?. 5?V tolerant
+152,B,HDMI1_TX1_P,Output HDMI1 TX1 positive
+153,B,HDMI0_HOTPLUG,Input HDMI0 hotplug; internally pulled down 100?k?. 5?V tolerant
+154,B,HDMI1_TX1_N,Output HDMI1 TX1 negative
+155,B,GND,Ground (0?V)
+156,B,GND,Ground (0?V)
+157,B,USB3-1-RX_N,USB?3.0 port 1 RX input negative
+158,B,HDMI1_TX0_P,Output HDMI1 TX0 positive
+159,B,USB3-1-RX_P,USB?3.0 port 1 RX input positive
+160,B,HDMI1_TX0_N,Output HDMI1 TX0 negative
+161,B,GND,Ground (0?V)
+162,B,GND,Ground (0?V)
+163,B,USB3-1-DP,USB?3.0 port 1 DP
+164,B,HDMI1_CLK_P,Output HDMI1 clock positive
+165,B,USB3-1-DM,USB?3.0 port 1 DM
+166,B,HDMI1_CLK_N,Output HDMI1 clock negative
+167,B,GND,Ground (0?V)
+168,B,GND,Ground (0?V)
+169,B,USB3-1-TX_N,USB?3.0 Port 1 TX output negative NB AC coupling capacitor inclu
+170,B,HDMI0_TX2_P,Output HDMI0 TX2 positive
+171,B,USB3-1-TX_P,USB?3.0 Port 1 TX output positive NB AC coupling capacitor inclu
+172,B,HDMI0_TX2_N,Output HDMI0 TX2 negative
+173,B,GND,Ground (0?V)
+174,B,GND,Ground (0?V)
+175,B,MIPI1_D0_N,MIPI1 D0 negative
+176,B,HDMI0_TX1_P,Output HDMI0 TX1 positive
+177,B,MIPI1_D0_P,MIPI1 D0 positive
+178,B,HDMI0_TX1_N,Output HDMI0 TX1 negative
+179,B,GND,Ground (0?V)
+180,B,GND,Ground (0?V)
+181,B,MIPI1_D1_N,MIPI1 D1 negative
+182,B,HDMI0_TX0_P,Output HDMI0 TX0 positive
+183,B,MIPI1_D1_P,MIPI1 D1 positive
+184,B,HDMI0_TX0_N,Output HDMI0 TX0 negative
+185,B,GND,Ground (0?V)
+186,B,GND,Ground (0?V)
+187,B,MIPI1_C_N,MIPI1 clock negative
+188,B,HDMI0_CLK_P,Output HDMI0 clock positive
+189,B,MIPI1_C_P,MIPI1 clock positive
+190,B,HDMI0_CLK_N,Output HDMI0 clock negative
+191,B,GND,Ground (0?V)
+192,B,GND,Ground (0?V)
+193,B,MIPI1_D2_N,MIPI1 D2 negative
+194,B,MIPI1_D3_N,MIPI1 D3 negative
+195,B,MIPI1_D2_P,MIPI1 D2 positive
+196,B,MIPI1_D3_P,MIPI1 D3 positive
+197,B,GND,Ground (0?V)
+198,B,GND,Ground (0?V)
+199,B,HDMI0_SDA,Bidirectional HDMI0 SDA; internally pulled up with a 1.8?k?. 5?V
+200,B,HDMI0_SCL,Bidirectional HDMI0 SCL; internally pulled up with a 1.8?k?. 5?V

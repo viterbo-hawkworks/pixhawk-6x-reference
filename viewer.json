@@ -16,16 +16,16 @@
     }
   },
   "page": {
-    "title": "Pixhawk 6X + PAB Baseboards + Payload Stack + KiCad Carriers | HAWK WORKS Reference",
+    "title": "Pixhawk 6X + PAB Baseboards + Payload Stack + KiCad Carriers (6X breakout + CM5) | HAWK WORKS Reference",
     "eyebrow": [
       "Viterbo HAWK WORKS",
       "Pixhawk 6X / PAB",
       "Holybro official CAD + payload-standard",
-      "KiCad reference carriers"
+      "KiCad reference carriers: 6X breakout + CM5"
     ],
     "kicker": "HAWK WORKS / PIXHAWK 6X",
     "heading_html": "Pixhawk 6X <span>carrier reference</span>",
-    "lead_html": "Official Holybro CAD of the <strong>Pixhawk 6X (REV8)</strong> module and PAB baseboards. Switch between the <strong>Standard Baseboard v2A (RC08)</strong> and the <strong>Mini Baseboard</strong>, toggle the flight controller, or show the 6X on its own. Or seat it on one of the HAWK WORKS <strong>KiCad reference carriers</strong> — plain X1, plain PAB, or the Avionics-Plate-shaped board. Add the <strong>HAWK WORKS Payload Standard</strong> stack (Bottom Plate + Avionics Plate) for the full airframe view.",
+    "lead_html": "Official Holybro CAD of the <strong>Pixhawk 6X (REV8)</strong> module and PAB baseboards. Switch between the <strong>Standard Baseboard v2A (RC08)</strong> and the <strong>Mini Baseboard</strong>, toggle the flight controller, or show the 6X on its own. Or seat it on one of the HAWK WORKS <strong>KiCad reference carriers</strong> — plain X1, plain PAB, or the Avionics-Plate-shaped FMU breakout board. Add the <strong>HAWK WORKS Payload Standard</strong> stack: with the KiCad Avionics-Plate carrier selected it replaces the recovered Avionics Plate and sits on the sleeves. There is also a separate <strong>CM5 Avionics Plate</strong> (Raspberry Pi CM5 socket site, no 6X).",
     "specs": [
       {
         "label": "Module PCB",
@@ -41,7 +41,7 @@
       },
       {
         "label": "KiCad carriers",
-        "value": "X1 · PAB · Avionics Plate"
+        "value": "X1 · PAB · 6X AP · CM5 AP"
       }
     ],
     "hints": [
@@ -51,7 +51,7 @@
     ],
     "mark_html": "HAWK WORKS <span class=\"sep\">/</span> Viterbo University",
     "stage_badge": "PIXHAWK 6X · PAB + PAYLOAD STACK + KICAD CARRIERS",
-    "note_html": "Geometry: official Holybro CAD (6X REV8 module, Standard Baseboard v2A RC08, Mini Baseboard), the HAWK WORKS Payload Standard model from <code>payload-standard</code> (Bottom Plate, Avionics Plate, sleeves, standoffs, inserts), and 3D models generated from this repo's own <strong>KiCad reference carriers</strong> (<code>kicad/carriers/</code> — see <code>docs/kicad.md</code>). The KiCad carriers are power/ground-only reference boards: not complete PAB baseboards and not hardware-validated. Colours are HAWK WORKS' own — the Holybro STEP files carry none. The 6X/baseboard placement on the Avionics Plate is <strong>illustrative</strong>: the baseboard rests on the plate with the module PCB footprint lined up with the plate's Ø6 access holes; the mounting method is TBC. Top plate and airframes are not in the viewer yet. Not affiliated with or endorsed by Holybro; vendor CAD is used without an explicit license (<code>docs/rights.md</code>) and will be removed on request. Not fabrication data.",
+    "note_html": "Geometry: official Holybro CAD (6X REV8 module, Standard Baseboard v2A RC08, Mini Baseboard), the HAWK WORKS Payload Standard model from <code>payload-standard</code> (Bottom Plate, Avionics Plate, sleeves, standoffs, inserts), and 3D models generated from this repo's own <strong>KiCad reference carriers</strong> (<code>kicad/carriers/</code> — see <code>docs/kicad.md</code>). The plain X1/PAB carriers are power/ground-only reference boards. The <strong>KiCad Avionics-Plate carrier</strong> is an FMU-breakout reference (stock-pinout GPS, telemetry, SPI, debug, PWM, RC, CAN and buzzer ports on the full-PAB footprint) — not a complete PAB baseboard and not hardware-validated. The <strong>CM5 Avionics Plate</strong> is a planning reference for a Raspberry Pi CM5 socket site (+5 V / GND only). Colours are HAWK WORKS' own — the Holybro STEP files carry none. The 6X/baseboard placement on the Avionics Plate is illustrative: the baseboard rests on the plate with the module PCB footprint lined up with the plate's access-hole pattern; the mounting method is TBC. Top plate and airframes are not in the viewer yet. Not affiliated with or endorsed by Holybro or Raspberry Pi; vendor CAD is used without an explicit license (<code>docs/rights.md</code>) and will be removed on request. Not fabrication data.",
     "labels": {
       "count_noun": "parts visible",
       "show_all": "Show all",
@@ -70,7 +70,7 @@
     {
       "id": "baseboard",
       "type": "select",
-      "label": "Baseboard / carrier under the 6X",
+      "label": "Baseboard / carrier",
       "default": "v2a",
       "section": "Baseboard / carrier",
       "wide": true,
@@ -104,6 +104,11 @@
           "value": "kicad_avionics_plate",
           "label": "KiCad Avionics-Plate carrier (210 × 210 mm)",
           "code": "KICAD-AP"
+        },
+        {
+          "value": "cm5_avionics_plate",
+          "label": "KiCad CM5 Avionics Plate (210 × 210 mm, no 6X)",
+          "code": "KICAD-CM5"
         }
       ]
     },
@@ -208,13 +213,84 @@
     {
       "id": "kicad_avionics",
       "label": "KiCad Avionics Plate",
-      "description": "Pixhawk 6X on the Avionics-Plate-shaped KiCad carrier (210 × 210 mm rounded diamond, +5 V/GND only; reference, not hardware-validated)",
+      "description": "Pixhawk 6X on the Avionics-Plate-shaped KiCad carrier — FMU breakout reference (GPS, telemetry, SPI, debug, PWM, RC, CAN, buzzer ports; not a complete baseboard)",
       "view": "iso",
       "controls": {
         "show_fc": true,
         "baseboard": "kicad_avionics_plate",
         "show_stack": false
       }
+    },
+    {
+      "id": "stack_kicad_plate",
+      "label": "Stack + KiCad Plate",
+      "description": "Payload Standard stack with the KiCad Avionics-Plate breakout carrier in place of the recovered Avionics Plate, seated on the sleeves 8 mm lower, 6X on top",
+      "view": "iso",
+      "controls": {
+        "show_fc": true,
+        "baseboard": "kicad_avionics_plate",
+        "show_stack": true
+      }
+    },
+    {
+      "id": "kicad_cm5",
+      "label": "KiCad CM5 Plate",
+      "description": "KiCad CM5 Avionics Plate — Raspberry Pi CM5 socket site (2× 100-pin DF40, 4× M2.5 holes, +5 V/GND only; planning reference, no 6X)",
+      "view": "iso",
+      "controls": {
+        "show_fc": false,
+        "baseboard": "cm5_avionics_plate",
+        "show_stack": false
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "id": "kicad_plate_replaces_stack_plate",
+      "level": "info",
+      "when": {
+        "baseboard": "kicad_avionics_plate",
+        "show_stack": true
+      },
+      "message": "Stack + KiCad Plate: the KiCad Avionics-Plate breakout carrier replaces the recovered Payload Standard Avionics Plate. Plate and 6X are lowered 8 mm so the plate sits on the sleeves; the recovered plate is hidden."
+    },
+    {
+      "id": "kicad_plate_at_carrier_plane",
+      "level": "info",
+      "when": {
+        "baseboard": "kicad_avionics_plate",
+        "show_stack": false
+      },
+      "message": "KiCad Avionics-Plate carrier (FMU breakout reference) shown at the carrier plane under the 6X. Tick the stack to seat it on the sleeves in place of the recovered Avionics Plate."
+    },
+    {
+      "id": "small_kicad_carrier_with_stack",
+      "level": "warn",
+      "when": {
+        "baseboard": [
+          "kicad_x1",
+          "kicad_pab"
+        ],
+        "show_stack": true
+      },
+      "message": "Small KiCad carrier shown at the carrier plane above the recovered Avionics Plate — illustrative only, the two are not mated."
+    },
+    {
+      "id": "cm5_plate_no_6x",
+      "level": "info",
+      "when": {
+        "baseboard": "cm5_avionics_plate"
+      },
+      "message": "KiCad CM5 Avionics Plate: a Raspberry Pi CM5 socket-site planning reference (+5 V / GND only, no Pixhawk 6X). See docs/kicad.md."
+    },
+    {
+      "id": "cm5_plate_with_stack",
+      "level": "warn",
+      "when": {
+        "baseboard": "cm5_avionics_plate",
+        "show_stack": true
+      },
+      "message": "CM5 plate shown at the carrier plane above the Payload Standard stack — illustrative only; the CM5 plate does not mount on the stack in this viewer."
     }
   ],
   "layers": [
@@ -223,8 +299,42 @@
       "glb": "models/pixhawk6x_module_rev8.glb",
       "node": "pixhawk6x_module",
       "when": {
-        "show_fc": true
+        "show_fc": true,
+        "baseboard": [
+          "v2a",
+          "mini",
+          "none",
+          "kicad_x1",
+          "kicad_pab"
+        ]
       },
+      "explode": 1.0
+    },
+    {
+      "id": "fc_module_kicad_ap",
+      "glb": "models/pixhawk6x_module_rev8.glb",
+      "node": "pixhawk6x_module",
+      "when": {
+        "show_fc": true,
+        "baseboard": "kicad_avionics_plate",
+        "show_stack": false
+      },
+      "explode": 1.0
+    },
+    {
+      "id": "fc_module_kicad_ap_stack",
+      "glb": "models/pixhawk6x_module_rev8.glb",
+      "node": "pixhawk6x_module",
+      "when": {
+        "show_fc": true,
+        "baseboard": "kicad_avionics_plate",
+        "show_stack": true
+      },
+      "translation": [
+        0,
+        -0.008,
+        0
+      ],
       "explode": 1.0
     },
     {
@@ -277,7 +387,7 @@
     },
     {
       "id": "kicad_x1_pcb",
-      "glb": "models/kicad_plain_carriers.glb",
+      "glb": "models/kicad_carriers.glb",
       "node": "kicad_carrier_x1",
       "when": {
         "baseboard": "kicad_x1"
@@ -285,7 +395,7 @@
     },
     {
       "id": "kicad_pab_pcb",
-      "glb": "models/kicad_plain_carriers.glb",
+      "glb": "models/kicad_carriers.glb",
       "node": "kicad_carrier_pab",
       "when": {
         "baseboard": "kicad_pab"
@@ -293,10 +403,33 @@
     },
     {
       "id": "kicad_avionics_plate_pcb",
-      "glb": "models/kicad_plain_carriers.glb",
+      "glb": "models/kicad_carriers.glb",
       "node": "kicad_carrier_avionics_plate",
       "when": {
-        "baseboard": "kicad_avionics_plate"
+        "baseboard": "kicad_avionics_plate",
+        "show_stack": false
+      }
+    },
+    {
+      "id": "kicad_avionics_plate_stack_pcb",
+      "glb": "models/kicad_carriers.glb",
+      "node": "kicad_carrier_avionics_plate",
+      "when": {
+        "baseboard": "kicad_avionics_plate",
+        "show_stack": true
+      },
+      "translation": [
+        0,
+        -0.008,
+        0
+      ]
+    },
+    {
+      "id": "kicad_cm5_plate_pcb",
+      "glb": "models/kicad_carriers.glb",
+      "node": "kicad_carrier_cm5_avionics",
+      "when": {
+        "baseboard": "cm5_avionics_plate"
       }
     },
     {
@@ -312,7 +445,15 @@
       "glb": "models/payload_standard_stack.glb",
       "node": "avionics_plate",
       "when": {
-        "show_stack": true
+        "show_stack": true,
+        "baseboard": [
+          "v2a",
+          "mini",
+          "none",
+          "kicad_x1",
+          "kicad_pab",
+          "cm5_avionics_plate"
+        ]
       }
     },
     {
@@ -615,22 +756,34 @@
       }
     },
     "kicad_carrier_avionics_plate": {
-      "title": "KiCad Avionics-Plate-shaped carrier (reference)",
-      "subtitle": "210 × 210 mm rounded diamond · 3.0 mm reference PCB · +5 V / GND only",
+      "title": "KiCad Avionics-Plate carrier — 6X FMU breakout (reference)",
+      "subtitle": "210 × 210 mm rounded diamond · 4 layers · 3.0 mm · full-PAB 6X rotated −90° · JST-GH/SH ports",
       "badge": "KiCad",
-      "description": "3D model generated from the KiCad board kicad/carriers/pixhawk6x-plain-avionics-plate. The PCB is shaped as the Payload Standard Avionics Plate: a 45° rounded diamond with R5 tips (210 × 210 mm bbox), the two wire cut-outs (35 × 15 mm ellipse and 50 × 20 mm R5 slot), four 3.0 mm M3 cardinal holes at (±100, 0) / (0, ±100) mm, and the full-PAB 6X footprint at the plate centre rotated −90° so that the module's four grounded M2 holes land on the plate's (±12.2, ±15.7) mm access-hole pattern. 2×02 header J1 (pins 1, 2 = +5V; 3, 4 = GND), C1 10 µF, C2 100 nF and GND pours connect the power pins; all signal pins are unconnected. Shown here under the 6X at the carrier plane, replacing a baseboard; the Payload Standard stack's own Avionics Plate is a separate recovered reference. Not a complete PAB baseboard; not hardware-validated.",
+      "description": "3D model generated from the KiCad board kicad/carriers/pixhawk6x-avionics-plate (not vendor CAD). The PCB is shaped as the Payload Standard Avionics Plate: a 45° rounded diamond with R5 tips (210 × 210 mm bbox), the two wire cut-outs (35 × 15 mm ellipse and 50 × 20 mm R5 slot), four 3.0 mm M3 cardinal holes at (−100, 0) / (0, −100) mm, and the full-PAB 6X footprint at the plate centre rotated −90° so the module's four grounded M2 holes land on the plate's (−12.2, −15.7) mm access-hole pattern. It breaks the FMU's own PAB pins out to stock-pinout ports: GPS1 (J2, 10-pin GH), GPS2 (J3, 6-pin), TELEM1−3 (J4−J6, 6-pin), UART4 & I2C (J7, 7-pin), I2C (J8, 4-pin flank), SPI (J9, 11-pin), FMU Debug (J10, 10-pin SH), FMU PWM OUT (J11, 10-pin Mini pinout), RC IN (J12, 3-pin, PPM only), CAN1/CAN2 (J13/J14, 4-pin) through TJA1051T/3 transceivers U2/U3 with optional 120 Ω termination R3/R4, a low-side buzzer driver on GPS1 pin 9 (Q1/R1/R2/D1), a 2×02 5 V input header J1 with C1/C2 and a 2×02 servo VDD input header J15. Routing: F.Cu fan-out stubs + GND pour, In1.Cu horizontal lane per net, In2.Cu vertical tap stubs + columns, B.Cu GND plane. Not implemented: IO MCU (no I/O PWM/MAIN, IO debug, IO USB), Ethernet PHY, USB, power path/protection/ID EEPROM, 3.3 V regulator, ESD protection or level shifting. Reference only — not a complete PAB baseboard; not hardware-validated.",
       "fields": [
         {
           "label": "Outline",
-          "value": "210 × 210 mm rounded 45° diamond, R5 tips (AVP-M-001)"
+          "value": "210 × 210 mm rounded 45° diamond, R5 tips (AVP-M-001) · 3.0 mm reference PCB"
         },
         {
-          "label": "Cut-outs / holes",
-          "value": "2 wire cut-outs · 4× Ø3.0 mm NPTH cardinal holes · 4× Ø6 access holes coincide with the 6X's grounded holes"
+          "label": "Stackup",
+          "value": "4 layers: F.Cu (stubs + pour) · In1.Cu lanes · In2.Cu stubs/columns · B.Cu GND plane"
         },
         {
-          "label": "Thickness / rotation",
-          "value": "3.0 mm reference PCB · 6X footprint rotated −90° on the plate frame"
+          "label": "Module site",
+          "value": "Pixhawk6X_Carrier_Module at plate centre, rotated −90°; H1−H4 on (−12.2, −15.7) mm"
+        },
+        {
+          "label": "Ports",
+          "value": "GPS1 · GPS2 · TELEM1−3 · UART4&I2C · I2C · SPI · FMU Debug · FMU PWM OUT · RC IN (PPM) · CAN1/2 · servo VDD"
+        },
+        {
+          "label": "Extras",
+          "value": "TJA1051T/3 CAN transceivers + 120 Ω R3/R4 · 2N7002 buzzer driver · J1 5 V in + C1/C2 · C3−C6 decoupling"
+        },
+        {
+          "label": "Not built",
+          "value": "IO MCU · Ethernet PHY · USB · power path/protection · ID EEPROM · 3.3 V regulator · ESD/level shifting"
         },
         {
           "label": "Status",
@@ -638,8 +791,8 @@
         }
       ],
       "link": {
-        "label": "Avionics-Plate carrier notes",
-        "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/kicad.md#6-reference-plain-carriers"
+        "label": "KiCad library & carrier notes",
+        "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/kicad.md"
       }
     },
     "bottom_plate": {
@@ -737,6 +890,46 @@
           "value": "21 inner grid points (k = 0..5)"
         }
       ]
+    },
+    "kicad_carrier_cm5_avionics": {
+      "title": "KiCad CM5 Avionics Plate — CM5 socket site (planning reference)",
+      "subtitle": "210 × 210 mm rounded diamond · 2 layers · 3.0 mm · Raspberry Pi CM5 sockets J1/J2 · +5 V / GND only",
+      "badge": "KiCad",
+      "description": "3D model generated from the KiCad board kicad/carriers/cm5-avionics-plate (not vendor CAD). Same Payload Standard Avionics Plate outline as the 6X carrier: 45° rounded diamond with R5 tips, two wire cut-outs, four 3.0 mm M3 cardinal holes, 3.0 mm reference PCB. At the plate centre is a Raspberry Pi Compute Module 5 socket site: a 40 × 55 mm module outline, two 100-pin 0.4 mm DF40HC(3.0)-100DS sockets at plate (−17.0, −2.5) mm (J1 = CM5 pins 1−100) and (+17.0, −2.5) mm (J2 = CM5 pins 101−200), and four M2.5 NPTH holes on the CM5's 33 × 48 mm module-hole pattern. A 2×02 5 V input header J3 feeds J1 pins 77/79/81/83/85/87 through a 1.0 mm +5V bus; C1 10 µF and C2 100 nF decouple it; all 51 GND pins return to F.Cu / B.Cu GND pours. Socket placement follows the official Raspberry Pi CM5 IO Board KiCad files and the CM5 datasheet; the socket footprint is this repo's own DF40 land pattern. Power + socket placement only: no 3.3 V / 1.8 V rails, GPIO, Ethernet, USB, HDMI, PCIe, SD, camera/display, ID EEPROM, sequencing or protection. Planning reference — not a complete CM5 carrier and not hardware-validated.",
+      "fields": [
+        {
+          "label": "Outline",
+          "value": "210 × 210 mm rounded 45° diamond, R5 tips · 2 layers · 3.0 mm reference PCB"
+        },
+        {
+          "label": "CM5 site",
+          "value": "40 × 55 mm module outline at plate centre · 4× M2.5 NPTH on 33 × 48 mm (plate −16.5, −24 mm)"
+        },
+        {
+          "label": "Sockets",
+          "value": "J1 / J2 = Hirose DF40HC(3.0)-100DS-0.4V land pattern at plate (−17.0, −2.5) mm (34 mm apart)"
+        },
+        {
+          "label": "Power",
+          "value": "+5V: J3 2×02 · 1.0 mm bus · J1 pins 77/79/81/83/85/87 · C1 10 µF + C2 100 nF · GND pours (51 pins)"
+        },
+        {
+          "label": "Not built",
+          "value": "3.3 V / 1.8 V rails · GPIO · Ethernet · USB · HDMI · PCIe · SD · camera/display · ID EEPROM · sequencing"
+        },
+        {
+          "label": "Provenance",
+          "value": "Raspberry Pi CM5 datasheet + CM5 IO Board KiCad files (RP-008099-DD-1); planning reference"
+        },
+        {
+          "label": "Status",
+          "value": "KiCad 8.0.4 ERC/DRC clean · planning reference only · not hardware-validated"
+        }
+      ],
+      "link": {
+        "label": "KiCad library & carrier notes",
+        "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/kicad.md"
+      }
     }
   },
   "build": {

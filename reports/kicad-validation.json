@@ -197,7 +197,7 @@
         }
       }
     },
-    "pixhawk6x-plain-avionics-plate": {
+    "pixhawk6x-avionics-plate": {
       "erc_violations": 0,
       "drc": {
         "violations": 0,
@@ -205,9 +205,72 @@
         "schematic_parity": 0
       },
       "nets": {
-        "+5V": 8,
-        "GND": 51,
-        "single_pin_unconnected": 103
+        "+5V": 24,
+        "BUZZER_DRV": 2,
+        "BUZZER_GATE": 3,
+        "BUZZER_N": 3,
+        "CAN1_H": 3,
+        "CAN1_L": 3,
+        "CAN1_RX": 2,
+        "CAN1_TX": 2,
+        "CAN2_H": 3,
+        "CAN2_L": 3,
+        "CAN2_RX": 2,
+        "CAN2_TX": 2,
+        "FMU_CH1": 2,
+        "FMU_CH2": 2,
+        "FMU_CH3": 2,
+        "FMU_CH4": 2,
+        "FMU_CH5": 2,
+        "FMU_CH6": 2,
+        "FMU_CH7": 2,
+        "FMU_CH8": 2,
+        "FMU_VDD_3V3": 8,
+        "FMU_nRST": 2,
+        "GND": 75,
+        "GPS1_RX": 2,
+        "GPS1_TX": 2,
+        "GPS2_RX": 2,
+        "GPS2_TX": 2,
+        "I2C1_SCL": 2,
+        "I2C1_SDA": 2,
+        "I2C2_SCL": 2,
+        "I2C2_SDA": 2,
+        "I2C3_SCL": 3,
+        "I2C3_SDA": 3,
+        "NFC_GPIO": 3,
+        "PH11": 2,
+        "PPM": 2,
+        "SAFETY_LED": 2,
+        "SAFETY_SWITCH": 2,
+        "SPI_CS1": 2,
+        "SPI_CS2": 2,
+        "SPI_DRDY1": 2,
+        "SPI_DRDY2": 2,
+        "SPI_MISO": 2,
+        "SPI_MOSI": 2,
+        "SPI_SCK": 3,
+        "SPI_SYNC": 2,
+        "SPI_nRESET": 2,
+        "SWCLK": 2,
+        "SWDIO": 2,
+        "TELEM1_CTS": 2,
+        "TELEM1_RTS": 2,
+        "TELEM1_RX": 2,
+        "TELEM1_TX": 2,
+        "TELEM2_CTS": 2,
+        "TELEM2_RTS": 2,
+        "TELEM2_RX": 2,
+        "TELEM2_TX": 2,
+        "TELEM3_CTS": 2,
+        "TELEM3_RTS": 2,
+        "TELEM3_RX": 2,
+        "TELEM3_TX": 2,
+        "UART4_RX": 2,
+        "UART4_TX": 2,
+        "USART3_RX": 2,
+        "USART3_TX": 2,
+        "VDD_SERVO": 2
       },
       "board": {
         "size_mm": [
@@ -215,6 +278,7 @@
           210.0
         ],
         "thickness_mm": 3.0,
+        "copper_layers": 4,
         "u1": {
           "footprint": "Pixhawk6X_Carrier_Module",
           "at_mm": [
@@ -226,32 +290,39 @@
         "footprints": [
           "C1",
           "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "D1",
           "J1",
+          "J10",
+          "J11",
+          "J12",
+          "J13",
+          "J14",
+          "J15",
+          "J2",
+          "J3",
+          "J4",
+          "J5",
+          "J6",
+          "J7",
+          "J8",
+          "J9",
           "MH1",
           "MH2",
           "MH3",
           "MH4",
-          "U1"
+          "Q1",
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "U1",
+          "U2",
+          "U3"
         ],
-        "gnd_pads": 51,
-        "v5_pads": 8,
-        "v5_track_widths_mm": [
-          0.2,
-          0.4,
-          0.5,
-          1.0
-        ],
-        "track_segments": 10,
-        "zones": {
-          "F.Cu": {
-            "net": "GND",
-            "filled_area_mm2": 21362.5
-          },
-          "B.Cu": {
-            "net": "GND",
-            "filled_area_mm2": 21470.2
-          }
-        },
         "plate_holes_mm": {
           "H1": [
             12.2,
@@ -269,6 +340,151 @@
             -12.2,
             -15.7
           ]
+        },
+        "lanes": 73,
+        "tap_stubs_and_columns": 170,
+        "f_cu_segments": 283,
+        "vias": 340,
+        "track_widths_mm": [
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.5,
+          0.6,
+          1.0
+        ],
+        "zones": {
+          "F.Cu": {
+            "net": "GND",
+            "filled_area_mm2": 20186.4
+          },
+          "B.Cu": {
+            "net": "GND",
+            "filled_area_mm2": 21198.4
+          }
+        },
+        "edge_cuts": {
+          "outer_items": 8,
+          "ellipse_segments": 72,
+          "slot_items": 8
+        }
+      }
+    },
+    "cm5-avionics-plate": {
+      "erc_violations": 0,
+      "drc": {
+        "violations": 0,
+        "unconnected_items": 0,
+        "schematic_parity": 0
+      },
+      "nets": {
+        "+5V": 10,
+        "GND": 55,
+        "single_pin_unconnected": 143
+      },
+      "board": {
+        "size_mm": [
+          210.0,
+          210.0
+        ],
+        "thickness_mm": 3.0,
+        "copper_layers": 2,
+        "footprints": [
+          "C1",
+          "C2",
+          "J1",
+          "J2",
+          "J3",
+          "MH1",
+          "MH2",
+          "MH3",
+          "MH4",
+          "MH5",
+          "MH6",
+          "MH7",
+          "MH8"
+        ],
+        "sockets": {
+          "J1": {
+            "at_mm": [
+              93.0,
+              112.5
+            ],
+            "pins": "CM5 1-100"
+          },
+          "J2": {
+            "at_mm": [
+              127.0,
+              112.5
+            ],
+            "pins": "CM5 101-200"
+          },
+          "footprint": "Hirose_DF40HC(3.0)-100DS-0.4V_2x50_P0.4mm",
+          "rotation_deg": 180.0,
+          "pitch_mm": 0.4
+        },
+        "module_holes_mm": {
+          "MH1": [
+            16.5,
+            24.0
+          ],
+          "MH2": [
+            -16.5,
+            24.0
+          ],
+          "MH3": [
+            16.5,
+            -24.0
+          ],
+          "MH4": [
+            -16.5,
+            -24.0
+          ]
+        },
+        "v5_pads_mm": [
+          [
+            91.46,
+            117.9
+          ],
+          [
+            91.46,
+            118.3
+          ],
+          [
+            91.46,
+            118.7
+          ],
+          [
+            91.46,
+            119.1
+          ],
+          [
+            91.46,
+            119.5
+          ],
+          [
+            91.46,
+            119.9
+          ]
+        ],
+        "track_widths_mm": [
+          0.2,
+          0.5,
+          0.8,
+          1.0
+        ],
+        "f_cu_segments": 8,
+        "zones": {
+          "F.Cu": {
+            "net": "GND",
+            "filled_area_mm2": 21263.1
+          },
+          "B.Cu": {
+            "net": "GND",
+            "filled_area_mm2": 21437.9
+          }
         },
         "edge_cuts": {
           "outer_items": 8,
@@ -321,11 +537,25 @@
         105.0
       ]
     },
-    "triangles": 12709,
-    "bytes": 930540
+    "kicad_carrier_cm5_avionics": {
+      "x_mm": [
+        -102.0,
+        108.0
+      ],
+      "y_mm": [
+        -1.0,
+        2.07
+      ],
+      "z_mm": [
+        -105.0,
+        105.0
+      ]
+    },
+    "triangles": 26779,
+    "bytes": 1948560
   },
-  "checks_passed": 120,
-  "checks_total": 120,
+  "checks_passed": 160,
+  "checks_total": 160,
   "failures": [],
   "status": "PASS"
 }
