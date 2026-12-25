@@ -4,7 +4,7 @@ Live viewer (GitHub Pages): **<https://viterbo-hawkworks.github.io/pixhawk-6x-re
 
 Offline copy: [`../exports/pixhawk-6x-viewer.html`](../exports/pixhawk-6x-viewer.html) (same file as [`index.html`](index.html); embeds every GLB, the CSS and the JS, so it needs no network once downloaded).
 
-![HawkWorks Pixhawk 6X reference viewer](images/viewer-hero.png)
+![HAWK WORKS Pixhawk 6X reference viewer](images/viewer-hero.png)
 
 *Exploded view: the Pixhawk 6X module lifted off the Standard Baseboard v2A bay.*
 
@@ -17,7 +17,7 @@ The viewer is a small configurator built on the shared FortneyMFG `hardware-view
   - **Standard Baseboard v2A (RC08)** (default) — official Holybro assembly CAD;
   - **Mini Baseboard** — official Holybro Mini Baseboard "3D simple" CAD;
   - **No baseboard (module only)**.
-- **HawkWorks Payload Standard stack** — checkbox / **Payload stack** chip adds the **Bottom Plate** and **Avionics Plate** (plus four sleeves, four press-fit standoffs and 21 M3 inserts) from [`payload-standard`](https://github.com/viterbo-hawkworks/payload-standard).
+- **HAWK WORKS Payload Standard stack** — checkbox / **Payload stack** chip adds the **Bottom Plate** and **Avionics Plate** (plus four sleeves, four press-fit standoffs and 21 M3 inserts) from [`payload-standard`](https://github.com/viterbo-hawkworks/payload-standard).
 
 Quick presets: **6X + v2A**, **6X + Mini**, **6X only**, **v2A only**, **Stack + 6X**, **Plates only**. Each preset sets the controls and re-fits the view.
 
@@ -36,7 +36,7 @@ All GLBs share one **stack frame** (glTF Y up, metres): the official assembly's 
 | `fc_module` | `models/pixhawk6x_module_rev8.glb` | `pixhawk6x_module` → `module_case`, `module_pcb`, `module_pab_plugs`, `module_details` | Official Holybro REV8 module assembly: top/mid/base housings, corner screws, PCB, card sockets, small parts, underside PAB X1/X2 plugs (highlighted gold). 3.45 MB, 53,190 triangles |
 | `v2a_case`, `v2a_pcb`, `v2a_ports` | `models/pab_baseboard_v2a_rc08.glb` | `pab_baseboard_v2a` → `baseboard_case`, `baseboard_pcb`, `baseboard_ports` | Official Standard Baseboard v2A RC08: top/bottom housings + front block, main PCB, combined ports/PCBA solid. **One loose thin flat piece that hangs ~20 mm below the board in the vendor CAD (the ribbon-like tab) is excluded** — solid index 1 of the baseboard component. 1.86 MB, 33,983 triangles |
 | `mini_case`, `mini_pcb`, `mini_ports` | `models/pab_baseboard_mini.glb` | `pab_baseboard_mini` → `mini_case`, `mini_pcb`, `mini_ports` | Official Holybro Mini Baseboard simple CAD: top/bottom housing, PCB, Molex 6-pin power connector and the two DF40 PAB receptacles (gold). Rotated 180° about Y and shifted (+1.7 mm X, +0.16 mm Y) so the receptacles sit under the module's X1/X2 plugs with the 3.00 mm gap. 0.64 MB, 11,696 triangles |
-| `stack_bottom`, `stack_avionics`, `stack_hardware` | `models/payload_standard_stack.glb` | `payload_standard` → `bottom_plate`, `avionics_plate`, `sleeves`, `standoffs`, `m3_inserts` | HawkWorks Payload Standard model converted from `payload-standard/models/payload_standard.glb` (commit `33dd96d`): Bottom Plate, rounded-diamond Avionics Plate, four sleeves, four standoffs, 21 M3 inserts. 1.17 MB, 24,428 triangles |
+| `stack_bottom`, `stack_avionics`, `stack_hardware` | `models/payload_standard_stack.glb` | `payload_standard` → `bottom_plate`, `avionics_plate`, `sleeves`, `standoffs`, `m3_inserts` | HAWK WORKS Payload Standard model converted from `payload-standard/models/payload_standard.glb` (commit `33dd96d`): Bottom Plate, rounded-diamond Avionics Plate, four sleeves, four standoffs, 21 M3 inserts. 1.17 MB, 24,428 triangles |
 
 The built `docs/index.html` / `exports/pixhawk-6x-viewer.html` is about 9.7 MB because all four models are embedded.
 
@@ -63,7 +63,7 @@ This is an **illustrative arrangement, not a verified mount**. The standard's 4�
 | [`../models/payload_standard_stack.glb`](../models/payload_standard_stack.glb) | Payload Standard stack (read from the payload-standard GLB and re-framed) |
 | [`../viewer.json`](../viewer.json) | Manifest: `brand` (wordmark, favicon, theme), `controls`, `presets`, `layers` with `when` conditions, `camera.auto_fit_controls`, `explode`, `inspector`, output paths |
 | [`../docs/index.html`](index.html), [`../exports/pixhawk-6x-viewer.html`](../exports/pixhawk-6x-viewer.html) | Built single-file viewer |
-| [`../assets/brand/`](../assets/brand/) | Hawk Works wordmark, favicon and related brand assets used through the manifest `brand` override (wordmark, favicon, theme) |
+| [`../assets/brand/`](../assets/brand/) | Full HAWK WORKS brand kit (banner, stacked lockups, V-Hawk mascot, viewer wordmark/favicon, Viterbo University signatures) used through the manifest `brand` override (wordmark, favicon, wordmark width, theme) |
 | [`../.github/workflows/pages.yml`](../.github/workflows/pages.yml) | Calls the shared `FortneyManufacturingLLC/hardware-viewer/.github/workflows/pages.yml@main` reusable workflow, which builds `viewer.json` and deploys `docs/` |
 
 **Sources** (official Holybro files are downloaded from <https://docs.holybro.com/autopilot/pixhawk-baseboards/download>; not committed):
@@ -72,7 +72,7 @@ This is an **illustrative arrangement, not a verified mount**. The standard's 4�
 - `Pixhawk-Basemini-3D-simple.stp` — SHA-256 `974a8cd934da4c22b5d64bb4c74574fd79f2e93f3cada805195e8e35278c9631` (Mini Baseboard).
 - `payload-standard/models/payload_standard.glb` — SHA-256 `201808246a6a5c251afd3f5dfb5a93b1e46fbcc207600d838c9a59d7f4ec30e4` at payload-standard commit `33dd96d`.
 
-**Colours:** none of the Holybro STEP files carry usable colour data, so all colours are HawkWorks' own palette (metal greys, dark green PCBs, gold for the PAB link and Mini receptacles, neutral tones for small parts, carbon/steel-blue/brass/copper for the Payload Standard stack).
+**Colours:** none of the Holybro STEP files carry usable colour data, so all colours are HAWK WORKS' own palette (metal greys, dark green PCBs, gold for the PAB link and Mini receptacles, neutral tones for small parts, carbon/steel-blue/brass/copper for the Payload Standard stack).
 
 **What was simplified:** meshes are tessellated and clustered for web display; tiny fillets, silk-screen, copper and features below the clustering resolution are not represented. The Mini Baseboard comes from Holybro's "3D simple" model, which is coarser than the v2A assembly. Treat the viewer as a visual/assembly reference, **not** as dimensional or fabrication data.
 
@@ -84,8 +84,8 @@ python tools/generate_viewer_models.py --holybro-dir "C:\path\to\holybro" `
     --payload-glb ..\payload-standard\models\payload_standard.glb
 
 # 2. Self-contained viewer (from a sibling hardware-viewer checkout; CI does this automatically)
-python ..\hardware-viewer\tools\build_viewer.py viewer.json --check
-python ..\hardware-viewer\tools\build_viewer.py viewer.json
+python ..\..\hardware-viewer\tools\build_viewer.py viewer.json --check
+python ..\..\hardware-viewer\tools\build_viewer.py viewer.json
 
 # 3. Reference data and local links
 python tools\check_reference.py
@@ -97,10 +97,25 @@ GitHub Pages is set to deploy from **GitHub Actions** (Settings → Pages → So
 
 There is **no viewer fork in this repo**. The shared `FortneyManufacturingLLC/hardware-viewer` gained the features this page needs:
 
-- **`brand` manifest object** (upstream commit `014feab`): `brand.wordmark` and `brand.favicon` point to SVG files relative to the manifest; omitted fields keep the FortneyMFG defaults. Later upstream work (2026-12-25, HawkWorks branding) also added `brand.wordmark_width` and `brand.theme` colours used in this manifest.
+- **`brand` manifest object** (upstream commit `014feab`): `brand.wordmark` and `brand.favicon` point to SVG files relative to the manifest; omitted fields keep the FortneyMFG defaults. Later upstream work (2026-12-25, HAWK WORKS branding) also added `brand.wordmark_width` and `brand.theme` colours used in this manifest.
 - **`camera.auto_fit_controls`** (upstream commits `df68af6`, `7da2655`): with no `camera.frames`, the viewer re-fits the visible geometry at load, on resize, after every control/preset change and when a preset view is chosen. That is what makes switching the 6X, baseboards and the Payload stack re-frame automatically. Default behaviour for existing FortneyMFG repos is unchanged when the option is absent.
 
-This repo's `.github/workflows/pages.yml` is the ordinary three-line reuse pattern against upstream `@main`; the HawkWorks marks and theme live in this repo's brand assets and `viewer.json`.
+This repo's `.github/workflows/pages.yml` is the ordinary three-line reuse pattern against upstream `@main`; the HAWK WORKS marks and theme live in this repo's brand assets and `viewer.json`.
+
+### Viterbo HAWK WORKS branding
+
+The masthead uses the white HAWK WORKS / VITERBO UNIVERSITY lockup with the official V-Hawk mascot (`assets/brand/hawkworks-wordmark-white.svg`, shown 260 px wide on desktop) and the V-Hawk favicon. `brand.theme` applies the Viterbo palette through upstream CSS custom properties:
+
+| Key | Value | Where it shows |
+|---|---|---|
+| `primary` | `#1f2f5f` Viterbo Navy | Headings, primary buttons, active controls, links, spec values |
+| `primary_dark` | `#141f42` | Primary hover states and toasts |
+| `accent` | `#a51e36` Viterbo Red | Kicker, heading emphasis, status dot, stage mark, inspector top rule, selection marker |
+| `masthead_top` / `masthead_bottom` | `#2a4079` / `#18264d` | Masthead gradient around Navy |
+| `masthead_border` | `#74c4d6` Flood Blue | Thin rule below the masthead |
+| `stage` | `#eef2f7` | Canvas backdrop |
+
+Red is kept off the Navy masthead: the full-color V-Hawk carries its own red and white safety stroke, and red text appears only on white surfaces. The full palette, lockup rules, and trademark notes are in the [HAWK WORKS brand guide](https://github.com/viterbo-hawkworks/hawkworks-handbook/blob/main/docs/brand.md#3d-viewers).
 
 ## What the viewer is not
 
@@ -112,6 +127,7 @@ This repo's `.github/workflows/pages.yml` is the ordinary three-line reuse patte
 ## Licensing of the viewer files
 
 - Viewer code embedded in `docs/index.html` and `exports/pixhawk-6x-viewer.html`: **GPL-3.0-only**, unmodified from [`FortneyManufacturingLLC/hardware-viewer`](https://github.com/FortneyManufacturingLLC/hardware-viewer) (license text: [`../LICENSES/GPL-3.0-only.txt`](../LICENSES/GPL-3.0-only.txt)).
-- `models/pixhawk6x_module_rev8.glb`, `models/pab_baseboard_v2a_rc08.glb`, `models/pab_baseboard_mini.glb`: converted from Holybro's official STEP files; not open-licensed to HawkWorks; used with the custodian's risk acceptance.
+- `models/pixhawk6x_module_rev8.glb`, `models/pab_baseboard_v2a_rc08.glb`, `models/pab_baseboard_mini.glb`: converted from Holybro's official STEP files; not open-licensed to HAWK WORKS; used with the custodian's risk acceptance.
 - `models/payload_standard_stack.glb`: converted from first-party `payload-standard` work.
-- `viewer.json`, generator script, docs and brand assets: first-party; no license chosen yet under the organization's pending-license policy.
+- `viewer.json`, generator script and docs: first-party HAWK WORKS work; no license chosen yet under the organization's pending-license policy.
+- Brand assets in `assets/brand/`: Viterbo University and HAWK WORKS trademarks used to identify the program; not open-licensed. The V-Hawk mascot and VITERBO wordmark are taken unmodified from the 2021 Viterbo Brand Guidelines; see [Trademarks and permissions](https://github.com/viterbo-hawkworks/hawkworks-handbook/blob/main/docs/brand.md#trademarks-and-permissions).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build all GLB models for the HawkWorks Pixhawk 6X reference viewer.
+"""Build all GLB models for the HAWK WORKS Pixhawk 6X reference viewer.
 
 Sources (official Holybro files are NOT committed; download them from
 https://docs.holybro.com/autopilot/pixhawk-baseboards/download):
@@ -15,7 +15,7 @@ https://docs.holybro.com/autopilot/pixhawk-baseboards/download):
      -> models/pab_baseboard_mini.glb
 
   3. ../payload-standard/models/payload_standard.glb (or --payload-glb PATH)
-     HawkWorks Payload Standard model from the payload-standard repo (Bottom Plate, Avionics Plate,
+     HAWK WORKS Payload Standard model from the payload-standard repo (Bottom Plate, Avionics Plate,
      sleeves, standoffs, M3 inserts), rotated/translated so the Avionics Plate top sits under the
      baseboard bottom and the module PCB footprint lines up with the plate's Ø6 access holes.
      -> models/payload_standard_stack.glb
@@ -27,7 +27,7 @@ Coordinate frame ("stack frame"): the official assembly frame, Y up, metres in t
 
 Rights: Holybro's STEP files carry no license statement; they are used for this viewer at the
 interim custodian's accepted risk and removed on request (docs/rights.md, ADR 0003). The Payload
-Standard model is first-party HawkWorks work.
+Standard model is first-party HAWK WORKS work.
 
 Requirements: cadquery (OCP) and pygltflib. Run from the repository root:
     python tools/generate_viewer_models.py --holybro-dir C:\\path\\to\\holybro
@@ -90,7 +90,7 @@ MATERIALS = {
     "comp_ceramic":      ((0.480, 0.440, 0.370), 0.05, 0.55),
     "comp_gold":         ((0.700, 0.540, 0.220), 0.88, 0.30),
     "comp_silver":       ((0.500, 0.520, 0.550), 0.85, 0.33),
-    # HawkWorks Payload Standard (colours matched to the payload-standard viewer)
+    # HAWK WORKS Payload Standard (colours matched to the payload-standard viewer)
     "payload_bottom":    ((0.085, 0.105, 0.135), 0.15, 0.58),
     "payload_avionics":  ((0.400, 0.560, 0.700), 0.35, 0.40),
     "payload_standoff":  ((0.680, 0.450, 0.180), 0.85, 0.30),
@@ -371,7 +371,7 @@ def build_module(module_solids) -> GLB:
             continue
         g.add("pixhawk6x_module", node, colour, *tri)
     g.write(MODELS / "pixhawk6x_module_rev8.glb", "Pixhawk6X_Module_REV8",
-            "HawkWorks pixhawk-6x-reference tools/generate_viewer_models.py (official Holybro REV8 assembly)")
+            "HAWK WORKS pixhawk-6x-reference tools/generate_viewer_models.py (official Holybro REV8 assembly)")
     return g
 
 
@@ -389,7 +389,7 @@ def build_v2a(base_solids) -> GLB:
         if tri is not None:
             g.add("pab_baseboard_v2a", node, colour, *tri)
     g.write(MODELS / "pab_baseboard_v2a_rc08.glb", "PAB_Baseboard_v2A_RC08",
-            "HawkWorks pixhawk-6x-reference tools/generate_viewer_models.py (official Holybro v2A RC08 assembly)")
+            "HAWK WORKS pixhawk-6x-reference tools/generate_viewer_models.py (official Holybro v2A RC08 assembly)")
     return g
 
 
@@ -422,7 +422,7 @@ def build_mini(mini_parts) -> GLB:
             if tri is not None:
                 g.add("pab_baseboard_mini", node, colour, *tri)
     g.write(MODELS / "pab_baseboard_mini.glb", "PAB_Baseboard_Mini",
-            "HawkWorks pixhawk-6x-reference tools/generate_viewer_models.py (official Holybro Mini Baseboard model)")
+            "HAWK WORKS pixhawk-6x-reference tools/generate_viewer_models.py (official Holybro Mini Baseboard model)")
     return g
 
 
@@ -455,7 +455,7 @@ def build_payload(payload_glb: Path) -> GLB:
             nrm2 = payload_nrm(nrm)
             g.add("payload_standard", node, colour, pos2, nrm2)
     g.write(MODELS / "payload_standard_stack.glb", "Payload_Standard_Stack",
-            "HawkWorks pixhawk-6x-reference tools/generate_viewer_models.py (from payload-standard models/payload_standard.glb)")
+            "HAWK WORKS pixhawk-6x-reference tools/generate_viewer_models.py (from payload-standard models/payload_standard.glb)")
     return g
 
 

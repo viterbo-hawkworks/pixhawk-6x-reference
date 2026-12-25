@@ -1,6 +1,6 @@
 # The Pixhawk 6X module
 
-**Source note:** Compiled on 2026-12-25 from the Pixhawk Standards (DS-010 v0.7.0, DS-012 v0.4.0, DS-019) and Holybro / PX4 documentation. Not yet checked against HawkWorks hardware. See [`provenance.md`](provenance.md).
+**Source note:** Compiled on 2026-12-25 from the Pixhawk Standards (DS-010 v0.7.0, DS-012 v0.4.0, DS-019) and Holybro / PX4 documentation. Not yet checked against HAWK WORKS hardware. See [`provenance.md`](provenance.md).
 
 ## 1. What it is
 
@@ -16,7 +16,7 @@ On the stock aircraft the baseboard supplies the power path, the protected perip
 | **Pixhawk 6X Pro** | FMUv6X (DS-012) | STM32H753 | Same PAB interface and baseboard options, but industrial IMU set (ADIS16470 + IIM-42652 + ICM-45686); taller module (38.8 × 31.8 × 30.1 mm, 50 g) |
 | **Pixhawk 6X-RT** | FMUv6X-RT (DS-020) | NXP i.MX RT1176 (Cortex-M7 1 GHz + M4 400 MHz) | Different vendor/SoC, PAB-compatible, separate firmware target (`px4_fmu-v6xrt_default`). **Not** covered pin-for-pin by this repo |
 
-**HawkWorks:** the third-year record only says "Pixhawk 6X" — the variant, revision and baseboard are **TBC**. Do not assume the baseboard pinouts in [`baseboard-pinouts.md`](baseboard-pinouts.md) or the firmware target apply until that is confirmed.
+**HAWK WORKS:** the third-year record only says "Pixhawk 6X" — the variant, revision and baseboard are **TBC**. Do not assume the baseboard pinouts in [`baseboard-pinouts.md`](baseboard-pinouts.md) or the firmware target apply until that is confirmed.
 
 ## 3. Current specification (Pixhawk 6X, Rev 8)
 
@@ -97,4 +97,4 @@ The public sources do not agree everywhere. Where they differ, this repo prefers
 
 ## 7. Open questions
 
-See [`open-questions.md`](open-questions.md). The short list for this page: which 6X variant, module revision, baseboard and firmware are actually in the HawkWorks fleet?
+See [`open-questions.md`](open-questions.md). The short list for this page: which 6X variant, module revision, baseboard and firmware are actually in the HAWK WORKS fleet?

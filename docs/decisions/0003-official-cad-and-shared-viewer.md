@@ -2,16 +2,16 @@
 
 - **Date:** 2026-12-25
 - **Status:** Accepted — supersedes [ADR 0002](0002-viewer-and-first-party-model.md)
-- **Deciders:** Jon Fortney (owner, Fortney Manufacturing LLC; interim custodian, Viterbo HawkWorks)
+- **Deciders:** Jon Fortney (owner, Fortney Manufacturing LLC; interim custodian, Viterbo HAWK WORKS)
 
 ## Context
 
-[ADR 0002](0002-viewer-and-first-party-model.md) chose two conservative things to get a 3D viewer shipped: a first-party simplified envelope model (because Holybro's STEP/schematics carry no license and Holybro's site terms prohibit copying without permission), and a local GPL-3.0-only fork of the FortneyMFG `hardware-viewer` with new HawkWorks branding (because upstream hard-coded the FortneyMFG masthead/favicon and reserved its brand assets).
+[ADR 0002](0002-viewer-and-first-party-model.md) chose two conservative things to get a 3D viewer shipped: a first-party simplified envelope model (because Holybro's STEP/schematics carry no license and Holybro's site terms prohibit copying without permission), and a local GPL-3.0-only fork of the FortneyMFG `hardware-viewer` with new HAWK WORKS branding (because upstream hard-coded the FortneyMFG masthead/favicon and reserved its brand assets).
 
 After seeing the result, the custodian made two decisions:
 
 1. **Use Holybro's official CAD anyway.** *"I doubt they care... ask for forgiveness if need be lol."* This is a non-commercial university drone-program reference that credits Holybro and links to the official downloads. The legal position from the rights review has not changed — there is still no permission — but the custodian accepts the risk.
-2. **Don't fork the viewer.** The custodian owns both Fortney Manufacturing LLC and the HawkWorks interim custodianship, so the honest fix is to let the shared viewer take per-project branding instead of copying it.
+2. **Don't fork the viewer.** The custodian owns both Fortney Manufacturing LLC and the HAWK WORKS interim custodianship, so the honest fix is to let the shared viewer take per-project branding instead of copying it.
 
 To support (2), the shared [`FortneyManufacturingLLC/hardware-viewer`](https://github.com/FortneyManufacturingLLC/hardware-viewer) was updated on 2026-12-25 (commit `014feab`): an optional top-level manifest object `brand: { wordmark, favicon }` with SVG paths relative to the manifest now replaces the default FortneyMFG masthead and favicon. Omitted fields keep the FortneyMFG defaults; the builder validates the SVGs; the schema, README, brand README and `TRADEMARKS.md` were updated. The FortneyMFG brand assets remain all rights reserved and are not copied.
 
@@ -19,9 +19,9 @@ To support (2), the shared [`FortneyManufacturingLLC/hardware-viewer`](https://g
 
 1. **Official CAD in the viewer.** `tools/generate_official_viewer_model.py` *(replaced by `tools/generate_viewer_models.py` in ADR 0004)* converted Holybro's official `pixhawk6x-REV8-basev2-A-rc08.stp` (6X REV8 module + Standard Baseboard v2A RC08) into `models/pixhawk6x_basev2a.glb` (tessellated, vertex-clustered to ~88k triangles, indexed; 5.35 MB). The STEP file itself is **not committed**. The first-party GLBs and `tools/generate_viewer_models.py` introduced by ADR 0002 are removed; they remain in git history.
 2. **Risk accepted and documented.** `docs/rights.md` records that the CAD has no license, that the custodian accepted the risk, that the GLB is a derivative of Holybro's file, that it is not licensed material, and the removal plan if Holybro objects. The viewer and docs say "not affiliated or endorsed" and "no explicit license".
-3. **No fork of the viewer.** Delete `viewer/` from this repo. `.github/workflows/pages.yml` calls the shared reusable workflow at `FortneyManufacturingLLC/hardware-viewer/.github/workflows/pages.yml@main`. `viewer.json` uses schema `fortney.hardware-viewer/v1` and sets `brand.wordmark` / `brand.favicon` to new HawkWorks SVGs in `docs/assets/`.
+3. **No fork of the viewer.** Delete `viewer/` from this repo. `.github/workflows/pages.yml` calls the shared reusable workflow at `FortneyManufacturingLLC/hardware-viewer/.github/workflows/pages.yml@main`. `viewer.json` uses schema `fortney.hardware-viewer/v1` and sets `brand.wordmark` / `brand.favicon` to new HAWK WORKS SVGs in `assets/brand/` (originally `docs/assets/`; replaced the same day by the Viterbo HAWK WORKS brand kit, `wordmark_width` and `brand.theme`, see ADR 0004 and the [brand guide](https://github.com/viterbo-hawkworks/hawkworks-handbook/blob/main/docs/brand.md)).
 4. **GPL compliance for the built page.** The committed `docs/index.html` and `exports/pixhawk-6x-viewer.html` embed the unmodified GPL-3.0-only viewer code from upstream. Add `LICENSES/GPL-3.0-only.txt` and state in the docs that the viewer code is GPL-3.0-only and available at upstream.
-5. **Colour and simplification disclosure.** The STEP has no usable colours, so the colours are HawkWorks' own; meshes are clustered for the web. The viewer is labelled a visual/assembly reference, not fabrication data.
+5. **Colour and simplification disclosure.** The STEP has no usable colours, so the colours are HAWK WORKS' own; meshes are clustered for the web. The viewer is labelled a visual/assembly reference, not fabrication data.
 
 ## Consequences
 

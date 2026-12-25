@@ -1,6 +1,6 @@
 # Designing a custom carrier for the Pixhawk 6X
 
-**Source note:** Synthesized on 2026-12-25 from DS-010 v0.7.0 (design examples), DS-019, the official Holybro PAB-BASE RC14 reference schematic and Holybro / PX4 documentation. Design decisions for HawkWorks are **not made yet**; this page lays out the choices and their consequences. See [`provenance.md`](provenance.md).
+**Source note:** Synthesized on 2026-12-25 from DS-010 v0.7.0 (design examples), DS-019, the official Holybro PAB-BASE RC14 reference schematic and Holybro / PX4 documentation. Design decisions for HAWK WORKS are **not made yet**; this page lays out the choices and their consequences. See [`provenance.md`](provenance.md).
 
 ## 1. First decide what "carrier" means
 
@@ -98,11 +98,11 @@ The PAB-BASE RC14 revision record on its first sheet shows how much the referenc
 
 - [ ] First article: buy a real 6X module (and a stock baseboard for comparison), measure connector position, pin-1 end, standoff height and case clearance.
 - [ ] Confirm the baseboard ID is recognised by the chosen firmware; document the board definition and firmware build.
-- [ ] Independent review of the schematic against DS-010 and PAB-BASE; ERC/DRC clean; peer review with HawkWorks alumni.
+- [ ] Independent review of the schematic against DS-010 and PAB-BASE; ERC/DRC clean; peer review with HAWK WORKS alumni.
 
 ## 6. What this reference repo does not contain yet
 
 - **No KiCad symbols or footprints.** The next concrete asset would be a populated carrier footprint for the 6X module (PCB outline, 4 grounded holes, X1/X2 DF40 receptacles, orientation markers) plus schematic symbols. It should be built from the Hirose land pattern and verified on hardware before use.
 - **No 3D model.** Holybro's official STEP files cover the module and a mated v2A assembly; use those links above.
-- **No firmware or board-ID work.** PX4 board files for a custom HawkWorks baseboard are a separate task.
-- **No HawkWorks-specific requirements.** Those belong with the carrier project in [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate) and the recovered standard in [`payload-standard`](https://github.com/viterbo-hawkworks/payload-standard) (the Avionics Plate is Part B of the Payload Standard).
+- **No firmware or board-ID work.** PX4 board files for a custom HAWK WORKS baseboard are a separate task.
+- **No HAWK WORKS-specific requirements.** Those belong with the carrier project in [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate) and the recovered standard in [`payload-standard`](https://github.com/viterbo-hawkworks/payload-standard) (the Avionics Plate is Part B of the Payload Standard).

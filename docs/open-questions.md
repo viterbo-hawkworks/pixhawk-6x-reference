@@ -1,8 +1,8 @@
 # Open questions
 
-**Source note:** Open as of 2026-12-25. Nothing in this repo has been checked against HawkWorks hardware yet. Answer these from real hardware, the original team, or the recovered files — do not guess. When an answer is found, update the relevant page and add a dated note to [`provenance.md`](provenance.md).
+**Source note:** Open as of 2026-12-25. Nothing in this repo has been checked against HAWK WORKS hardware yet. Answer these from real hardware, the original team, or the recovered files — do not guess. When an answer is found, update the relevant page and add a dated note to [`provenance.md`](provenance.md).
 
-## A. What HawkWorks actually has
+## A. What HAWK WORKS actually has
 
 1. **Which variant** is on HW-610 / HW-620 / HW-630 — Pixhawk 6X, 6X Pro, or 6X-RT?
 2. **Which module revision** — Rev 3, Rev 4, Rev 8 or something else? (Check the label/board and, once powered, the `REV` the firmware reports.)
@@ -25,7 +25,7 @@
 ## C. ID, firmware and compliance work
 
 15. **Baseboard ID:** request an EEPROM board ID from the Pixhawk SIG; who owns the request and the baseboard EEPROM contents?
-16. **Firmware board definition:** what does PX4 (or ArduPilot) need to recognise a HawkWorks baseboard version — board config, hwtype, sensor EEPROM contents? Who maintains it?
+16. **Firmware board definition:** what does PX4 (or ArduPilot) need to recognise a HAWK WORKS baseboard version — board config, hwtype, sensor EEPROM contents? Who maintains it?
 17. Is PAB compliance / use of any Pixhawk trademark intended? DS-010 states the Pixhawk trademark may only be used for compliant products under a signed adopter agreement. A custom board can still be described factually as a "Pixhawk 6X-compatible carrier" if it meets the interface; get the wording right and do not imply certification.
 18. Does the carrier need to pass any safety, airworthiness or competition rules?
 

@@ -1,6 +1,6 @@
 # Pixhawk Autopilot Bus (PAB) — the carrier interface
 
-**Source note:** Transcribed on 2026-12-25 from **DS-010 *Pixhawk Autopilot Bus Standard* v0.7.0** (pinouts, connectors, mechanical drawing, PCB layout guidelines, baseboard design examples), **DS-012** (FMUv6X mechanical drawing), **DS-019** (version/revision sensing) and the official Holybro 3D assembly `pixhawk6x-REV8-basev2-A-rc08.stp`. Not yet verified against a physical 6X module or HawkWorks hardware. Signals are given **exactly as named in DS-010**.
+**Source note:** Transcribed on 2026-12-25 from **DS-010 *Pixhawk Autopilot Bus Standard* v0.7.0** (pinouts, connectors, mechanical drawing, PCB layout guidelines, baseboard design examples), **DS-012** (FMUv6X mechanical drawing), **DS-019** (version/revision sensing) and the official Holybro 3D assembly `pixhawk6x-REV8-basev2-A-rc08.stp`. Not yet verified against a physical 6X module or HAWK WORKS hardware. Signals are given **exactly as named in DS-010**.
 
 ## 1. What PAB is
 

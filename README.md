@@ -1,6 +1,12 @@
+<div align="center">
+  <img src="assets/brand/banner.png" alt="Pixhawk 6X Reference — HAWK WORKS engineering reference" width="100%">
+</div>
+
 # Pixhawk 6X Reference
 
-**Status: REFERENCE COMPILED from public official sources on 2026-12-25. Not yet checked against HawkWorks hardware.** The exact Pixhawk 6X variant, module revision, baseboard and firmware used on HW-610 / HW-620 / HW-630 are **TBC**.
+**Status: REFERENCE COMPILED from public official sources on 2026-12-25. Not yet checked against HAWK WORKS hardware.** The exact Pixhawk 6X variant, module revision, baseboard and firmware used on HW-610 / HW-620 / HW-630 are **TBC**.
+
+> **Part of HAWK WORKS.** This repository is part of Viterbo University's **HAWK WORKS** drone and avionics project stream. HAWK WORKS — *Holistic Alliances Whose Knowledge Will Offer Resources for Kickstarting Success* — is Viterbo's interdisciplinary innovation and capstone program; read [the program story](https://github.com/viterbo-hawkworks/hawkworks-handbook/blob/main/docs/name-origin.md) and the [brand guide](https://github.com/viterbo-hawkworks/hawkworks-handbook/blob/main/docs/brand.md).
 
 This repository is the shared reference for designing a **custom carrier for the Pixhawk 6X**. It collects, in one place, what the Pixhawk standards and Holybro's official documentation say about:
 
@@ -9,22 +15,22 @@ This repository is the shared reference for designing a **custom carrier for the
 - the **baseboard blocks** a PAB carrier needs: power inputs and power-path selector, current-limited 5 V switches, baseboard ID, the IO/RC MCU, Ethernet PHY, CAN, debug and port connectors;
 - where to download **Holybro's official reference schematics and 3D CAD**, and the port pinouts of the stock Standard and Mini baseboards.
 
-It is a **reference, not a carrier design**. The unfinished HawkWorks carrier PCB is [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate); this repo is where the interface facts behind that design are gathered. Nothing here is fabrication-ready.
+It is a **reference, not a carrier design**. The unfinished HAWK WORKS carrier PCB is [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate); this repo is where the interface facts behind that design are gathered. Nothing here is fabrication-ready.
 
 ## 3D viewer
 
-[![HawkWorks Pixhawk 6X carrier reference viewer](docs/images/viewer-hero.png)](https://viterbo-hawkworks.github.io/pixhawk-6x-reference/)
+[![HAWK WORKS Pixhawk 6X carrier reference viewer](docs/images/viewer-hero.png)](https://viterbo-hawkworks.github.io/pixhawk-6x-reference/)
 
 **[Open the live viewer →](https://viterbo-hawkworks.github.io/pixhawk-6x-reference/)** · self-contained offline copy: [`exports/pixhawk-6x-viewer.html`](exports/pixhawk-6x-viewer.html)
 
-A configurable 3D reference built from the **official Holybro CAD** plus the **HawkWorks Payload Standard** model:
+A configurable 3D reference built from the **official Holybro CAD** plus the **HAWK WORKS Payload Standard** model:
 
 - **Flight controller on/off** — show the Pixhawk 6X module (REV8) on its own or hide it to inspect the baseboard.
 - **Multiple PAB baseboards** — switch between the **Standard Baseboard v2A (RC08)** and the **Mini Baseboard**, or choose *No baseboard*.
 - **Payload Standard stack** — add the recovered **Bottom Plate + Avionics Plate** (with sleeves, standoffs and inserts from [`payload-standard`](https://github.com/viterbo-hawkworks/payload-standard)) under the 6X. The top plate is not recovered yet; airframe frames can be added the same way when their models exist.
-- **Explode module** slider, quick presets, and click-to-inspect cards for every part. Colours are HawkWorks' own (the Holybro STEP files carry none); the ribbon-like flat tab hanging below the baseboard in the vendor CAD is excluded.
+- **Explode module** slider, quick presets, and click-to-inspect cards for every part. Colours are HAWK WORKS' own (the Holybro STEP files carry none); the ribbon-like flat tab hanging below the baseboard in the vendor CAD is excluded.
 
-The viewer code is the **unmodified shared FortneyMFG `hardware-viewer`**, built by its reusable GitHub Pages workflow — no fork — using per-project manifest `brand` overrides (wordmark, favicon, theme colours). The rights review (including the risk accepted on Holybro's unlicensed CAD and the removal plan) is in [`docs/rights.md`](docs/rights.md). Model, build and branding notes: [`docs/viewer.md`](docs/viewer.md).
+The viewer is themed in Viterbo Navy and Red with the V-Hawk mascot. Its code is the **unmodified shared FortneyMFG `hardware-viewer`**, built by its reusable GitHub Pages workflow — no fork — using per-project manifest `brand` overrides (wordmark, favicon, wordmark width, theme colours). The rights review (including the risk accepted on Holybro's unlicensed CAD and the removal plan) is in [`docs/rights.md`](docs/rights.md). Model, build and branding notes: [`docs/viewer.md`](docs/viewer.md).
 
 ## Read this first: the 6X is two boards
 
@@ -69,13 +75,13 @@ So **"a custom carrier for the Pixhawk 6X" means designing a PAB baseboard** (or
 | [`docs/decisions/`](docs/decisions/) | Why this repository exists (ADR 0001), the superseded first-party-model decision (ADR 0002), official CAD + shared viewer (ADR 0003) and the multi-baseboard / payload-stack configuration (ADR 0004) |
 | [`docs/images/pab_carrier_top_view.png`](docs/images/pab_carrier_top_view.png) | Carrier-top-view placement diagram of the module footprint and PAB connectors |
 | [`docs/images/viewer-hero.png`](docs/images/viewer-hero.png) | Screenshot of the 3D viewer (module exploded off the baseboard) |
-| [`assets/brand/`](assets/brand/) | Hawk Works wordmark, favicon and brand assets supplied to the viewer through the manifest `brand` override |
+| [`assets/brand/`](assets/brand/) | HAWK WORKS brand kit: banner, stacked lockups, V-Hawk mascot, viewer wordmark/favicon, Viterbo University signatures — supplied to the viewer through the manifest `brand` override |
 | [`docs/index.html`](docs/index.html) | Built live viewer (single self-contained page served by GitHub Pages) |
 | [`viewer.json`](viewer.json) | Viewer manifest: `brand` (theme/wordmark), configurable controls and presets, conditional layers, explode setting, inspector cards |
 | [`models/pixhawk6x_module_rev8.glb`](models/pixhawk6x_module_rev8.glb) | Official-CAD GLB: Pixhawk 6X module REV8 (3.4 MB) |
 | [`models/pab_baseboard_v2a_rc08.glb`](models/pab_baseboard_v2a_rc08.glb) | Official-CAD GLB: Standard Baseboard v2A RC08, loose flat tab excluded (1.9 MB) |
 | [`models/pab_baseboard_mini.glb`](models/pab_baseboard_mini.glb) | Official-CAD GLB: Mini Baseboard, aligned to the module PAB plugs (0.6 MB) |
-| [`models/payload_standard_stack.glb`](models/payload_standard_stack.glb) | HawkWorks Payload Standard stack (Bottom Plate, Avionics Plate, sleeves, standoffs, inserts) in the viewer frame, from [`payload-standard`](https://github.com/viterbo-hawkworks/payload-standard) (1.2 MB) |
+| [`models/payload_standard_stack.glb`](models/payload_standard_stack.glb) | HAWK WORKS Payload Standard stack (Bottom Plate, Avionics Plate, sleeves, standoffs, inserts) in the viewer frame, from [`payload-standard`](https://github.com/viterbo-hawkworks/payload-standard) (1.2 MB) |
 | [`exports/pixhawk-6x-viewer.html`](exports/pixhawk-6x-viewer.html) | Offline copy of the built viewer |
 | [`reference/`](reference/) | Machine-readable X1/X2 pinout CSVs and module geometry JSON |
 | [`tools/`](tools/) | 2D diagram generator, viewer model generator (`generate_viewer_models.py`) and consistency checker |
@@ -103,12 +109,12 @@ These are the authoritative documents. They are **linked, not copied** into this
 
 Full citations and access dates are in [`docs/provenance.md`](docs/provenance.md).
 
-## Related HawkWorks repositories
+## Related HAWK WORKS repositories
 
 - [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate) — the unfinished KiCad Pixhawk 6X carrier / avionics plate PCB (currently a recovery stub; design files not yet recovered)
 - [`payload-standard`](https://github.com/viterbo-hawkworks/payload-standard) — the recovered third-year payload standard, including the **Avionics Plate** (Part B): the geometry and open items the carrier has to fit on
 - [`hw-610`](https://github.com/viterbo-hawkworks/hw-610), [`hw-620`](https://github.com/viterbo-hawkworks/hw-620), [`hw-630`](https://github.com/viterbo-hawkworks/hw-630) — the aircraft that used the Pixhawk 6X
-- [HawkWorks Handbook](https://github.com/viterbo-hawkworks/hawkworks-handbook) — program context, naming, custody
+- [HAWK WORKS Handbook](https://github.com/viterbo-hawkworks/hawkworks-handbook) — program context, naming, custody
 
 ## How to use this reference
 
@@ -116,13 +122,27 @@ Full citations and access dates are in [`docs/provenance.md`](docs/provenance.md
 2. Treat [`docs/pab-interface.md`](docs/pab-interface.md), [`reference/pab_x1_pinout.csv`](reference/pab_x1_pinout.csv) and [`reference/pab_x2_pinout.csv`](reference/pab_x2_pinout.csv) as the pin-level contract.
 3. Download the official `PAB-BASE-V2.pdf` schematic and the 3D STEP files from the Holybro links above; the reference schematic is the worked example for almost every baseboard block.
 4. Check [`docs/open-questions.md`](docs/open-questions.md) before choosing a variant, a connector footprint or firmware.
-5. **Verify against a physical 6X module and the actual HawkWorks hardware before releasing any board.** Nothing here has been bench-checked yet.
+5. **Verify against a physical 6X module and the actual HAWK WORKS hardware before releasing any board.** Nothing here has been bench-checked yet.
 
 ## Licensing and trademarks
 
-- **This repo's own content** (docs, reference data, 2D diagrams, generator scripts, `viewer.json`, `models/payload_standard_stack.glb` derived from `payload-standard`, and the marks in `assets/brand/`): **no license has been chosen yet**, consistent with the rest of the Viterbo HawkWorks organization until Viterbo and contributors decide.
-- **Viewer code:** built with the shared [FortneyMFG `hardware-viewer`](https://github.com/FortneyManufacturingLLC/hardware-viewer) via its reusable Pages workflow; no viewer code is copied here. The GPL-3.0-only viewer code embedded in `docs/index.html` and `exports/pixhawk-6x-viewer.html` is unmodified upstream code, licensed **GPL-3.0-only** ([`LICENSES/GPL-3.0-only.txt`](LICENSES/GPL-3.0-only.txt)). The FortneyMFG brand assets are not used; this repo supplies its own marks and theme through the manifest `brand` override.
+- **This repo's own content** (docs, reference data, 2D diagrams, generator scripts, `viewer.json`, `models/payload_standard_stack.glb` derived from `payload-standard`): **no license has been chosen yet**, consistent with the rest of the Viterbo HAWK WORKS organization until Viterbo and contributors decide.
+- **HAWK WORKS and Viterbo University marks** in `assets/brand/` (banner, lockups, V-Hawk mascot, viewer wordmark/favicon, Viterbo University signatures): Viterbo University and HAWK WORKS trademarks used to identify the program. They are **not** licensed under an open license and are reconstructed from the 2021 Viterbo Brand Guidelines for this interim record; Viterbo Marketing and Communications should review the branding before handover. See the [HAWK WORKS brand guide](https://github.com/viterbo-hawkworks/hawkworks-handbook/blob/main/docs/brand.md).
+- **Viewer code:** built with the shared [FortneyMFG `hardware-viewer`](https://github.com/FortneyManufacturingLLC/hardware-viewer) via its reusable Pages workflow; no viewer code is copied here. The GPL-3.0-only viewer code embedded in `docs/index.html` and `exports/pixhawk-6x-viewer.html` is unmodified upstream code, licensed **GPL-3.0-only** ([`LICENSES/GPL-3.0-only.txt`](LICENSES/GPL-3.0-only.txt)). The FortneyMFG brand assets are not used; this repo supplies the Viterbo HAWK WORKS marks and theme through the manifest `brand` override.
 - **Official CAD in the viewer:** `models/pixhawk6x_module_rev8.glb`, `models/pab_baseboard_v2a_rc08.glb` and `models/pab_baseboard_mini.glb` are converted from Holybro's official STEP files (`pixhawk6x-REV8-basev2-A-rc08.stp` and `Pixhawk-Basemini-3D-simple.stp`). Holybro's downloads carry no license, so these are used **without explicit permission**, at the interim custodian's discretion, with removal on request — see [`docs/rights.md`](docs/rights.md) for the risk record and removal plan. The original STEP/schematic PDFs are not committed.
 - **Third-party material:** the Pixhawk Standards, Holybro documents/CAD and trademarks belong to their respective owners. This repo summarizes publicly documented facts and links to the originals where they are not part of the viewer model. `Pixhawk` is a registered trademark of the Pixhawk SIG / Dronecode Foundation; `Holybro` is a trademark of Holybro. This repository and its viewer are not affiliated with or endorsed by Holybro, the Pixhawk SIG, Dronecode or Fortney Manufacturing LLC.
 
 The full rights review is in [`docs/rights.md`](docs/rights.md).
+
+---
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/viterbo-university-logo-white.png">
+    <img src="assets/brand/viterbo-university-logo.png" width="140" alt="Viterbo University">
+  </picture>
+</p>
+<p align="center">
+  <sub><strong>HAWK WORKS</strong> · Holistic Alliances Whose Knowledge Will Offer Resources for Kickstarting Success<br>
+  Viterbo University · La Crosse, Wisconsin · <a href="https://www.viterbo.edu/academics/college-engineering-letters-sciences/school-stem/hawk-works">Program page</a> · <a href="https://github.com/viterbo-hawkworks/hawkworks-handbook">Handbook</a> · <a href="https://github.com/viterbo-hawkworks/hawkworks-handbook/blob/main/docs/brand.md">Brand guide</a></sub>
+</p>
