@@ -79,7 +79,7 @@ Full citations and access dates are in [`docs/provenance.md`](docs/provenance.md
 ## Related HawkWorks repositories
 
 - [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate) — the unfinished KiCad Pixhawk 6X carrier / avionics plate PCB (currently a recovery stub; design files not yet recovered)
-- [`avionics-standards`](https://github.com/viterbo-hawkworks/avionics-standards) — the recovered third-year payload and avionics plate geometry the carrier has to fit on
+- [`payload-standard`](https://github.com/viterbo-hawkworks/payload-standard) — the recovered third-year payload standard, including the **Avionics Plate** (Part B): the geometry and open items the carrier has to fit on
 - [`hw-610`](https://github.com/viterbo-hawkworks/hw-610), [`hw-620`](https://github.com/viterbo-hawkworks/hw-620), [`hw-630`](https://github.com/viterbo-hawkworks/hw-630) — the aircraft that used the Pixhawk 6X
 - [HawkWorks Handbook](https://github.com/viterbo-hawkworks/hawkworks-handbook) — program context, naming, custody
 

@@ -10,7 +10,7 @@
 4. **Which firmware** — PX4 or ArduPilot, and which version/board target? Are parameter files or flight logs recoverable?
 5. Are any of the original aircraft, modules, baseboards, carriers, carrier prototypes or parts still available to measure?
 6. Did the unfinished `avionics-plate` KiCad carrier ever reach fabrication? Are there schematics, layout screenshots, BOMs or prototypes?
-7. How was the carrier PCB meant to relate to the recovered mechanical **Avionics Plate** — replace it, stack on top of it, or sit under it? (See [`avionics-plate-standard`](https://github.com/viterbo-hawkworks/avionics-standards) open questions.)
+7. How was the carrier PCB meant to relate to the recovered mechanical **Avionics Plate** — replace it, stack on top of it, or sit under it? (See [`payload-standard`](https://github.com/viterbo-hawkworks/payload-standard) — the Avionics Plate is Part B of the Payload Standard.)
 
 ## B. What the new custom carrier should be
 

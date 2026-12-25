@@ -17,7 +17,7 @@ The Viterbo HawkWorks organization is live, the signed-in GitHub account is an o
 ## Decision
 
 1. Create the public repository **`viterbo-hawkworks/pixhawk-6x-reference`**. Keep it inside the HawkWorks organization rather than under FortneyMFG, so it stays within the Viterbo handover scope and does not depend on FortneyMFG branding, licensing or tooling.
-2. **Scope it as a reference, not a design.** The repo collects the 6X module facts, the PAB connector/pinout/mechanical contract, the baseboard block list, stock baseboard port pinouts, official-source links and open questions. The carrier PCB itself stays in `avionics-plate`; requirements stay in `avionics-standards`.
+2. **Scope it as a reference, not a design.** The repo collects the 6X module facts, the PAB connector/pinout/mechanical contract, the baseboard block list, stock baseboard port pinouts, official-source links and open questions. The carrier PCB itself stays in `avionics-plate`; the recovered payload/avionics-plate geometry stays in `payload-standard`.
 3. **Cite, transcribe and link — do not redistribute.** Facts are transcribed from the Pixhawk Standards and Holybro documentation. Official PDFs, schematics and STEP files are linked (with file names, revisions and SHA-256 hashes in `docs/provenance.md`), not committed.
 4. **No license chosen yet**, consistent with org ADR 0001. Third-party rights are noted in the README.
 5. **Keep key data machine-readable** (`reference/*.csv`, `reference/pab_module_geometry.json`) with a small standard-library consistency checker (`tools/check_reference.py`) and a generated carrier-top-view diagram (`tools/make_geometry_diagram.py`), so the prose, tables and data cannot drift silently.
