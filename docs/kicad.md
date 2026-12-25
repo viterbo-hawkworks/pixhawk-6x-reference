@@ -2,10 +2,10 @@
 
 **Status: REFERENCE assets generated 2026-12-25 and checked with KiCad 8.0.4. Not yet checked against physical hardware.** The pin-1 end/column is derived by mirroring the DS-010/DS-012 bottom view (see [`pab-interface.md`](pab-interface.md#reading-the-datasheet-drawings-without-getting-mirrored)); the X1/X2 X positions come from the official Holybro assembly STEP.
 
-This page covers the reusable KiCad library in [`kicad/`](../kicad/) and the three **reference plain carriers** built from it: two compact 62 × 46 mm boards (X1-only and full PAB) and one **shaped as the Payload Standard Avionics Plate**. They exist so downstream projects — first of all [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate) — can start from a correct 6X footprint/symbol instead of redrawing the DF40 land pattern. All three are also rendered in the [3D viewer](viewer.md) (*Baseboard / carrier under the 6X* select; presets *KiCad X1*, *KiCad PAB*, *KiCad Avionics Plate*).
+This page covers the KiCad library in [`kicad/`](../kicad/) and three reference plain carriers built from it: two 62 × 46 mm boards (X1-only and full PAB) and one shaped as the Payload Standard Avionics Plate. Downstream projects such as [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate) can start from these footprints and symbols instead of redrawing the DF40 land pattern. All three appear in the [3D viewer](viewer.md) under the *Baseboard / carrier* select and the *KiCad X1*, *KiCad PAB*, and *KiCad Avionics Plate* presets.
 
-- **Scope:** footprints, schematic symbols and three routed power-only plain carriers (X1-only, full X1+X2, and the Avionics-Plate-shaped full-PAB carrier).
-- **Not in scope:** a complete PAB baseboard (no power path, protection, ID EEPROM, USB, IO MCU, Ethernet, signal breakout or firmware), footprint-embedded 3D models, or hardware validation.
+- **In scope:** footprints, schematic symbols, and three power/ground-only carriers (X1-only, full X1+X2, and the Avionics-Plate-shaped full-PAB carrier).
+- **Out of scope:** a complete PAB baseboard (no power path, protection, ID EEPROM, USB, IO MCU, Ethernet, signal breakout, or firmware), footprint-embedded 3D models, and hardware validation.
 
 ## 1. What is in `kicad/`
 
