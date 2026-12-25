@@ -137,10 +137,8 @@ The full rights review is in [`docs/rights.md`](docs/rights.md).
 ---
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/viterbo-university-logo-white.png">
-    <img src="assets/brand/viterbo-university-logo.png" width="140" alt="Viterbo University">
-  </picture>
+  <img src="assets/brand/viterbo-university-logo.png#gh-light-mode-only" width="140" alt="Viterbo University">
+  <img src="assets/brand/viterbo-university-logo-white.png#gh-dark-mode-only" width="140" alt="Viterbo University">
 </p>
 <p align="center">
   <sub><strong>HAWK WORKS</strong> · Holistic Alliances Whose Knowledge Will Offer Resources for Kickstarting Success<br>
