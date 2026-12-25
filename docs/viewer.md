@@ -49,7 +49,7 @@ This is an **illustrative arrangement, not a verified mount**. The standard's 4�
 ### Not in the viewer yet
 
 - **Payload Standard top plate** — described in `payload-standard` (same outline, ~3 mm acrylic, 100 × 70 mm oval above the FC, about 30 mm above the Bottom Plate) but no drawing or CAD has been recovered. When available: add a node to the stack GLB (or a new GLB), a layer with `"when": {"show_stack": true}`, an inspector card, and check its height against the 6X stack (the 6X module top is about 37.8 mm above the Bottom Plate top in this viewer, above the reference 30 mm).
-- **Airframe frames** — the [HW-610 / HW-620 / HW-630 repos](https://github.com/viterbo-hawkworks/hw-610) (and other airframes) are stubs today. When frame or airframe CAD is recovered, add it as another baseboard-like select option (e.g. a `frame` control with `when` layers and presets) using the same pattern as the two baseboards.
+- **Airframe frames** — the [HW-61X / HW-62X / HW-63X class repos](https://github.com/viterbo-hawkworks/hw-61x) (and other airframes) are stubs today. When frame or airframe CAD is available, add it as another baseboard-like select option (e.g. a `frame` control with `when` layers and presets) using the same pattern as the two baseboards.
 - **Carrier/harness details** — baseboard circuitry, harnesses, batteries and payloads are not modelled.
 
 ## How the models were made
