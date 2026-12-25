@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25 — Fix left-column configurator controls
+
+- Removed `canvas_controls` from `viewer.json`. Listing `show_fc` and `show_stack` there moved those checkboxes out of the sidebar into canvas chips and hid them in the left column, leaving the *Flight controller* and *HAWK WORKS stack* sections empty (the controls still worked only as chips). All three controls now render in the left column; the canvas chips are gone.
+- Set the stack checkbox label to *Show Payload Standard stack (Bottom + Avionics Plate)* without a side-by-side help line (the viewer lays help text beside checkbox labels, squeezing them) so the section reads cleanly.
+- Rebuilt `docs/index.html` and `exports/pixhawk-6x-viewer.html`; updated `docs/viewer.md` and ADR 0004 to record that the configurator controls must not be listed in `canvas_controls`.
+
 ## 2026-12-25 — Viterbo HAWK WORKS identity and themed viewer
 
 - Adopted the Viterbo University **HAWK WORKS** identity across the repository:

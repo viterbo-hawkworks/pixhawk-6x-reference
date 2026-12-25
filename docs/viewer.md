@@ -12,14 +12,16 @@ Offline copy: [`../exports/pixhawk-6x-viewer.html`](../exports/pixhawk-6x-viewer
 
 The viewer is a small configurator built on the shared FortneyMFG `hardware-viewer` (no fork — see [`rights.md`](rights.md)). It brings together:
 
-- **Flight controller:** official Holybro **Pixhawk 6X module (REV8)** CAD — checkbox *Show Pixhawk 6X module*, also on the canvas as the **6X module** chip.
+- **Flight controller:** official Holybro **Pixhawk 6X module (REV8)** CAD — checkbox *Show Pixhawk 6X module* in the *Flight controller* section of the left column.
 - **PAB baseboards:** choose one in the *PAB baseboard* select:
   - **Standard Baseboard v2A (RC08)** (default) — official Holybro assembly CAD;
   - **Mini Baseboard** — official Holybro Mini Baseboard "3D simple" CAD;
   - **No baseboard (module only)**.
-- **HAWK WORKS Payload Standard stack** — checkbox / **Payload stack** chip adds the **Bottom Plate** and **Avionics Plate** (plus four sleeves, four press-fit standoffs and 21 M3 inserts) from [`payload-standard`](https://github.com/viterbo-hawkworks/payload-standard).
+- **HAWK WORKS Payload Standard stack** — checkbox *Show Payload Standard stack (Bottom + Avionics Plate)* in the *HAWK WORKS stack* section adds the **Bottom Plate** and **Avionics Plate** (plus four sleeves, four press-fit standoffs and 21 M3 inserts) from [`payload-standard`](https://github.com/viterbo-hawkworks/payload-standard).
 
 Quick presets: **6X + v2A**, **6X + Mini**, **6X only**, **v2A only**, **Stack + 6X**, **Plates only**. Each preset sets the controls and re-fits the view.
+
+All three configurator controls live in the left column under *Flight controller*, *PAB baseboards* and *HAWK WORKS stack*. Do **not** add them to `canvas_controls`: that option moves a control out of the sidebar into a canvas chip, which leaves its sidebar section empty.
 
 Other controls: orbit/zoom, `3/4 Top`, `3/4 Bottom`, `Top`, `Front`, `Side`, `Fit`, `Reset`, `PNG`, `Full`; **Explode module** slider (lifts the 6X up to 34 mm off the baseboard); click any part for its inspector card with dimensions and links back to the docs.
 

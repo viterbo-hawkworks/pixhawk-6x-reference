@@ -94,21 +94,10 @@
     {
       "id": "show_stack",
       "type": "checkbox",
-      "label": "Include Payload Standard stack (Bottom Plate + Avionics Plate)",
+      "label": "Show Payload Standard stack (Bottom + Avionics Plate)",
       "default": false,
       "section": "HAWK WORKS stack",
-      "wide": true,
-      "help": "Plates and hardware from payload-standard. The top plate is not recovered yet; airframe frames will be added when their models exist."
-    }
-  ],
-  "canvas_controls": [
-    {
-      "control": "show_fc",
-      "label": "6X module"
-    },
-    {
-      "control": "show_stack",
-      "label": "Payload stack"
+      "wide": true
     }
   ],
   "presets": [
