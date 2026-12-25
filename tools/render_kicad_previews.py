@@ -4,8 +4,9 @@
 Uses KiCad 8's ``kicad-cli`` to plot PDFs, then PyMuPDF + Pillow to rasterise and
 compose them into ``docs/images/``:
 
-    kicad-plain-x1-pcb.png    kicad-plain-x1-sch.png
-    kicad-plain-pab-pcb.png   kicad-plain-pab-sch.png
+    kicad-plain-x1-pcb.png              kicad-plain-x1-sch.png
+    kicad-plain-pab-pcb.png             kicad-plain-pab-sch.png
+    kicad-plain-avionics-plate-pcb.png  kicad-plain-avionics-plate-sch.png
 
 Run with any Python that has ``kicad-cli`` on PATH or in the default KiCad 8
 location, plus ``pymupdf`` and ``pillow``::
@@ -81,14 +82,24 @@ def composite_board(copper_pdf: Path, over_pdf: Path, zoom: float, box_mm, light
     return base
 
 
+# project -> (short name, copper/overlay crop box in page mm, zoom px per pt)
+# Boards are plotted at their KiCad board coordinates (page origin top-left):
+# the 62 x 46 mm carriers sit at (0..62, 0..46) mm, the Avionics-Plate-shaped carrier at
+# (5..215, 5..215) mm on an A3 sheet.  Stay inside the page so no off-page black is cropped.
+PROJECTS = [
+    ("pixhawk6x-plain-x1", "plain-x1", (0.0, 0.0, 63.4, 47.8), 10.0),
+    ("pixhawk6x-plain-pab", "plain-pab", (0.0, 0.0, 63.4, 47.8), 10.0),
+    ("pixhawk6x-plain-avionics-plate", "plain-avionics-plate", (3.4, 3.4, 216.6, 216.6), 3.0),
+]
+
+
 def main() -> None:
     cli = find_cli()
     OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="p6x-preview-") as td:
         t = Path(td)
-        for project in ("pixhawk6x-plain-x1", "pixhawk6x-plain-pab"):
+        for project, short, box_mm, zoom in PROJECTS:
             d = CARRIERS / project
-            short = project.replace("pixhawk6x-", "")
             pcb = str(d / f"{project}.kicad_pcb")
 
             copper_pdf = t / f"{project}-copper.pdf"
@@ -98,8 +109,7 @@ def main() -> None:
             subprocess.run([cli, "pcb", "export", "pdf",
                             "--layers", "F.SilkS,F.Fab,F.CrtYd,Edge.Cuts",
                             "--output", str(over_pdf), pcb], check=True, capture_output=True)
-            # the board sits at the page origin; stay inside the page so no off-page black is cropped
-            img = composite_board(copper_pdf, over_pdf, zoom=10.0, box_mm=(0.0, 0.0, 63.4, 47.8))
+            img = composite_board(copper_pdf, over_pdf, zoom=zoom, box_mm=box_mm)
             out = OUT / f"kicad-{short}-pcb.png"
             img.save(out, optimize=True)
             print(f"wrote docs/images/{out.name} {img.width}x{img.height}")

@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import csv
 import json
+import struct
 import subprocess
 import sys
 import tempfile
@@ -60,6 +61,10 @@ FP_X2 = "Hirose_DF40HC(3.0)-50DS-0.4V_2x25_P0.4mm"
 FP_MODULE = "Pixhawk6X_Carrier_Module"
 FP_MODULE_X1 = "Pixhawk6X_Carrier_Module_X1"
 FP_HOLE = "Pixhawk6X_MountingHole_M2_Grounded"
+FP_HOLE_M3 = "Pixhawk6X_MountingHole_M3_NPTH"
+AV_ORIGIN = 110.0          # Avionics-Plate-shaped carrier: plate centre in board coordinates (mm)
+# MH1..MH4 board coords (order of the generator's AV_CARDINAL list: plate (100,0), (0,100), (-100,0), (0,-100))
+AV_CARDINAL = [(210.0, 110.0), (110.0, 10.0), (10.0, 110.0), (110.0, 210.0)]
 
 
 class Checker:
@@ -249,8 +254,19 @@ def check_footprints(c: Checker) -> dict:
                 and c.close(mm(p.GetSize().x), holes["pad_diameter"], 1e-4),
                 f"{FP_HOLE}: single PTH pad H1, {holes['drill']} mm drill / {holes['pad_diameter']} mm pad")
         summary["mounting_hole"] = {"pad": "H1", "drill_mm": holes["drill"], "pad_mm": holes["pad_diameter"]}
-    c.check(all((PRETTY / f"{n}.kicad_mod").is_file() for n in (FP_X1, FP_X2, FP_MODULE, FP_MODULE_X1, FP_HOLE)),
-            "Pixhawk6X.pretty contains exactly the five expected footprints")
+
+    # --- M3 non-plated hole used at the four cardinal points of the Avionics-Plate-shaped carrier ---
+    fpm3 = pcbnew.FootprintLoad(str(PRETTY), FP_HOLE_M3)
+    if c.check(fpm3 is not None, f"{FP_HOLE_M3}: loads via pcbnew.FootprintLoad"):
+        pm3 = pad_map(fpm3)
+        p = pm3.get("", [None])[0]
+        c.check(p is not None and len(list(fpm3.Pads())) == 1 and p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH
+                and c.close(mm(p.GetDrillSize().x), 3.0, 1e-4) and c.close(mm(p.GetSize().x), 3.0, 1e-4),
+                f"{FP_HOLE_M3}: single NPTH pad, 3.0 mm drill / 3.0 mm (Avionics Plate AVP-M-006 cardinal holes)")
+        summary["mounting_hole_m3_npth"] = {"drill_mm": 3.0, "pad_mm": 3.0}
+    expected_fps = (FP_X1, FP_X2, FP_MODULE, FP_MODULE_X1, FP_HOLE, FP_HOLE_M3)
+    c.check(sorted(p.name for p in PRETTY.glob("*.kicad_mod")) == sorted(f"{n}.kicad_mod" for n in expected_fps),
+            "Pixhawk6X.pretty contains exactly the six expected footprints")
     summary["files"] = sorted(p.name for p in PRETTY.glob("*.kicad_mod"))
     return summary
 
@@ -334,7 +350,9 @@ def parse_netlist(text: str) -> dict[str, list[tuple[str, str]]]:
     return nets
 
 
-def check_carrier(c: Checker, project: str, full: bool) -> dict:
+def check_carrier(c: Checker, project: str, full: bool, variant: str = "small") -> dict:
+    """variant 'small' = 62 x 46 mm plain carriers; 'avionics' = Avionics-Plate-shaped carrier."""
+    avionics = variant == "avionics"
     d = CARRIERS / project
     sch_path = d / f"{project}.kicad_sch"
     pcb_path = d / f"{project}.kicad_pcb"
@@ -398,17 +416,90 @@ def check_carrier(c: Checker, project: str, full: bool) -> dict:
     c.check(set(fps) == want_fps, f"{project}: board footprints = {', '.join(sorted(want_fps))}")
     u1 = fps.get("U1")
     u1_name = FP_MODULE if full else FP_MODULE_X1
+    u1_xy = (AV_ORIGIN, AV_ORIGIN) if avionics else (28.0, 23.0)
+    u1_rot = 270.0 if avionics else 0.0
     ok = (u1 is not None and str(u1.GetFPID().GetLibNickname()) == "Pixhawk6X"
           and str(u1.GetFPID().GetLibItemName()) == u1_name and not u1.IsFlipped()
-          and c.close(mm(u1.GetPosition().x), 28.0, 1e-4) and c.close(mm(u1.GetPosition().y), 23.0, 1e-4)
-          and c.close(u1.GetOrientationDegrees(), 0.0, 1e-6))
-    c.check(ok, f"{project}: U1 = Pixhawk6X:{u1_name} on the top side at board (28.0, 23.0) mm, rotation 0")
+          and c.close(mm(u1.GetPosition().x), u1_xy[0], 1e-4) and c.close(mm(u1.GetPosition().y), u1_xy[1], 1e-4)
+          and c.close((u1.GetOrientationDegrees() - u1_rot) % 360.0, 0.0, 1e-6))
+    c.check(ok, f"{project}: U1 = Pixhawk6X:{u1_name} on the top side at board ({u1_xy[0]:.1f}, {u1_xy[1]:.1f}) mm, "
+                f"rotation {u1_rot:.0f} deg")
 
     bb = board.GetBoardEdgesBoundingBox()
-    # the bounding box includes half the 0.1 mm Edge.Cuts stroke on each side (62.1 x 46.1 mm)
-    c.check(c.close(mm(bb.GetWidth()), 62.0, 0.11) and c.close(mm(bb.GetHeight()), 46.0, 0.11),
-            f"{project}: board outline is 62.0 x 46.0 mm (Edge.Cuts bbox {mm(bb.GetWidth()):.2f} x {mm(bb.GetHeight()):.2f} mm "
+    want_w, want_h = (210.0, 210.0) if avionics else (62.0, 46.0)
+    # the bounding box includes half the 0.1 mm Edge.Cuts stroke on each side
+    c.check(c.close(mm(bb.GetWidth()), want_w, 0.11) and c.close(mm(bb.GetHeight()), want_h, 0.11),
+            f"{project}: board outline is {want_w:.0f} x {want_h:.0f} mm (Edge.Cuts bbox {mm(bb.GetWidth()):.2f} x {mm(bb.GetHeight()):.2f} mm "
             f"including the 0.1 mm line width)")
+    thickness = board.GetDesignSettings().GetBoardThickness() / 1e6
+    want_thickness = 3.0 if avionics else 1.6
+    c.check(c.close(thickness, want_thickness, 1e-4), f"{project}: board thickness {thickness:.2f} mm "
+                                                       f"({'reference Avionics Plate thickness' if avionics else 'KiCad default'})")
+
+    # mounting-hole footprints
+    mh_name = FP_HOLE_M3 if avionics else "MountingHole_3.2mm_M3"
+    mh_ok = True
+    for i in range(1, 5):
+        fp = fps.get(f"MH{i}")
+        mh_ok = mh_ok and fp is not None and str(fp.GetFPID().GetLibItemName()) == mh_name
+        if fp is not None:
+            if avionics:
+                ex, ey = AV_CARDINAL[i - 1]
+                pads = list(fp.Pads())
+                mh_ok = mh_ok and len(pads) == 1 and pads[0].GetAttribute() == pcbnew.PAD_ATTRIB_NPTH
+                mh_ok = mh_ok and c.close(mm(fp.GetPosition().x), ex, 1e-4) and c.close(mm(fp.GetPosition().y), ey, 1e-4)
+                mh_ok = mh_ok and c.close(mm(pads[0].GetDrillSize().x), 3.0, 1e-4)
+            else:
+                mh_ok = mh_ok and c.close(mm(fp.GetPosition().x), (4.0, 58.0, 4.0, 58.0)[i - 1], 1e-4) \
+                    and c.close(mm(fp.GetPosition().y), (4.0, 4.0, 42.0, 42.0)[i - 1], 1e-4)
+    if avionics:
+        c.check(mh_ok, f"{project}: MH1-MH4 = {mh_name} NPTH 3.0 mm at plate (+100,0), (0,+100), (-100,0), (0,-100) mm "
+                       f"(board (210,110), (110,10), (10,110), (110,210))")
+    else:
+        c.check(mh_ok, f"{project}: MH1-MH4 = {mh_name} M3 corner holes at (4,4), (58,4), (4,42), (58,42) mm")
+
+    if avionics:
+        # --- module grounded holes sit on the plate's (+/-12.2, +/-15.7) mm access-hole pattern ---
+        plate_holes = {}
+        for hn in ("H1", "H2", "H3", "H4"):
+            p = u1.FindPadByNumber(hn)
+            px, py = mm(p.GetPosition().x) - AV_ORIGIN, AV_ORIGIN - mm(p.GetPosition().y)
+            plate_holes[hn] = (round(px, 3), round(py, 3))
+        want_set = {(12.2, 15.7), (12.2, -15.7), (-12.2, 15.7), (-12.2, -15.7)}
+        c.check(set(plate_holes.values()) == want_set and plate_holes["H1"] == (12.2, 15.7)
+                and plate_holes["H4"] == (-12.2, -15.7),
+                f"{project}: with U1 rotated -90 deg, grounded holes H1-H4 land at plate {plate_holes} "
+                f"(= the (+/-12.2, +/-15.7) mm pattern of AVP-M-007)")
+
+        # --- Edge.Cuts: 4 tip arcs + 4 edges outline, ellipse loop (72 segments), slot loop (4 lines + 4 arcs) ---
+        shapes = [sh for sh in board.GetDrawings() if sh.GetLayer() == pcbnew.Edge_Cuts]
+        ellipse_n = slot_n = outer_n = 0
+        ellipse_pts: list[tuple[float, float]] = []
+        slot_pts: list[tuple[float, float]] = []
+        for sh in shapes:
+            pts = [(mm(sh.GetStart().x), mm(sh.GetStart().y)), (mm(sh.GetEnd().x), mm(sh.GetEnd().y))]
+            if sh.GetShape() == pcbnew.SHAPE_T_ARC:
+                pts.append((mm(sh.GetArcMid().x), mm(sh.GetArcMid().y)))
+            xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+            if min(xs) >= 85.0 and max(xs) <= 135.0 and min(ys) >= 155.0 and max(ys) <= 175.0:
+                slot_n += 1
+                slot_pts += pts
+            elif min(xs) >= 92.0 and max(xs) <= 128.0 and min(ys) >= 22.0 and max(ys) <= 38.0:
+                ellipse_n += 1
+                ellipse_pts += pts
+            elif min(xs) >= 4.5 and max(xs) <= 215.5 and min(ys) >= 4.5 and max(ys) <= 215.5:
+                outer_n += 1
+        exs, eys = [p[0] for p in ellipse_pts], [p[1] for p in ellipse_pts]
+        sxs, sys_ = [p[0] for p in slot_pts], [p[1] for p in slot_pts]
+        c.check(outer_n == 8 and ellipse_n == 72 and slot_n == 8,
+                f"{project}: Edge.Cuts = {outer_n} outer items (4 lines + 4 R5 tip arcs), {ellipse_n} ellipse segments, "
+                f"{slot_n} slot items (4 lines + 4 R5 arcs)")
+        c.check(ellipse_n == 72 and c.close(max(exs) - min(exs), 35.0, 0.01) and c.close(max(eys) - min(eys), 15.0, 0.01)
+                and c.close((max(exs) + min(exs)) / 2.0, AV_ORIGIN, 0.01) and c.close((max(eys) + min(eys)) / 2.0, AV_ORIGIN - 80.0, 0.01),
+                f"{project}: wire cut-out 1 = 35 x 15 mm ellipse at plate (0, +80) mm (board centre (110, 30))")
+        c.check(slot_n == 8 and c.close(max(sxs) - min(sxs), 50.0, 0.01) and c.close(max(sys_) - min(sys_), 20.0, 0.01)
+                and c.close((max(sxs) + min(sxs)) / 2.0, AV_ORIGIN, 0.01) and c.close((max(sys_) + min(sys_)) / 2.0, AV_ORIGIN + 55.0, 0.01),
+                f"{project}: wire cut-out 2 = 50 x 20 mm R5 slot at plate (0, -55) mm (board centre (110, 165))")
 
     # every pad net equals the schematic netlist
     net_of = {node: name for name, nodes in nets.items() for node in nodes}
@@ -446,8 +537,13 @@ def check_carrier(c: Checker, project: str, full: bool) -> dict:
         zinfo[layer_name] = {"net": z.GetNetname(), "filled_area_mm2": round(z.GetFilledArea() / 1e12, 1)}
     okz = (len(zones) == 2 and all(z.GetNetname() == "GND" and z.GetFilledArea() > 1e12 for z in zones)
            and set(zinfo) == {"F.Cu", "B.Cu"})
+    if avionics:
+        # 210 x 210 mm rounded diamond ~ 22,900 mm2 minus the two wire cut-outs (~1,390 mm2);
+        # the pour must be clipped to the outline + cut-outs, not fill the 220 x 220 mm zone rectangle.
+        okz = okz and all(19000.0 < v["filled_area_mm2"] < 22300.0 for v in zinfo.values())
     zsummary = ", ".join("%s %.1f mm2" % (k, v["filled_area_mm2"]) for k, v in zinfo.items())
-    c.check(okz, f"{project}: filled GND pours on F.Cu and B.Cu ({zsummary})")
+    c.check(okz, f"{project}: filled GND pours on F.Cu and B.Cu ({zsummary}"
+                 + ("; clipped to the rounded-diamond outline and wire cut-outs" if avionics else "") + ")")
 
     # expected GND / +5V pads on the board
     gnd_pads = sorted(f"{ref}.{str(p.GetNumber())}" for ref, fp in fps.items() for p in fp.Pads()
@@ -462,24 +558,106 @@ def check_carrier(c: Checker, project: str, full: bool) -> dict:
     for n in V5_PINS:
         p = u1.FindPadByNumber(f"X1_{n}")
         x1_5v_pads.append((round(mm(p.GetPosition().x), 3), round(mm(p.GetPosition().y), 3)))
-    c.check(x1_5v_pads == [(40.44, 23.2), (40.44, 22.8), (40.44, 22.4), (40.44, 22.0)],
-            f"{project}: X1 VDD_5V_IN pads 49/51/53/55 at board {x1_5v_pads} (X1 right of the module centre)")
+    if avionics:
+        want_5v_pads = [(109.8, 122.44), (110.2, 122.44), (110.6, 122.44), (111.0, 122.44)]
+        c.check(x1_5v_pads == want_5v_pads,
+                f"{project}: rotated X1 VDD_5V_IN pads 49/51/53/55 at board {x1_5v_pads} "
+                f"(side by side along X at y = 110 + 12.44 mm; X1 at the slot-cut-out side of the module)")
+    else:
+        c.check(x1_5v_pads == [(40.44, 23.2), (40.44, 22.8), (40.44, 22.4), (40.44, 22.0)],
+                f"{project}: X1 VDD_5V_IN pads 49/51/53/55 at board {x1_5v_pads} (X1 right of the module centre)")
 
+    board_info = {
+        "size_mm": [round(mm(bb.GetWidth()) - 0.1, 3), round(mm(bb.GetHeight()) - 0.1, 3)],
+        "thickness_mm": round(thickness, 3),
+        "u1": {"footprint": u1_name, "at_mm": [u1_xy[0], u1_xy[1]], "rotation_deg": u1_rot},
+        "footprints": sorted(fps),
+        "gnd_pads": len(gnd_pads),
+        "v5_pads": len(v5_pads),
+        "v5_track_widths_mm": widths,
+        "track_segments": len(tracks),
+        "zones": zinfo,
+    }
+    if avionics:
+        board_info["plate_holes_mm"] = {k: list(v) for k, v in plate_holes.items()}
+        board_info["edge_cuts"] = {"outer_items": outer_n, "ellipse_segments": ellipse_n, "slot_items": slot_n}
     return {
         "erc_violations": 0 if erc_v == [] else len(erc_v),
         "drc": {"violations": len(viol), "unconnected_items": len(unconn), "schematic_parity": len(parity)},
         "nets": {"+5V": len(want_v5), "GND": len(want_gnd), "single_pin_unconnected": len(other_nets)},
-        "board": {
-            "size_mm": [round(mm(bb.GetWidth()) - 0.1, 3), round(mm(bb.GetHeight()) - 0.1, 3)],
-            "u1": {"footprint": u1_name, "at_mm": [28.0, 23.0]},
-            "footprints": sorted(fps),
-            "gnd_pads": len(gnd_pads),
-            "v5_pads": len(v5_pads),
-            "v5_track_widths_mm": widths,
-            "track_segments": len(tracks),
-            "zones": zinfo,
-        },
+        "board": board_info,
     }
+
+
+def check_carrier_glb(c: Checker) -> dict:
+    """Validate models/kicad_plain_carriers.glb (structure + stack-frame bounds)."""
+    path = REPO / "models" / "kicad_plain_carriers.glb"
+    if not c.check(path.is_file(), "models/kicad_plain_carriers.glb exists"):
+        return {}
+    data = path.read_bytes()
+    magic, version, _length = struct.unpack_from("<4sII", data, 0)
+    jlen, jtype = struct.unpack_from("<II", data, 12)
+    j = json.loads(data[20:20 + jlen].decode("utf-8"))
+    nodes = j.get("nodes", [])
+    names = [n.get("name") for n in nodes]
+    c.check(magic == b"glTF" and version == 2 and jtype == 0x4E4F534A,
+            "kicad_plain_carriers.glb: valid glTF 2 binary")
+    c.check(all(names) and len(names) == len(set(names)), "kicad_plain_carriers.glb: node names are present and unique")
+    bad = []
+    for m in j.get("meshes", []):
+        for pr in m["primitives"]:
+            pc = j["accessors"][pr["attributes"]["POSITION"]]["count"]
+            nc = j["accessors"][pr["attributes"]["NORMAL"]]["count"]
+            if pc != nc or pc % 3:
+                bad.append(m.get("name"))
+    c.check(not bad, "kicad_plain_carriers.glb: every mesh primitive is triangles with one NORMAL per POSITION")
+
+    def bounds(i):
+        n = nodes[i]
+        mn, mx = [1e18] * 3, [-1e18] * 3
+        if "mesh" in n:
+            for pr in j["meshes"][n["mesh"]]["primitives"]:
+                a = j["accessors"][pr["attributes"]["POSITION"]]
+                for k in range(3):
+                    mn[k] = min(mn[k], a["min"][k])
+                    mx[k] = max(mx[k], a["max"][k])
+        for ch in n.get("children", []):
+            a, b = bounds(ch)
+            for k in range(3):
+                mn[k] = min(mn[k], a[k])
+                mx[k] = max(mx[k], b[k])
+        return mn, mx
+
+    index = {n.get("name"): i for i, n in enumerate(nodes)}
+    # expected viewer-stack bounds in mm: X/Z horizontal, Y up; carrier top surface at Y = +2.0 mm
+    expected = {
+        "kicad_carrier_x1": ((-25.0, 37.0), (0.40, 2.15), (-23.0, 23.0)),
+        "kicad_carrier_pab": ((-25.0, 37.0), (0.40, 2.15), (-23.0, 23.0)),
+        "kicad_carrier_avionics_plate": ((-102.0, 108.0), (-1.00, 2.15), (-105.0, 105.0)),
+    }
+    summary = {}
+    tris = 0
+    for name, want in expected.items():
+        if not c.check(name in index, f"kicad_plain_carriers.glb: node {name} exists"):
+            continue
+        mn, mx = bounds(index[name])
+        mn = [v * 1000.0 for v in mn]
+        mx = [v * 1000.0 for v in mx]
+        ok = all(abs(mn[k] - want[k][0]) <= 0.06 and abs(mx[k] - want[k][1]) <= 0.12 for k in range(3))
+        c.check(ok, f"kicad_plain_carriers.glb: {name} bounds X {mn[0]:.1f}..{mx[0]:.1f}, Y {mn[1]:.2f}..{mx[1]:.2f}, "
+                    f"Z {mn[2]:.1f}..{mx[2]:.1f} mm (stack frame: module PCB centre X=3.0, Z=0; carrier top at Y=+2.0 mm)")
+        summary[name] = {"x_mm": [round(mn[0], 2), round(mx[0], 2)], "y_mm": [round(mn[1], 2), round(mx[1], 2)],
+                         "z_mm": [round(mn[2], 2), round(mx[2], 2)]}
+        stack = [index[name]]
+        while stack:
+            i = stack.pop()
+            if "mesh" in nodes[i]:
+                for pr in j["meshes"][nodes[i]["mesh"]]["primitives"]:
+                    tris += j["accessors"][pr["attributes"]["POSITION"]]["count"] // 3
+            stack += nodes[i].get("children", [])
+    summary["triangles"] = tris
+    summary["bytes"] = len(data)
+    return summary
 
 
 def main() -> int:
@@ -491,7 +669,10 @@ def main() -> int:
     carriers = {
         "pixhawk6x-plain-x1": check_carrier(c, "pixhawk6x-plain-x1", full=False),
         "pixhawk6x-plain-pab": check_carrier(c, "pixhawk6x-plain-pab", full=True),
+        "pixhawk6x-plain-avionics-plate": check_carrier(c, "pixhawk6x-plain-avionics-plate", full=True,
+                                                        variant="avionics"),
     }
+    glb = check_carrier_glb(c)
     result = {
         "tool": "tools/check_kicad.py",
         "kicad_version": kicad_version,
@@ -499,6 +680,7 @@ def main() -> int:
         "footprints": footprints,
         "symbols": symbols,
         "carriers": carriers,
+        "kicad_carrier_glb": glb,
         "checks_passed": sum(1 for x in c.checks if x["ok"]),
         "checks_total": len(c.checks),
         "failures": c.failures,

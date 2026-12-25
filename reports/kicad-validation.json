@@ -48,12 +48,17 @@
       "drill_mm": 2.0,
       "pad_mm": 3.6
     },
+    "mounting_hole_m3_npth": {
+      "drill_mm": 3.0,
+      "pad_mm": 3.0
+    },
     "files": [
       "Hirose_DF40HC(3.0)-100DS-0.4V_2x50_P0.4mm.kicad_mod",
       "Hirose_DF40HC(3.0)-50DS-0.4V_2x25_P0.4mm.kicad_mod",
       "Pixhawk6X_Carrier_Module.kicad_mod",
       "Pixhawk6X_Carrier_Module_X1.kicad_mod",
-      "Pixhawk6X_MountingHole_M2_Grounded.kicad_mod"
+      "Pixhawk6X_MountingHole_M2_Grounded.kicad_mod",
+      "Pixhawk6X_MountingHole_M3_NPTH.kicad_mod"
     ]
   },
   "symbols": {
@@ -96,12 +101,14 @@
           62.0,
           46.0
         ],
+        "thickness_mm": 1.6,
         "u1": {
           "footprint": "Pixhawk6X_Carrier_Module_X1",
           "at_mm": [
             28.0,
             23.0
-          ]
+          ],
+          "rotation_deg": 0.0
         },
         "footprints": [
           "C1",
@@ -150,12 +157,14 @@
           62.0,
           46.0
         ],
+        "thickness_mm": 1.6,
         "u1": {
           "footprint": "Pixhawk6X_Carrier_Module",
           "at_mm": [
             28.0,
             23.0
-          ]
+          ],
+          "rotation_deg": 0.0
         },
         "footprints": [
           "C1",
@@ -187,10 +196,136 @@
           }
         }
       }
+    },
+    "pixhawk6x-plain-avionics-plate": {
+      "erc_violations": 0,
+      "drc": {
+        "violations": 0,
+        "unconnected_items": 0,
+        "schematic_parity": 0
+      },
+      "nets": {
+        "+5V": 8,
+        "GND": 51,
+        "single_pin_unconnected": 103
+      },
+      "board": {
+        "size_mm": [
+          210.0,
+          210.0
+        ],
+        "thickness_mm": 3.0,
+        "u1": {
+          "footprint": "Pixhawk6X_Carrier_Module",
+          "at_mm": [
+            110.0,
+            110.0
+          ],
+          "rotation_deg": 270.0
+        },
+        "footprints": [
+          "C1",
+          "C2",
+          "J1",
+          "MH1",
+          "MH2",
+          "MH3",
+          "MH4",
+          "U1"
+        ],
+        "gnd_pads": 51,
+        "v5_pads": 8,
+        "v5_track_widths_mm": [
+          0.2,
+          0.4,
+          0.5,
+          1.0
+        ],
+        "track_segments": 10,
+        "zones": {
+          "F.Cu": {
+            "net": "GND",
+            "filled_area_mm2": 21362.5
+          },
+          "B.Cu": {
+            "net": "GND",
+            "filled_area_mm2": 21470.2
+          }
+        },
+        "plate_holes_mm": {
+          "H1": [
+            12.2,
+            15.7
+          ],
+          "H2": [
+            12.2,
+            -15.7
+          ],
+          "H3": [
+            -12.2,
+            15.7
+          ],
+          "H4": [
+            -12.2,
+            -15.7
+          ]
+        },
+        "edge_cuts": {
+          "outer_items": 8,
+          "ellipse_segments": 72,
+          "slot_items": 8
+        }
+      }
     }
   },
-  "checks_passed": 77,
-  "checks_total": 77,
+  "kicad_carrier_glb": {
+    "kicad_carrier_x1": {
+      "x_mm": [
+        -25.0,
+        37.0
+      ],
+      "y_mm": [
+        0.4,
+        2.07
+      ],
+      "z_mm": [
+        -23.0,
+        23.0
+      ]
+    },
+    "kicad_carrier_pab": {
+      "x_mm": [
+        -25.0,
+        37.0
+      ],
+      "y_mm": [
+        0.4,
+        2.07
+      ],
+      "z_mm": [
+        -23.0,
+        23.0
+      ]
+    },
+    "kicad_carrier_avionics_plate": {
+      "x_mm": [
+        -102.0,
+        108.0
+      ],
+      "y_mm": [
+        -1.0,
+        2.07
+      ],
+      "z_mm": [
+        -105.0,
+        105.0
+      ]
+    },
+    "triangles": 12709,
+    "bytes": 930540
+  },
+  "checks_passed": 120,
+  "checks_total": 120,
   "failures": [],
   "status": "PASS"
 }

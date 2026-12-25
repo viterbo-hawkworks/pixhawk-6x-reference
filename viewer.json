@@ -16,15 +16,16 @@
     }
   },
   "page": {
-    "title": "Pixhawk 6X + PAB Baseboards + Payload Stack | HAWK WORKS Reference",
+    "title": "Pixhawk 6X + PAB Baseboards + Payload Stack + KiCad Carriers | HAWK WORKS Reference",
     "eyebrow": [
       "Viterbo HAWK WORKS",
       "Pixhawk 6X / PAB",
-      "Holybro official CAD + payload-standard"
+      "Holybro official CAD + payload-standard",
+      "KiCad reference carriers"
     ],
     "kicker": "HAWK WORKS / PIXHAWK 6X",
     "heading_html": "Pixhawk 6X <span>carrier reference</span>",
-    "lead_html": "Official Holybro CAD of the <strong>Pixhawk 6X (REV8)</strong> module and PAB baseboards. Switch between the <strong>Standard Baseboard v2A (RC08)</strong> and the <strong>Mini Baseboard</strong>, toggle the flight controller, or show the 6X on its own. Add the <strong>HAWK WORKS Payload Standard</strong> stack (Bottom Plate + Avionics Plate) for the full airframe view.",
+    "lead_html": "Official Holybro CAD of the <strong>Pixhawk 6X (REV8)</strong> module and PAB baseboards. Switch between the <strong>Standard Baseboard v2A (RC08)</strong> and the <strong>Mini Baseboard</strong>, toggle the flight controller, or show the 6X on its own. Or seat it on one of the HAWK WORKS <strong>KiCad reference carriers</strong> — plain X1, plain PAB, or the Avionics-Plate-shaped board. Add the <strong>HAWK WORKS Payload Standard</strong> stack (Bottom Plate + Avionics Plate) for the full airframe view.",
     "specs": [
       {
         "label": "Module PCB",
@@ -39,8 +40,8 @@
         "value": "v2A RC08 · Mini"
       },
       {
-        "label": "Stack",
-        "value": "Bottom + Avionics"
+        "label": "KiCad carriers",
+        "value": "X1 · PAB · Avionics Plate"
       }
     ],
     "hints": [
@@ -49,8 +50,8 @@
       "Click a part to inspect"
     ],
     "mark_html": "HAWK WORKS <span class=\"sep\">/</span> Viterbo University",
-    "stage_badge": "PIXHAWK 6X · PAB + PAYLOAD STACK",
-    "note_html": "Geometry: official Holybro CAD (6X REV8 module, Standard Baseboard v2A RC08, Mini Baseboard) and the HAWK WORKS Payload Standard model from <code>payload-standard</code> (Bottom Plate, Avionics Plate, sleeves, standoffs, inserts). Colours are HAWK WORKS' own — the Holybro STEP files carry none. The 6X/baseboard placement on the Avionics Plate is <strong>illustrative</strong>: the baseboard rests on the plate with the module PCB footprint lined up with the plate's Ø6 access holes; the mounting method is TBC. Top plate and airframes are not in the viewer yet. Not affiliated with or endorsed by Holybro; vendor CAD is used without an explicit license (<code>docs/rights.md</code>) and will be removed on request. Not fabrication data.",
+    "stage_badge": "PIXHAWK 6X · PAB + PAYLOAD STACK + KICAD CARRIERS",
+    "note_html": "Geometry: official Holybro CAD (6X REV8 module, Standard Baseboard v2A RC08, Mini Baseboard), the HAWK WORKS Payload Standard model from <code>payload-standard</code> (Bottom Plate, Avionics Plate, sleeves, standoffs, inserts), and 3D models generated from this repo's own <strong>KiCad reference carriers</strong> (<code>kicad/carriers/</code> — see <code>docs/kicad.md</code>). The KiCad carriers are power/ground-only reference boards: not complete PAB baseboards and not hardware-validated. Colours are HAWK WORKS' own — the Holybro STEP files carry none. The 6X/baseboard placement on the Avionics Plate is <strong>illustrative</strong>: the baseboard rests on the plate with the module PCB footprint lined up with the plate's Ø6 access holes; the mounting method is TBC. Top plate and airframes are not in the viewer yet. Not affiliated with or endorsed by Holybro; vendor CAD is used without an explicit license (<code>docs/rights.md</code>) and will be removed on request. Not fabrication data.",
     "labels": {
       "count_noun": "parts visible",
       "show_all": "Show all",
@@ -69,9 +70,9 @@
     {
       "id": "baseboard",
       "type": "select",
-      "label": "PAB baseboard",
+      "label": "Baseboard / carrier under the 6X",
       "default": "v2a",
-      "section": "PAB baseboards",
+      "section": "Baseboard / carrier",
       "wide": true,
       "options": [
         {
@@ -88,6 +89,21 @@
           "value": "none",
           "label": "No baseboard (module only)",
           "code": "NONE"
+        },
+        {
+          "value": "kicad_x1",
+          "label": "KiCad plain X1 carrier (62 × 46 mm)",
+          "code": "KICAD-X1"
+        },
+        {
+          "value": "kicad_pab",
+          "label": "KiCad plain PAB carrier (62 × 46 mm)",
+          "code": "KICAD-PAB"
+        },
+        {
+          "value": "kicad_avionics_plate",
+          "label": "KiCad Avionics-Plate carrier (210 × 210 mm)",
+          "code": "KICAD-AP"
         }
       ]
     },
@@ -166,6 +182,39 @@
         "baseboard": "none",
         "show_stack": true
       }
+    },
+    {
+      "id": "kicad_x1",
+      "label": "KiCad X1",
+      "description": "Pixhawk 6X on the KiCad plain X1 carrier (62 × 46 mm, +5 V/GND only; reference, not hardware-validated)",
+      "view": "iso",
+      "controls": {
+        "show_fc": true,
+        "baseboard": "kicad_x1",
+        "show_stack": false
+      }
+    },
+    {
+      "id": "kicad_pab",
+      "label": "KiCad PAB",
+      "description": "Pixhawk 6X on the KiCad plain full-PAB carrier (62 × 46 mm, X1 + X2, +5 V/GND only; reference, not hardware-validated)",
+      "view": "iso",
+      "controls": {
+        "show_fc": true,
+        "baseboard": "kicad_pab",
+        "show_stack": false
+      }
+    },
+    {
+      "id": "kicad_avionics",
+      "label": "KiCad Avionics Plate",
+      "description": "Pixhawk 6X on the Avionics-Plate-shaped KiCad carrier (210 × 210 mm rounded diamond, +5 V/GND only; reference, not hardware-validated)",
+      "view": "iso",
+      "controls": {
+        "show_fc": true,
+        "baseboard": "kicad_avionics_plate",
+        "show_stack": false
+      }
     }
   ],
   "layers": [
@@ -224,6 +273,30 @@
       "node": "mini_ports",
       "when": {
         "baseboard": "mini"
+      }
+    },
+    {
+      "id": "kicad_x1_pcb",
+      "glb": "models/kicad_plain_carriers.glb",
+      "node": "kicad_carrier_x1",
+      "when": {
+        "baseboard": "kicad_x1"
+      }
+    },
+    {
+      "id": "kicad_pab_pcb",
+      "glb": "models/kicad_plain_carriers.glb",
+      "node": "kicad_carrier_pab",
+      "when": {
+        "baseboard": "kicad_pab"
+      }
+    },
+    {
+      "id": "kicad_avionics_plate_pcb",
+      "glb": "models/kicad_plain_carriers.glb",
+      "node": "kicad_carrier_avionics_plate",
+      "when": {
+        "baseboard": "kicad_avionics_plate"
       }
     },
     {
@@ -484,6 +557,90 @@
           "value": "Molex 502443 6-pin (2.00 mm CLIK-Mate)"
         }
       ]
+    },
+    "kicad_carrier_x1": {
+      "title": "KiCad plain X1 carrier (reference)",
+      "subtitle": "62 × 46 mm · 2 layers · X1 only · +5 V / GND only",
+      "badge": "KiCad",
+      "description": "3D model generated from the KiCad board kicad/carriers/pixhawk6x-plain-x1 (board viewed from the top; this is not vendor CAD). It carries the Pixhawk6X_Carrier_Module_X1 footprint: the X1 100-pin DF40HC(3.0) receptacle land pattern, four grounded M2 holes, module PCB outline and case envelope. A 1×02 2.54 mm header (J1: 1 = +5V, 2 = GND) and C1 10 µF 0805 feed X1 pins 49/51/53/55 through a 0.4 mm neck and a 1.0 mm trace; a full-board GND pour connects every X1 GND pad and H1–H4. Every other X1 pin is an unconnected pad. Power/ground hookup reference only — not a complete PAB baseboard and not hardware-validated (pin-1 orientation still to be confirmed on a real 6X).",
+      "fields": [
+        {
+          "label": "Board",
+          "value": "62 × 46 mm, 2 layers, 1.6 mm, 4× M3 NPTH corner holes"
+        },
+        {
+          "label": "Footprint",
+          "value": "Pixhawk6X:Pixhawk6X_Carrier_Module_X1 (X1 only, 104 pads + 4 grounded holes)"
+        },
+        {
+          "label": "Nets",
+          "value": "+5V (6 pins) · GND (35 pins) · 67 no-connect pins"
+        },
+        {
+          "label": "Status",
+          "value": "KiCad 8.0.4 ERC/DRC clean · reference only · not hardware-validated"
+        }
+      ],
+      "link": {
+        "label": "KiCad library & carrier notes",
+        "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/kicad.md#6-reference-plain-carriers"
+      }
+    },
+    "kicad_carrier_pab": {
+      "title": "KiCad plain full-PAB carrier (reference)",
+      "subtitle": "62 × 46 mm · 2 layers · X1 + X2 · +5 V / GND only",
+      "badge": "KiCad",
+      "description": "3D model generated from the KiCad board kicad/carriers/pixhawk6x-plain-pab (not vendor CAD). It carries the Pixhawk6X_Carrier_Module footprint: X1 100-pin and X2 50-pin DF40HC(3.0) land patterns, four grounded M2 holes, module PCB outline. A 2×02 2.54 mm header (J1: pins 1, 2 = +5V; pins 3, 4 = GND), C1 10 µF 0805 and C2 100 nF 0603 feed +5V to X1 pins 49/51/53/55; F.Cu and B.Cu GND pours connect every X1 and X2 GND pad and H1–H4. All X1 signal pads except VDD_5V_IN and every X2 signal pad are unconnected — no signal is routed. Power/ground hookup reference only — not a complete PAB baseboard and not hardware-validated.",
+      "fields": [
+        {
+          "label": "Board",
+          "value": "62 × 46 mm, 2 layers, 1.6 mm, 4× M3 NPTH corner holes"
+        },
+        {
+          "label": "Footprint",
+          "value": "Pixhawk6X:Pixhawk6X_Carrier_Module (X1 + X2, 154 pads + 4 grounded holes)"
+        },
+        {
+          "label": "Nets",
+          "value": "+5V (8 pins) · GND (51 pins) · 103 no-connect pins"
+        },
+        {
+          "label": "Status",
+          "value": "KiCad 8.0.4 ERC/DRC clean · reference only · not hardware-validated"
+        }
+      ],
+      "link": {
+        "label": "KiCad library & carrier notes",
+        "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/kicad.md#6-reference-plain-carriers"
+      }
+    },
+    "kicad_carrier_avionics_plate": {
+      "title": "KiCad Avionics-Plate-shaped carrier (reference)",
+      "subtitle": "210 × 210 mm rounded diamond · 3.0 mm reference PCB · +5 V / GND only",
+      "badge": "KiCad",
+      "description": "3D model generated from the KiCad board kicad/carriers/pixhawk6x-plain-avionics-plate. The PCB is shaped as the Payload Standard Avionics Plate: a 45° rounded diamond with R5 tips (210 × 210 mm bbox), the two wire cut-outs (35 × 15 mm ellipse and 50 × 20 mm R5 slot), four 3.0 mm M3 cardinal holes at (±100, 0) / (0, ±100) mm, and the full-PAB 6X footprint at the plate centre rotated −90° so that the module's four grounded M2 holes land on the plate's (±12.2, ±15.7) mm access-hole pattern. 2×02 header J1 (pins 1, 2 = +5V; 3, 4 = GND), C1 10 µF, C2 100 nF and GND pours connect the power pins; all signal pins are unconnected. Shown here under the 6X at the carrier plane, replacing a baseboard; the Payload Standard stack's own Avionics Plate is a separate recovered reference. Not a complete PAB baseboard; not hardware-validated.",
+      "fields": [
+        {
+          "label": "Outline",
+          "value": "210 × 210 mm rounded 45° diamond, R5 tips (AVP-M-001)"
+        },
+        {
+          "label": "Cut-outs / holes",
+          "value": "2 wire cut-outs · 4× Ø3.0 mm NPTH cardinal holes · 4× Ø6 access holes coincide with the 6X's grounded holes"
+        },
+        {
+          "label": "Thickness / rotation",
+          "value": "3.0 mm reference PCB · 6X footprint rotated −90° on the plate frame"
+        },
+        {
+          "label": "Status",
+          "value": "KiCad 8.0.4 ERC/DRC clean · reference only · not hardware-validated"
+        }
+      ],
+      "link": {
+        "label": "Avionics-Plate carrier notes",
+        "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/kicad.md#6-reference-plain-carriers"
+      }
     },
     "bottom_plate": {
       "title": "Payload Standard — Bottom Plate",

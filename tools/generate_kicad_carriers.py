@@ -11,11 +11,15 @@ vertices between runs):
 
   kicad/carriers/pixhawk6x-plain-x1/   X1-only plain carrier (5 V + GND, routed)
   kicad/carriers/pixhawk6x-plain-pab/  X1+X2 PAB plain carrier (5 V + GND, routed)
+  kicad/carriers/pixhawk6x-plain-avionics-plate/  full-PAB carrier shaped as the
+      Payload Standard Avionics Plate (210 x 210 mm rounded diamond, wire cut-outs,
+      4x M3 cardinal holes, 6X footprint rotated -90 deg so its grounded holes sit on
+      the plate's (+/-12.2, +/-15.7) mm access-hole pattern, 3.0 mm reference thickness)
 
 Each project has a ``.kicad_pro``, ``.kicad_sch``, ``.kicad_pcb``, ``fp-lib-table``
 (links ../../Pixhawk6X.pretty) and ``sym-lib-table`` (links ../../Pixhawk6X.kicad_sym).
 
-Both boards are 62 x 46 mm, 2-layer, with the Pixhawk 6X module footprint at
+The first two boards are 62 x 46 mm, 2-layer, with the Pixhawk 6X module footprint at
 board-local (28.0, 23.0) mm (carrier top view: module microSD slot left, X1 right,
 X2 left, pin 1 bottom-right).  Four M3 NPTH corner holes sit at (4,4), (58,4),
 (4,42), (58,42).  The only electrical nets are +5V and GND:
@@ -38,6 +42,7 @@ import argparse
 import copy
 import csv
 import json
+import math
 import os
 import re
 import sys
@@ -241,13 +246,15 @@ class Schematic:
         )
 
 
-def add_mounting_holes(sch: Schematic, coords: list[tuple[float, float]]) -> None:
+def add_mounting_holes(sch: Schematic, coords: list[tuple[float, float]],
+                       value: str = "MountingHole_3.2mm_M3",
+                       footprint: str = "MountingHole:MountingHole_3.2mm_M3",
+                       description: str = "M3 non-plated mounting hole") -> None:
     """Place MH1..MH4 (Mechanical:MountingHole) so PCB/schematic parity is clean."""
     sch.embed_std("Mechanical", "MountingHole")
     lib_id = "Mechanical:MountingHole"
     for i, (x, y) in enumerate(coords, start=1):
-        sch.symbol(lib_id, x, y, f"MH{i}", "MountingHole_3.2mm_M3",
-                   "MountingHole:MountingHole_3.2mm_M3", "M3 non-plated mounting hole",
+        sch.symbol(lib_id, x, y, f"MH{i}", value, footprint, description,
                    [], ref_at=(x, y - 6.0), val_at=(x, y + 4.5), in_bom=False, hide_value=True)
 
 
@@ -292,6 +299,35 @@ def add_outline(board, w: float, h: float, width: float = 0.1) -> None:
     board.Add(edge)
 
 
+def add_edge_line(board, x1: float, y1: float, x2: float, y2: float, width: float = 0.1) -> None:
+    edge = pcbnew.PCB_SHAPE(board)
+    edge.SetShape(pcbnew.SHAPE_T_SEGMENT)
+    edge.SetStart(vec(x1, y1))
+    edge.SetEnd(vec(x2, y2))
+    edge.SetLayer(pcbnew.Edge_Cuts)
+    edge.SetWidth(mm(width))
+    board.Add(edge)
+
+
+def add_edge_arc(board, sx: float, sy: float, mx: float, my: float, ex: float, ey: float,
+                 width: float = 0.1) -> None:
+    edge = pcbnew.PCB_SHAPE(board)
+    edge.SetShape(pcbnew.SHAPE_T_ARC)
+    edge.SetArcGeometry(vec(sx, sy), vec(mx, my), vec(ex, ey))
+    edge.SetLayer(pcbnew.Edge_Cuts)
+    edge.SetWidth(mm(width))
+    board.Add(edge)
+
+
+def add_edge_loop(board, pts: list[tuple[float, float]], width: float = 0.1) -> None:
+    """Closed Edge.Cuts loop of straight segments through pts (a board cut-out)."""
+    n = len(pts)
+    for i in range(n):
+        x1, y1 = pts[i]
+        x2, y2 = pts[(i + 1) % n]
+        add_edge_line(board, x1, y1, x2, y2, width)
+
+
 def add_text(board, text: str, x: float, y: float, size: float, thickness: float = 0.15,
              layer=None, angle: float = 0.0):
     txt = pcbnew.PCB_TEXT(board)
@@ -331,14 +367,14 @@ def add_track(board, net, layer, pts: list[tuple[float, float]], width: float, k
         board.Add(tr)
 
 
-def add_zone(board, net, layer, x0: float, y0: float, x1: float, y1: float, clearance: float = 0.2,
-             min_thickness: float = 0.25) -> None:
+def add_zone_poly(board, net, layer, pts: list[tuple[float, float]], clearance: float = 0.2,
+                  min_thickness: float = 0.25) -> None:
     zone = pcbnew.ZONE(board)
     zone.SetLayer(layer)
     zone.SetNet(net)
     outline = zone.Outline()
     outline.NewOutline()
-    for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+    for x, y in pts:
         outline.Append(mm(x), mm(y))
     zone.SetLocalClearance(mm(clearance))
     zone.SetMinThickness(mm(min_thickness))
@@ -346,6 +382,11 @@ def add_zone(board, net, layer, x0: float, y0: float, x1: float, y1: float, clea
     zone.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
     zone.SetAssignedPriority(0)
     board.Add(zone)
+
+
+def add_zone(board, net, layer, x0: float, y0: float, x1: float, y1: float, clearance: float = 0.2,
+             min_thickness: float = 0.25) -> None:
+    add_zone_poly(board, net, layer, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], clearance, min_thickness)
 
 
 def set_title_block(board, title: str, rev: str, company: str, comments: list[str]) -> None:
@@ -431,12 +472,14 @@ def assign_pad_nets(board, netlist: dict[tuple[str, str], str], footprints: list
                 raise RuntimeError(f"netlist has no net for {ref} pad {p.GetNumber()}")
 
 
-def finalize_board(out: Path, project: str, board) -> None:
+def finalize_board(out: Path, project: str, board, paper: str | None = None) -> None:
     """Save, reload with the project file present, refill zones and save again.
 
     The first save writes the .kicad_pcb; reloading it after .kicad_pro exists makes
     the zone filler honour the project DRC constraints (hole clearance around the
-    NPTH M3 mounting holes), so the committed board is DRC-clean without refilling.
+    NPTH mounting holes), so the committed board is DRC-clean without refilling.
+    ``paper`` optionally overrides the sheet size text (pcbnew's Python bindings do
+    not expose PAGE_INFO, so the large Avionics-Plate board uses "A3").
     """
     pcb_path = out / f"{project}.kicad_pcb"
     pcbnew.SaveBoard(str(pcb_path), board)
@@ -445,11 +488,13 @@ def finalize_board(out: Path, project: str, board) -> None:
     pcbnew.SaveBoard(str(pcb_path), b2)
     # pcbnew assigns random KIIDs to tracks, zones, texts and footprint instances on
     # every run; rewrite them in file order to deterministic UUIDs so regenerating
-    # produces byte-identical boards (clean git diffs).
+    # produces minimal diffs (zone-fill vertices can still jitter by a few microns).
     counter = iter(range(1, 100000))
     text = pcb_path.read_text(encoding="utf-8")
     text = re.sub(r'\(uuid "[0-9a-fA-F-]{36}"\)',
                   lambda _m: f'(uuid "{uid(f"board:{project}:{next(counter)}")}")', text)
+    if paper:
+        text = text.replace('(paper "A4")', f'(paper "{paper}")', 1)
     pcb_path.write_text(text, encoding="utf-8", newline="\n")
 
 
@@ -677,35 +722,17 @@ def build_plain_x1() -> None:
 
 
 # --------------------------------------------------------------------------
-# Carrier 2: pixhawk6x-plain-pab
+# Full-PAB schematic shared by pixhawk6x-plain-pab and pixhawk6x-plain-avionics-plate
 # --------------------------------------------------------------------------
 
-def build_plain_pab() -> None:
-    project = "pixhawk6x-plain-pab"
-    out = CARRIERS / project
-    root_uuid = "b1a0c3d4-1111-4a1b-9c02-000000000002"
-
-    sch = make_schematic(
-        project, "A3", "Pixhawk 6X full-PAB plain carrier (reference)",
-        [
-            "Full PAB footprint, power-only plain carrier. U1 = Pixhawk6X_Carrier_Module: module PCB outline,",
-            "4x grounded M2 holes (H1-H4), X1 100-pin and X2 50-pin Hirose DF40HC(3.0) receptacle land patterns.",
-        ],
-        [
-            "J1 pins 1, 2 = +5V -> VDD_5V_IN (X1 pins 49, 51, 53, 55); J1 pins 3, 4 = GND.",
-            "GND = all X1 GND pins, all X2 GND pins, H1-H4, J1 pins 3/4, C1.2 and C2.2.",
-            "C1 = 10 uF 0805 and C2 = 100 nF 0603 on +5V. 5 V input: 4.9-5.5 V nominal, 6 V absolute maximum.",
-            "All other X1 and X2 pins are marked no-connect here; the X2 signal pads exist on the PCB but carry no nets",
-            "and no routing. No power path, protection, ID EEPROM, USB, Ethernet PHY, IO MCU or signal breakout.",
-            "Footprints are carrier top view: X1 right, X2 left, pin 1 bottom-right on both (microSD left).",
-            "Reference only - NOT a complete PAB baseboard. Verify pin-1 orientation and fit on a physical 6X first.",
-        ],
-        root_uuid,
-        [
-            "Reference plain carrier: full PAB footprint (X1 + X2) + 4 grounded M2 holes + 5 V input",
-            "Power and ground only; not a complete PAB baseboard; not hardware-validated",
-        ],
-    )
+def make_full_pab_schematic(project: str, title: str, subtitle_lines: list[str], notes: list[str],
+                            root_uuid: str, comments: list[str],
+                            extra_texts: list[tuple[str, float, float, float, float]],
+                            mh_value: str = "MountingHole_3.2mm_M3",
+                            mh_footprint: str = "MountingHole:MountingHole_3.2mm_M3",
+                            mh_description: str = "M3 non-plated mounting hole") -> Schematic:
+    """A3 schematic: U1 composite module symbol, J1 2x02 5 V header, C1/C2, MH1-MH4."""
+    sch = make_schematic(project, "A3", title, subtitle_lines, notes, root_uuid, comments)
     sch.embed_pixhawk("Pixhawk6X_Carrier_Module")
     sch.embed_std("Device", "C")
     sch.embed_std("Connector_Generic", "Conn_02x02_Odd_Even")
@@ -715,7 +742,7 @@ def build_plain_pab() -> None:
     u1_lib = f"{LIB}:Pixhawk6X_Carrier_Module"
     u1_pins = sch.pins(u1_lib)
     conn5 = {f"X1_{p}" for p in V5_PINS}
-    gnd = ({f"X1_{p}" for p in X1_GND} | {f"X2_{p}" for p in X2_GND} | {"H1", "H2", "H3", "H4"})
+    gnd = {f"X1_{p}" for p in X1_GND} | {f"X2_{p}" for p in X2_GND} | {"H1", "H2", "H3", "H4"}
     for pnum, (px, py, angle) in sorted(u1_pins.items(), key=lambda kv: (kv[1][1], kv[1][0]), reverse=True):
         x, y = ux + px, uy - py
         if pnum in conn5 or pnum in gnd:
@@ -758,14 +785,52 @@ def build_plain_pab() -> None:
                "100 nF 0603 decoupling capacitor on +5V", ["1", "2"],
                ref_at=(c2x + 2.6, c2y - 2.5), val_at=(c2x + 2.6, c2y + 2.5))
 
-    sch.text("POWER INPUT (5 V, 6 V MAX)", 322.0, 94.0, 1.3, 0.18)
-    sch.text("J1: 1,2 = +5V   3,4 = GND", 322.0, 128.0, 1.05, 0.15)
-    sch.text("C1 10uF 0805", 357.0, 145.6, 1.05, 0.15)
-    sch.text("C2 100nF 0603", 357.0, 175.6, 1.05, 0.15)
-    sch.text("X2 pads carry no nets in this", 322.0, 200.0, 1.05, 0.15)
-    sch.text("power-only reference carrier.", 322.0, 203.6, 1.05, 0.15)
-    sch.text("MH1-MH4: M3 corner mounting holes (non-plated, not in BOM; on PCB only as mechanical holes)", 36.0, 250.0, 1.05, 0.15)
-    add_mounting_holes(sch, [(40.0, 237.0), (60.0, 237.0), (80.0, 237.0), (100.0, 237.0)])
+    for txt, tx, ty, tsize, tth in extra_texts:
+        sch.text(txt, tx, ty, tsize, tth)
+    add_mounting_holes(sch, [(40.0, 237.0), (60.0, 237.0), (80.0, 237.0), (100.0, 237.0)],
+                       value=mh_value, footprint=mh_footprint, description=mh_description)
+    return sch
+
+
+# --------------------------------------------------------------------------
+# Carrier 2: pixhawk6x-plain-pab
+# --------------------------------------------------------------------------
+
+def build_plain_pab() -> None:
+    project = "pixhawk6x-plain-pab"
+    out = CARRIERS / project
+    root_uuid = "b1a0c3d4-1111-4a1b-9c02-000000000002"
+
+    sch = make_full_pab_schematic(
+        project, "Pixhawk 6X full-PAB plain carrier (reference)",
+        [
+            "Full PAB footprint, power-only plain carrier. U1 = Pixhawk6X_Carrier_Module: module PCB outline,",
+            "4x grounded M2 holes (H1-H4), X1 100-pin and X2 50-pin Hirose DF40HC(3.0) receptacle land patterns.",
+        ],
+        [
+            "J1 pins 1, 2 = +5V -> VDD_5V_IN (X1 pins 49, 51, 53, 55); J1 pins 3, 4 = GND.",
+            "GND = all X1 GND pins, all X2 GND pins, H1-H4, J1 pins 3/4, C1.2 and C2.2.",
+            "C1 = 10 uF 0805 and C2 = 100 nF 0603 on +5V. 5 V input: 4.9-5.5 V nominal, 6 V absolute maximum.",
+            "All other X1 and X2 pins are marked no-connect here; the X2 signal pads exist on the PCB but carry no nets",
+            "and no routing. No power path, protection, ID EEPROM, USB, Ethernet PHY, IO MCU or signal breakout.",
+            "Footprints are carrier top view: X1 right, X2 left, pin 1 bottom-right on both (microSD left).",
+            "Reference only - NOT a complete PAB baseboard. Verify pin-1 orientation and fit on a physical 6X first.",
+        ],
+        root_uuid,
+        [
+            "Reference plain carrier: full PAB footprint (X1 + X2) + 4 grounded M2 holes + 5 V input",
+            "Power and ground only; not a complete PAB baseboard; not hardware-validated",
+        ],
+        [
+            ("POWER INPUT (5 V, 6 V MAX)", 322.0, 94.0, 1.3, 0.18),
+            ("J1: 1,2 = +5V   3,4 = GND", 322.0, 128.0, 1.05, 0.15),
+            ("C1 10uF 0805", 357.0, 145.6, 1.05, 0.15),
+            ("C2 100nF 0603", 357.0, 175.6, 1.05, 0.15),
+            ("X2 pads carry no nets in this", 322.0, 200.0, 1.05, 0.15),
+            ("power-only reference carrier.", 322.0, 203.6, 1.05, 0.15),
+            ("MH1-MH4: M3 corner mounting holes (non-plated, not in BOM; on PCB only as mechanical holes)", 36.0, 250.0, 1.05, 0.15),
+        ],
+    )
 
     out.mkdir(parents=True, exist_ok=True)
     sch_path = out / f"{project}.kicad_sch"
@@ -825,17 +890,224 @@ def build_plain_pab() -> None:
     print("wrote", out.relative_to(ROOT))
 
 
+# --------------------------------------------------------------------------
+# Carrier 3: pixhawk6x-plain-avionics-plate (Avionics-Plate-shaped plain carrier)
+# --------------------------------------------------------------------------
+
+AV_ORIGIN = 110.0   # board coords (mm) of the plate centre; keeps the 210 x 210 mm plate at 5..215 mm
+AV_TIP = 105.0      # plate-frame tip distance from centre (bbox 210 x 210 mm, AVP-M-001)
+AV_R = 5.0          # tip radius (AVP-M-001)
+# Cardinal M3 holes in plate-frame coordinates (X across, Y depth; Y up), AVP-M-006.
+AV_CARDINAL = [(100.0, 0.0), (0.0, 100.0), (-100.0, 0.0), (0.0, -100.0)]
+# Wire cut-outs in plate-frame coordinates, from payload-standard standard.md AVP-M-004 / AVP-M-005.
+AV_ELLIPSE = {"centre": (0.0, 80.0), "a": 17.5, "b": 7.5}            # 35 x 15 mm ellipse at (0, +80)
+AV_SLOT = {"centre": (0.0, -55.0), "w": 50.0, "h": 20.0, "r": 5.0}   # 50 x 20 mm R5 slot at (0, -55)
+AV_THICKNESS = 3.0  # reference plate thickness (AVP-M-002); PCB stack-up TBC
+
+
+def av_xy(px: float, py: float) -> tuple[float, float]:
+    """Plate frame (X across, Y depth; Y up) -> KiCad board coordinates (Y down, origin 110, 110)."""
+    return (AV_ORIGIN + px, AV_ORIGIN - py)
+
+
+def add_avionics_plate_outline(board) -> None:
+    """Edge.Cuts: Payload Standard Avionics Plate rounded diamond + two wire cut-outs.
+
+    Outer loop: 45-degree rounded diamond, bbox 210 x 210 mm, R5 tip arcs centred at
+    plate (+/-100, 0) / (0, +/-100), tips at (+/-105, 0) / (0, +/-105).  The straight
+    edges are the outer common tangents (x +/- y = 100 + 5*sqrt(2) = 107.071 mm).
+    Cut-outs are closed Edge.Cuts loops (an ellipse approximated by 72 segments and a
+    rounded rectangle made of 4 lines + 4 arcs), so KiCad treats them as board cut-outs.
+    """
+    o = AV_ORIGIN
+    k = AV_R / math.sqrt(2.0)          # 3.5355 mm tangent offset
+    t = AV_TIP - AV_R + k              # 103.5355 mm tangent-point coordinate (plate frame)
+
+    def b(x: float, y: float) -> tuple[float, float]:
+        return (o + x, o - y)
+
+    outline = [
+        ("arc", (t, k), (AV_TIP, 0.0), (t, -k)),          # right tip
+        ("line", (t, -k), (k, -t)),
+        ("arc", (k, -t), (0.0, -AV_TIP), (-k, -t)),       # bottom tip
+        ("line", (-k, -t), (-t, -k)),
+        ("arc", (-t, -k), (-AV_TIP, 0.0), (-t, k)),       # left tip
+        ("line", (-t, k), (-k, t)),
+        ("arc", (-k, t), (0.0, AV_TIP), (k, t)),          # top tip
+        ("line", (k, t), (t, k)),
+    ]
+    for item in outline:
+        if item[0] == "line":
+            (x1, y1), (x2, y2) = b(*item[1]), b(*item[2])
+            add_edge_line(board, x1, y1, x2, y2)
+        else:
+            p1, pm, p2 = b(*item[1]), b(*item[2]), b(*item[3])
+            add_edge_arc(board, *p1, *pm, *p2)
+
+    # wire cut-out 1: 35 x 15 mm ellipse at plate (0, +80) mm, 72-segment closed loop
+    cx, cy = b(*AV_ELLIPSE["centre"])
+    n = 72
+    pts = [(cx + AV_ELLIPSE["a"] * math.cos(2.0 * math.pi * i / n),
+            cy + AV_ELLIPSE["b"] * math.sin(2.0 * math.pi * i / n)) for i in range(n)]
+    add_edge_loop(board, pts)
+
+    # wire cut-out 2: 50 x 20 mm R5 rounded-rectangle slot at plate (0, -55) mm
+    scx, scy = b(*AV_SLOT["centre"])
+    hw, hh, r = AV_SLOT["w"] / 2.0, AV_SLOT["h"] / 2.0, AV_SLOT["r"]
+    q = r / math.sqrt(2.0)
+    add_edge_line(board, scx - hw + r, scy - hh, scx + hw - r, scy - hh)
+    add_edge_arc(board, scx + hw - r, scy - hh, scx + hw - r + q, scy - hh + r - q, scx + hw, scy - hh + r)
+    add_edge_line(board, scx + hw, scy - hh + r, scx + hw, scy + hh - r)
+    add_edge_arc(board, scx + hw, scy + hh - r, scx + hw - r + q, scy + hh - r + q, scx + hw - r, scy + hh)
+    add_edge_line(board, scx + hw - r, scy + hh, scx - hw + r, scy + hh)
+    add_edge_arc(board, scx - hw + r, scy + hh, scx - hw + r - q, scy + hh - r + q, scx - hw, scy + hh - r)
+    add_edge_line(board, scx - hw, scy + hh - r, scx - hw, scy - hh + r)
+    add_edge_arc(board, scx - hw, scy - hh + r, scx - hw + r - q, scy - hh + r - q, scx - hw + r, scy - hh)
+
+
+def build_plain_avionics_plate() -> None:
+    """Power-only carrier on the Payload Standard Avionics Plate outline (210 x 210 mm R5 diamond)."""
+    project = "pixhawk6x-plain-avionics-plate"
+    out = CARRIERS / project
+    root_uuid = "b1a0c3d4-1111-4a1b-9c03-000000000003"
+
+    sch = make_full_pab_schematic(
+        project, "Pixhawk 6X Avionics-Plate-shaped plain carrier (reference)",
+        [
+            "Power-only plain carrier shaped as the Payload Standard Avionics Plate (rounded 45 deg diamond, 210 x 210 mm, R5 tips,",
+            "two wire cut-outs, four M3 cardinal holes). U1 = Pixhawk6X_Carrier_Module, rotated -90 deg so its four grounded M2 holes",
+            "land on the plate's (+/-12.2, +/-15.7) mm access-hole pattern. Reference PCB thickness 3.0 mm (stack-up TBC).",
+        ],
+        [
+            "J1 pins 1, 2 = +5V -> VDD_5V_IN (X1 pins 49, 51, 53, 55); J1 pins 3, 4 = GND.",
+            "GND = all X1 GND pins, all X2 GND pins, H1-H4, J1 pins 3/4, C1.2 and C2.2; poured on F.Cu and B.Cu.",
+            "C1 = 10 uF 0805 and C2 = 100 nF 0603 on +5V. 5 V input: 4.9-5.5 V nominal, 6 V absolute maximum.",
+            "Outline: 45 deg rounded diamond, 4x R5 tip arcs + 4 edges, bbox 210 x 210 mm (Payload Standard AVP-M-001/-002).",
+            "Wire cut-outs: 35 x 15 mm ellipse at plate (0, +80) mm, 50 x 20 mm R5 slot at (0, -55) mm (AVP-M-004/-005).",
+            "MH1-MH4: 4x 3.0 mm NPTH at plate (+/-100, 0) and (0, +/-100) mm (AVP-M-006). The plate's 4x O6 access holes",
+            "(AVP-M-007) coincide with the 6X's own grounded M2 holes H1-H4 here; the 4x O2 stock-baseboard holes (AVP-M-008) are omitted.",
+            "All other X1/X2 pins are no-connect: the X2 signal pads exist on the PCB but carry no nets and no routing.",
+            "Reference only - NOT a complete PAB baseboard. Verify pin-1 orientation and fit on a physical 6X first.",
+        ],
+        root_uuid,
+        [
+            "Reference plain carrier: Avionics-Plate-shaped PCB, full PAB footprint, 5 V + GND only",
+            "Not a complete PAB baseboard; not hardware-validated",
+        ],
+        [
+            ("POWER INPUT (5 V, 6 V MAX)", 322.0, 94.0, 1.3, 0.18),
+            ("J1: 1,2 = +5V   3,4 = GND", 322.0, 128.0, 1.05, 0.15),
+            ("C1 10uF 0805", 357.0, 145.6, 1.05, 0.15),
+            ("C2 100nF 0603", 357.0, 175.6, 1.05, 0.15),
+            ("X2 pads carry no nets in this", 322.0, 192.0, 1.05, 0.15),
+            ("power-only reference carrier.", 322.0, 195.6, 1.05, 0.15),
+            ("PCB: 45 deg rounded diamond, 210 x 210 mm, R5 tips,", 322.0, 206.0, 1.05, 0.15),
+            ("3.0 mm reference thickness, 2 wire cut-outs,", 322.0, 209.6, 1.05, 0.15),
+            ("6X footprint rotated -90 deg on the plate frame.", 322.0, 213.2, 1.05, 0.15),
+            ("MH1-MH4: 3.0 mm NPTH at the 4 cardinal points (non-plated, not in BOM)", 36.0, 250.0, 1.05, 0.15),
+        ],
+        mh_value="MountingHole_3.0mm", mh_footprint=f"{LIB}:Pixhawk6X_MountingHole_M3_NPTH",
+        mh_description="3.0 mm NPTH mounting hole at an Avionics Plate cardinal point",
+    )
+
+    out.mkdir(parents=True, exist_ok=True)
+    sch_path = out / f"{project}.kicad_sch"
+    sch_path.write_text(sch.render(), encoding="utf-8", newline="\n")
+    netlist = schematic_netlist(sch_path)
+
+    # ---------------- PCB ----------------
+    board = pcbnew.NewBoard(str(out / f"{project}.kicad_pcb"))
+    board.SetCopperLayerCount(2)
+    board.GetDesignSettings().SetBoardThickness(mm(AV_THICKNESS))
+    add_avionics_plate_outline(board)
+    set_title_block(board, "Pixhawk 6X Avionics-Plate-shaped plain carrier (reference)", REV, COMPANY,
+                    ["Reference only - 5 V/GND power carrier shaped as the Payload Standard Avionics Plate",
+                     "210 x 210 mm R5 diamond, 2 wire cut-outs, 3.0 mm PCB ref; J1: 1,2=+5V 3,4=GND; 6 V max"])
+    ox, oy = AV_ORIGIN, AV_ORIGIN
+
+    u1 = add_fp(board, PRETTY, "Pixhawk6X_Carrier_Module", LIB, "U1", "Pixhawk6X_Carrier_Module", ox, oy)
+    # -90 deg: module +X (X1 side) points to board +Y = plate -Y (towards the slot cut-out);
+    # the module's four grounded holes land on the plate's (+/-12.2, +/-15.7) mm pattern.
+    u1.SetOrientationDegrees(270)
+    j1 = add_fp(board, STD_FP / "Connector_PinHeader_2.54mm.pretty", "PinHeader_2x02_P2.54mm_Vertical",
+                "Connector_PinHeader_2.54mm", "J1", "5V_IN", ox + 25.0, oy + 18.0)
+    c1 = add_fp(board, STD_FP / "Capacitor_SMD.pretty", "C_0805_2012Metric", "Capacitor_SMD",
+                "C1", "10uF", ox + 25.0, oy + 25.0)
+    c2 = add_fp(board, STD_FP / "Capacitor_SMD.pretty", "C_0603_1608Metric", "Capacitor_SMD",
+                "C2", "100nF", ox + 25.0, oy + 29.0)
+    for i, (px, py) in enumerate(AV_CARDINAL, start=1):
+        hx, hy = av_xy(px, py)
+        add_fp(board, PRETTY, "Pixhawk6X_MountingHole_M3_NPTH", LIB, f"MH{i}", "MountingHole_3.0mm",
+               hx, hy, ref_visible=False)
+
+    assign_pad_nets(board, netlist, [u1, j1, c1, c2])
+    gnd_net = board.FindNet("GND")
+    v5_net = board.FindNet("+5V")
+
+    x1_pads = {str(p.GetNumber()): (p.GetPosition().x / 1e6, p.GetPosition().y / 1e6) for p in u1.Pads()}
+    p49, p51, p53, p55 = (x1_pads[f"X1_{n}"] for n in (49, 51, 53, 55))
+    j1_pins = {str(p.GetNumber()): (p.GetPosition().x / 1e6, p.GetPosition().y / 1e6) for p in j1.Pads()}
+    c1_pads = {str(p.GetNumber()): (p.GetPosition().x / 1e6, p.GetPosition().y / 1e6) for p in c1.Pads()}
+    c2_pads = {str(p.GetNumber()): (p.GetPosition().x / 1e6, p.GetPosition().y / 1e6) for p in c2.Pads()}
+    # Tie bar along the rotated X1 odd column: pins 49..55 sit side by side along board X.
+    add_track(board, v5_net, pcbnew.F_Cu, [p49, p55], 0.2, "tie")
+    # 0.4 mm neck leaves pin 51 towards +Y (outside the DF40 body), turns right (+X) below the
+    # X1 pad row and passes between that row (pad edges at y = 122.79) and U1 hole H2
+    # (GND, pad top at y = 123.90; gap 0.41 / 0.30 mm), clears H2's pad at x = 124.0, then
+    # widens to the 1.0 mm bus up to board x = 131.0 and across to J1 pins 1-2 at y = 128.0.
+    neck_y = 123.4
+    wide_x = 125.6         # 1.0 mm cap reaches x = 125.1, 1.1 mm clear of H2's pad
+    bus_x = ox + 21.0      # 131.0: right of the 6X case envelope
+    add_track(board, v5_net, pcbnew.F_Cu, [p51, (p51[0], neck_y), (wide_x, neck_y)], 0.4, "neck")
+    add_track(board, v5_net, pcbnew.F_Cu, [(wide_x, neck_y), (bus_x, neck_y), (bus_x, j1_pins["1"][1]),
+                                            j1_pins["1"], j1_pins["2"]], 1.0, "bus")
+    add_track(board, v5_net, pcbnew.F_Cu, [(bus_x, j1_pins["1"][1]), (bus_x, c2_pads["1"][1])], 0.5, "capdrop")
+    add_track(board, v5_net, pcbnew.F_Cu, [(bus_x, c1_pads["1"][1]), c1_pads["1"]], 0.5, "cap0")
+    add_track(board, v5_net, pcbnew.F_Cu, [(bus_x, c2_pads["1"][1]), c2_pads["1"]], 0.5, "cap1")
+    # Full-board GND pours: the zone rectangle extends past the outline; KiCad clips the fill
+    # to the board outline and subtracts the wire cut-outs.
+    add_zone(board, gnd_net, pcbnew.F_Cu, 0.0, 0.0, 220.0, 220.0)
+    add_zone(board, gnd_net, pcbnew.B_Cu, 0.0, 0.0, 220.0, 220.0)
+
+    # silkscreen notes (plate-frame coordinates via av_xy; clear of cut-outs, pads and courtyards)
+    add_text(board, "PIXHAWK 6X AVIONICS-PLATE-SHAPED PLAIN CARRIER (REF)", *av_xy(0.0, -36.0), 1.35, 0.2)
+    add_text(board, "POWER + GND ONLY - NOT A COMPLETE PAB BASEBOARD - NOT HARDWARE-VALIDATED", *av_xy(0.0, -40.6), 0.95, 0.14)
+    add_text(board, "PAYLOAD STANDARD AVIONICS PLATE OUTLINE (REF)", *av_xy(0.0, 30.0), 1.2, 0.18)
+    add_text(board, "ROUNDED DIAMOND 210 x 210 R5 - WIRE CUTOUTS KEPT - 6X ROTATED -90 DEG", *av_xy(0.0, 26.2), 0.9, 0.13)
+    add_text(board, "J1: 1,2=+5V  3,4=GND", *av_xy(37.0, -14.0), 1.0, 0.15)
+    add_text(board, "5V IN 6V MAX", *av_xy(37.0, -17.2), 1.0, 0.15)
+
+    write_project_files(
+        out, project, "Pixhawk 6X Avionics-Plate-shaped plain carrier (reference)",
+        "# pixhawk6x-plain-avionics-plate - Avionics-Plate-shaped plain carrier (reference)\n\n"
+        "Generated by `tools/generate_kicad_carriers.py` with KiCad 8's `pcbnew`; see\n"
+        "[`docs/kicad.md`](../../../docs/kicad.md) for what this board is and is not.\n\n"
+        "Power-only plain carrier on the Payload Standard Avionics Plate outline: 45 deg rounded\n"
+        "diamond 210 x 210 mm with R5 tips, two wire cut-outs (35 x 15 mm ellipse at plate\n"
+        "(0, +80) mm; 50 x 20 mm R5 slot at (0, -55) mm), four 3.0 mm NPTH M3 cardinal holes at\n"
+        "(+/-100, 0) and (0, +/-100) mm, and the full-PAB `Pixhawk6X_Carrier_Module` footprint at\n"
+        "the plate centre rotated -90 deg so its four grounded M2 holes sit on the plate's\n"
+        "(+/-12.2, +/-15.7) mm access-hole pattern. 3.0 mm reference PCB thickness (stack-up\n"
+        "TBC). 5 V input on J1 (pins 1,2 = +5V; pins 3,4 = GND), C1 10 uF 0805, C2 100 nF 0603,\n"
+        "GND pours on F.Cu and B.Cu. All signal pins are no-connect. **Reference only - not a\n"
+        "complete PAB baseboard; not hardware-validated.**\n")
+    finalize_board(out, project, board, paper="A3")
+    print("wrote", out.relative_to(ROOT))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--only", choices=["plain-x1", "plain-pab"], action="append",
-                    help="build only the named carrier(s); default: both")
+    ap.add_argument("--only", choices=["plain-x1", "plain-pab", "plain-avionics-plate"], action="append",
+                    help="build only the named carrier(s); default: all three")
     args = ap.parse_args()
-    chosen = set(args.only) if args.only else {"plain-x1", "plain-pab"}
+    chosen = set(args.only) if args.only else {"plain-x1", "plain-pab", "plain-avionics-plate"}
     CARRIERS.mkdir(parents=True, exist_ok=True)
     if "plain-x1" in chosen:
         build_plain_x1()
     if "plain-pab" in chosen:
         build_plain_pab()
+    if "plain-avionics-plate" in chosen:
+        build_plain_avionics_plate()
 
 
 if __name__ == "__main__":

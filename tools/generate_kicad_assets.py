@@ -18,6 +18,7 @@ and writes (all deterministic, safe to re-run):
   kicad/Pixhawk6X.pretty/Pixhawk6X_Carrier_Module.kicad_mod      (X1 + X2 + holes)
   kicad/Pixhawk6X.pretty/Pixhawk6X_Carrier_Module_X1.kicad_mod   (X1 + holes, no X2)
   kicad/Pixhawk6X.pretty/Pixhawk6X_MountingHole_M2_Grounded.kicad_mod
+  kicad/Pixhawk6X.pretty/Pixhawk6X_MountingHole_M3_NPTH.kicad_mod
   kicad/Pixhawk6X.kicad_sym
   kicad/fp-lib-table, kicad/sym-lib-table
 
@@ -478,6 +479,22 @@ def make_mounting_hole_footprint() -> Footprint:
     return fp
 
 
+def make_mounting_hole_m3_npth_footprint() -> Footprint:
+    """3.0 mm NPTH through hole used at the four cardinal points of the Avionics-Plate-shaped carrier."""
+    name = "Pixhawk6X_MountingHole_M3_NPTH"
+    descr = (
+        "Non-plated M3 mounting hole matching the Payload Standard Avionics Plate cardinal holes: 3.0 mm NPTH "
+        "through hole (AVP-M-006: four holes at (+/-100, 0) and (0, +/-100) mm on the 210 x 210 mm rounded "
+        "diamond). Mechanical only, no net. Reference footprint - verify screw/standoff fit on hardware."
+    )
+    fp = Footprint(name, descr, "pixhawk 6x avionics plate mounting hole M3 NPTH 3.0mm", "exclude_from_pos_files exclude_from_bom",
+                   ref_prefix="REF**", ref_at=(0.0, -3.0), value_at=(0.0, 3.0))
+    fp.pad_npth(0.0, 0.0, 3.0)
+    fp.circle("F.Fab", 0, 0, 1.5, 0.1)
+    fp.circle("F.CrtYd", 0, 0, 1.75, 0.05)
+    return fp
+
+
 # --------------------------------------------------------------------------
 # Symbols
 # --------------------------------------------------------------------------
@@ -685,6 +702,7 @@ def main() -> None:
         make_module_footprint("FULL"),
         make_module_footprint("X1"),
         make_mounting_hole_footprint(),
+        make_mounting_hole_m3_npth_footprint(),
     ]
     for fp in fps:
         path = PRETTY / f"{fp.name}.kicad_mod"

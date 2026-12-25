@@ -1,0 +1,70 @@
+(footprint "Pixhawk6X_MountingHole_M3_NPTH"
+	(version 20240108)
+	(generator "pixhawk6x-reference")
+	(generator_version "1.0")
+	(layer "F.Cu")
+	(descr "Non-plated M3 mounting hole matching the Payload Standard Avionics Plate cardinal holes: 3.0 mm NPTH through hole (AVP-M-006: four holes at (+/-100, 0) and (0, +/-100) mm on the 210 x 210 mm rounded diamond). Mechanical only, no net. Reference footprint - verify screw/standoff fit on hardware.")
+	(tags "pixhawk 6x avionics plate mounting hole M3 NPTH 3.0mm")
+	(property "Reference" "REF**"
+		(at 0 -3 0)
+		(layer "F.SilkS")
+		(uuid "70b442d0-a26b-5862-8f8c-9596dbdda123")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Pixhawk6X_MountingHole_M3_NPTH"
+		(at 0 3 0)
+		(layer "F.Fab")
+		(uuid "aed8aec0-a053-55ce-8a68-aabc5ebce0d0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Footprint" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1083f561-c353-5e10-9627-562f942ae9c2")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2a32194d-3dc0-547c-aa7f-77ad77335c9f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Non-plated M3 mounting hole matching the Payload Standard Avionics Plate cardinal holes: 3.0 mm NPTH through hole (AVP-M-006: four holes at (+/-100, 0) and (0, +/-100) mm on the 210 x 210 mm rounded diamond). Mechanical only, no net. Reference footprint - verify screw/standoff fit on hardware."
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "90b00896-f5d2-5de2-9aef-ac2e2b763ce9")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr exclude_from_pos_files exclude_from_bom)
+	(pad "" np_thru_hole circle (at 0 0) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask") (uuid "f19566a6-65e3-5521-b910-73963db756b7"))
+	(fp_circle (center 0 0) (end 1.5 0) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab") (uuid "4dd1a1bc-4279-5cd4-82b0-6500b9a9573a"))
+	(fp_circle (center 0 0) (end 1.75 0) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") (uuid "258ccb38-f16c-54c3-93a2-63c1a73ea88c"))
+)

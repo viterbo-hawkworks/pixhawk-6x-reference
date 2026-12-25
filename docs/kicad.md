@@ -2,33 +2,37 @@
 
 **Status: REFERENCE assets generated 2026-12-25 and checked with KiCad 8.0.4. Not yet checked against physical hardware.** The pin-1 end/column is derived by mirroring the DS-010/DS-012 bottom view (see [`pab-interface.md`](pab-interface.md#reading-the-datasheet-drawings-without-getting-mirrored)); the X1/X2 X positions come from the official Holybro assembly STEP.
 
-This page covers the reusable KiCad library in [`kicad/`](../kicad/) and the two **reference plain carriers** built from it. They exist so downstream projects — first of all [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate) — can start from a correct 6X footprint/symbol instead of redrawing the DF40 land pattern.
+This page covers the reusable KiCad library in [`kicad/`](../kicad/) and the three **reference plain carriers** built from it: two compact 62 × 46 mm boards (X1-only and full PAB) and one **shaped as the Payload Standard Avionics Plate**. They exist so downstream projects — first of all [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate) — can start from a correct 6X footprint/symbol instead of redrawing the DF40 land pattern. All three are also rendered in the [3D viewer](viewer.md) (*Baseboard / carrier under the 6X* select; presets *KiCad X1*, *KiCad PAB*, *KiCad Avionics Plate*).
 
-- **Scope:** footprints, schematic symbols and two routed power-only plain carriers (X1-only and X1+X2).
-- **Not in scope:** a complete PAB baseboard (no power path, protection, ID EEPROM, USB, IO MCU, Ethernet, signal breakout or firmware), 3D models, or hardware validation.
+- **Scope:** footprints, schematic symbols and three routed power-only plain carriers (X1-only, full X1+X2, and the Avionics-Plate-shaped full-PAB carrier).
+- **Not in scope:** a complete PAB baseboard (no power path, protection, ID EEPROM, USB, IO MCU, Ethernet, signal breakout or firmware), footprint-embedded 3D models, or hardware validation.
 
 ## 1. What is in `kicad/`
 
 | Path | Contents |
 |---|---|
-| [`kicad/Pixhawk6X.pretty/`](../kicad/Pixhawk6X.pretty/) | Footprint library `Pixhawk6X` — 5 footprints (below) |
+| [`kicad/Pixhawk6X.pretty/`](../kicad/Pixhawk6X.pretty/) | Footprint library `Pixhawk6X` — 6 footprints (below) |
 | [`kicad/Pixhawk6X.kicad_sym`](../kicad/Pixhawk6X.kicad_sym) | Symbol library `Pixhawk6X` — 5 symbols (below) |
 | [`kicad/fp-lib-table`](../kicad/fp-lib-table), [`kicad/sym-lib-table`](../kicad/sym-lib-table) | Library tables for using `kicad/` itself as a KiCad project |
-| [`kicad/carriers/pixhawk6x-plain-x1/`](../kicad/carriers/pixhawk6x-plain-x1/) | Reference plain carrier: **X1-only**, 5 V + GND routed |
-| [`kicad/carriers/pixhawk6x-plain-pab/`](../kicad/carriers/pixhawk6x-plain-pab/) | Reference plain carrier: **full PAB (X1 + X2)**, 5 V + GND routed, X2 signals unrouted |
+| [`kicad/carriers/pixhawk6x-plain-x1/`](../kicad/carriers/pixhawk6x-plain-x1/) | Reference plain carrier: **X1-only**, 62 × 46 mm, 5 V + GND routed |
+| [`kicad/carriers/pixhawk6x-plain-pab/`](../kicad/carriers/pixhawk6x-plain-pab/) | Reference plain carrier: **full PAB (X1 + X2)**, 62 × 46 mm, 5 V + GND routed, X2 signals unrouted |
+| [`kicad/carriers/pixhawk6x-plain-avionics-plate/`](../kicad/carriers/pixhawk6x-plain-avionics-plate/) | Reference plain carrier: **Avionics-Plate-shaped**, 210 × 210 mm rounded diamond, wire cut-outs, M3 cardinal holes, 3.0 mm reference PCB, full PAB (X1 + X2) rotated −90°, 5 V + GND routed |
 | [`tools/generate_kicad_assets.py`](../tools/generate_kicad_assets.py) | Generates the footprints, symbols and library tables from `reference/` |
-| [`tools/generate_kicad_carriers.py`](../tools/generate_kicad_carriers.py) | Generates both carrier projects (schematic, PCB, project files) with KiCad's `pcbnew` |
-| [`tools/check_kicad.py`](../tools/check_kicad.py) | Validation: footprints, symbols, ERC, netlist, DRC + schematic parity; writes [`reports/kicad-validation.json`](../reports/kicad-validation.json) |
+| [`tools/generate_kicad_carriers.py`](../tools/generate_kicad_carriers.py) | Generates all three carrier projects (schematic, PCB, project files) with KiCad's `pcbnew` |
+| [`tools/generate_kicad_carrier_glb.py`](../tools/generate_kicad_carrier_glb.py) | Builds `models/kicad_plain_carriers.glb` (the viewer's 3D models) from the three generated `.kicad_pcb` files |
+| [`tools/check_kicad.py`](../tools/check_kicad.py) | Validation: footprints, symbols, ERC, netlist, DRC + schematic parity, board structure and the carrier GLB; writes [`reports/kicad-validation.json`](../reports/kicad-validation.json) |
 | [`tools/render_kicad_previews.py`](../tools/render_kicad_previews.py) | Renders the preview images in [`docs/images/`](images/) |
-| [`tools/kicad_sexp.py`](../tools/kicad_sexp.py) | Small S-expression reader/writer shared by the generator and checker |
+| [`tools/kicad_sexp.py`](../tools/kicad_sexp.py) | Small S-expression reader/writer shared by the generators and checker |
 
 Regenerate everything from the machine-readable data in [`reference/`](../reference/):
 
 ```powershell
 python tools\generate_kicad_assets.py
 & 'C:\Program Files\KiCad\8.0\bin\python.exe' tools\generate_kicad_carriers.py
+python tools\generate_kicad_carrier_glb.py     # models/kicad_plain_carriers.glb (needs numpy + pygltflib)
 & 'C:\Program Files\KiCad\8.0\bin\python.exe' tools\check_kicad.py
-python tools\render_kicad_previews.py   # optional: needs pymupdf + pillow
+python tools\render_kicad_previews.py          # optional: needs pymupdf + pillow
+python ..\..\hardware-viewer\tools\build_viewer.py viewer.json   # rebuild docs/index.html after the GLB changes
 ```
 
 ## 2. Orientation contract (read this first)
@@ -59,6 +63,7 @@ Everything is drawn in **carrier top view, carrier component side up**, with the
 | `Pixhawk6X_Carrier_Module` | 154 SMD + 4 PTH | **Full-PAB composite**: module PCB outline, X1 pads `X1_1..X1_100`, X2 pads `X2_1..X2_50`, four grounded M2 holes `H1..H4`. Origin = module PCB centre. |
 | `Pixhawk6X_Carrier_Module_X1` | 104 SMD + 4 PTH | **X1-only composite**: same as above without the X2 land pattern (for carriers that deliberately omit X2). |
 | `Pixhawk6X_MountingHole_M2_Grounded` | 1 PTH (`H1`) | One grounded M2 hole (2.0 mm drill, 3.6 mm pad), for use alongside the standalone X1/X2 footprints. |
+| `Pixhawk6X_MountingHole_M3_NPTH` | 1 NPTH | Non-plated **3.0 mm** hole matching the Payload Standard Avionics Plate cardinal holes (AVP-M-006); mechanical only (excluded from BOM/pos files), no net. Used by the Avionics-Plate-shaped carrier at plate (±100, 0) / (0, ±100) mm. |
 
 **DF40HC land pattern** (Hirose DF40 catalog, Jan. 2025, p. 10 *Recommended PCB Pattern*, DF40HC without retention tab; DF40 Series Guideline ETAD-H1015-00 §1.2.1):
 
@@ -111,46 +116,66 @@ The geometry was generated from the Hirose data and cross-checked against the la
    - Do not route other signals in the DF40 mated-terminal zone (the Hirose `Y = 0.92 mm MAX` keep-clear).
    - Pads are 0.20 × 0.70 mm on 0.40 mm pitch with a 0.20 mm edge-to-edge gap: a 0.2 mm netclass clearance is at the limit; the plain carriers use 0.2 mm and pass KiCad 8 DRC, but any finer rule needs a fab capability check.
 
-5. **Payload Standard Avionics Plate note.** In [`payload-standard`](https://github.com/viterbo-hawkworks/payload-standard) §5, the Avionics Plate has 4 × Ø6.0 mm access holes at **(±12.2, ±15.7) mm** (`AVP-M-007`) "if a 6X sits on a baseboard above this plate", and 4 × Ø2.0 mm holes at (±21.5, −26.0) / (±21.5, +32.0) mm (`AVP-M-008`) for the stock Holybro baseboard. The Ø6 pattern is exactly the 6X module hole pattern (±15.7, ±12.2) **rotated 90°**. So a carrier or plate that wants the 6X mounting screws to line up with those access holes must rotate the module footprint by 90° relative to the plate frame (or choose the plate holes to suit the unrotated carrier). Whether a future `avionics-plate` PCB replaces the mechanical plate or stacks on it is still open (see [`open-questions.md`](open-questions.md)).
+5. **Payload Standard Avionics Plate note — and the Avionics-Plate-shaped carrier.** In [`payload-standard`](https://github.com/viterbo-hawkworks/payload-standard) §5, the Avionics Plate has 4 × Ø6.0 mm access holes at **(±12.2, ±15.7) mm** (`AVP-M-007`) "if a 6X sits on a baseboard above this plate", and 4 × Ø2.0 mm holes at (±21.5, −26.0) / (±21.5, +32.0) mm (`AVP-M-008`) for the stock Holybro baseboard. The Ø6 pattern is exactly the 6X module hole pattern (±15.7, ±12.2) **rotated 90°**. So a carrier or plate that wants the 6X mounting screws to line up with those access holes must rotate the module footprint by 90° relative to the plate frame (or choose the plate holes to suit the unrotated carrier). [`pixhawk6x-plain-avionics-plate`](../kicad/carriers/pixhawk6x-plain-avionics-plate/) does exactly that: its board outline, wire cut-outs, cardinal M3 holes and thickness follow the Payload Standard Avionics Plate, with the 6X footprint **rotated −90°** in the plate frame so its four grounded M2 holes land on the (±12.2, ±15.7) mm pattern (replacing the Ø6 access holes; the stock-baseboard Ø2 holes are omitted). Whether a future `avionics-plate` PCB replaces the mechanical plate or stacks on it is still open (see [`open-questions.md`](open-questions.md)).
 
 6. **If hardware disagrees with the pin-1 orientation**, rotate both DF40 footprints (or only their pad-number assignment) by 180° in place; do not flip the composite footprint to the bottom layer. The generator is the place to make that change, so the library and both carriers stay in step.
 
 ## 6. Reference plain carriers
 
-Both are **62 × 46 mm, 2-layer, 1.6 mm** KiCad 8 projects with the module footprint at board-local **(28.0, 23.0) mm**, four M3 NPTH corner holes at (4, 4), (58, 4), (4, 42), (58, 42), and **only two nets**: `+5V` and `GND`.
+Three **power-and-ground-only** carrier projects, all generated by `tools/generate_kicad_carriers.py` from the `Pixhawk6X` library. Every carrier has an A3 schematic (full-PAB symbols U1, J1 2×02 5 V header, C1, C2, MH1–MH4) and a KiCad PCB; the schematic netlist drives the PCB pad nets.
 
-| Project | Module footprint | Power input | Caps | Nets and pin counts |
-|---|---|---|---|---|
-| `pixhawk6x-plain-x1` | `Pixhawk6X_Carrier_Module_X1` (X1 only) | `J1` 1×02 2.54 mm header: 1 = +5V, 2 = GND | `C1` 10 µF 0805 | `+5V` (6), `GND` (35), 67 single-pin no-connect nets |
-| `pixhawk6x-plain-pab` | `Pixhawk6X_Carrier_Module` (X1 + X2) | `J1` 2×02 2.54 mm header: 1, 2 = +5V; 3, 4 = GND | `C1` 10 µF 0805, `C2` 100 nF 0603 | `+5V` (8), `GND` (51), 103 single-pin no-connect nets |
+| Project | Board shape / size | Module footprint | Power input | Caps | Nets and pin counts |
+|---|---|---|---|---|---|
+| `pixhawk6x-plain-x1` | 62 × 46 mm rectangle, 2 layers, 1.6 mm | `Pixhawk6X_Carrier_Module_X1` (X1 only), at (28, 23) mm, rotation 0 | `J1` 1×02 2.54 mm header: 1 = +5V, 2 = GND | `C1` 10 µF 0805 | `+5V` (6), `GND` (35), 67 single-pin no-connect nets |
+| `pixhawk6x-plain-pab` | 62 × 46 mm rectangle, 2 layers, 1.6 mm | `Pixhawk6X_Carrier_Module` (X1 + X2), at (28, 23) mm, rotation 0 | `J1` 2×02 2.54 mm header: 1, 2 = +5V; 3, 4 = GND | `C1` 10 µF 0805, `C2` 100 nF 0603 | `+5V` (8), `GND` (51), 103 single-pin no-connect nets |
+| **`pixhawk6x-plain-avionics-plate`** | **210 × 210 mm rounded 45° diamond (R5 tips), 2 layers, 3.0 mm reference PCB** | `Pixhawk6X_Carrier_Module` (X1 + X2), at plate centre (board 110, 110) mm, **rotation −90°** | `J1` 2×02 2.54 mm header: 1, 2 = +5V; 3, 4 = GND | `C1` 10 µF 0805, `C2` 100 nF 0603 | `+5V` (8), `GND` (51), 103 single-pin no-connect nets |
 
-**Electrical design (identical in both):**
+### Compact carriers (`pixhawk6x-plain-x1`, `pixhawk6x-plain-pab`)
+
+Both are **62 × 46 mm, 2-layer, 1.6 mm** boards with the module footprint at board-local **(28.0, 23.0) mm**, four M3 NPTH corner holes at (4, 4), (58, 4), (4, 42), (58, 42), and **only two nets**: `+5V` and `GND`.
 
 - `+5V` feeds `VDD_5V_IN` on X1 pins 49/51/53/55: a 0.2 mm tie bar links those four pads, a 0.4 mm neck leaves pin 51 to the right, then a **1.0 mm** trace runs to the header `+5V` pins and a 0.5 mm branch feeds the capacitor `+5V` pads. On `plain-pab` the two header `+5V` pins are tied with 1.0 mm.
 - `GND` is a full-board pour on **F.Cu and B.Cu** (inset 0.5 mm from the board edge, solid pad connections). It connects every X1 GND pad (and every X2 GND pad on `plain-pab`), the four grounded holes `H1–H4` and the header/capacitor GND pins; the PTH holes also stitch the two pours together.
 - No vias are needed. The board silkscreen states what it is: `PLAIN CARRIER (REF)` and `NOT A COMPLETE PAB BASEBOARD`.
 
-**X1-only plain carrier** — [`kicad/carriers/pixhawk6x-plain-x1/`](../kicad/carriers/pixhawk6x-plain-x1/)
-
 ![X1-only plain carrier PCB](images/kicad-plain-x1-pcb.png)
-
-**Full-PAB plain carrier** — [`kicad/carriers/pixhawk6x-plain-pab/`](../kicad/carriers/pixhawk6x-plain-pab/)
 
 ![Full-PAB plain carrier PCB](images/kicad-plain-pab-pcb.png)
 
-Full-PAB schematic preview (A3 sheet; the X1-only sheet is A4): [`kicad-plain-pab-sch.png`](images/kicad-plain-pab-sch.png), [`kicad-plain-x1-sch.png`](images/kicad-plain-x1-sch.png).
+### Avionics-Plate-shaped carrier (`pixhawk6x-plain-avionics-plate`)
 
-**What the carriers are not.** They are **power-and-ground hookup references, not working PAB baseboards**. They have no power-path selector or input protection (the 5 V input must already be a clean 4.9–5.5 V rail; 6 V is the module's absolute maximum), no current-limited 5 V switches, no baseboard ID EEPROM or ID resistor, no USB, no debug connector, no IO MCU, no Ethernet PHY, CAN transceivers, RC input or PWM connectors, and no signal routing or breakout at all. On `plain-pab` the X2 pads exist on the PCB but carry only no-connect nets (GND excepted). The only purpose is to show the footprint placement, the pin-1 orientation, the grounded-hole hookup and a DRC-clean starting layout. **Do not fabricate as a complete carrier without adding the rest of the PAB baseboard blocks** ([`carrier-design.md`](carrier-design.md)).
+This board **is shaped as the Payload Standard Avionics Plate** ([`payload-standard`](https://github.com/viterbo-hawkworks/payload-standard) §5) so it can replace a stock baseboard directly on the Avionics Plate stack:
 
-**Bill of materials (both carriers):**
+| Feature | Value | Payload Standard reference |
+|---|---|---|
+| Outline | 45° rounded diamond, bbox **210 × 210 mm**, R5 tip arcs centred at plate (±100, 0) / (0, ±100) mm, tips reaching ±105 mm on the axes; straight sides are the outer common tangents (x ± y = 107.071 mm) | AVP-M-001 |
+| Thickness | **3.0 mm** reference PCB (`(general (thickness 3.0))`; 2 copper layers) — stack-up TBC for fabrication | AVP-M-002 (reference 3.00 mm plate at z = 11..14 mm) |
+| Wire cut-out 1 | **35 × 15 mm ellipse** at plate (0, +80) mm (board (110, 30) mm), closed Edge.Cuts loop of 72 segments | AVP-M-004 |
+| Wire cut-out 2 | **50 × 20 mm, R5 rounded-rectangle slot** at plate (0, −55) mm (board (110, 165) mm), 4 lines + 4 arcs | AVP-M-005 |
+| Mounting holes `MH1–MH4` | 4 × **Ø3.0 mm NPTH** at plate (+100, 0), (0, +100), (−100, 0), (0, −100) mm (`Pixhawk6X_MountingHole_M3_NPTH`) | AVP-M-006 |
+| Module footprint | `Pixhawk6X_Carrier_Module` at the plate centre, **rotated −90°**: module +X (X1 side) points to plate −Y, toward the slot cut-out. The four grounded M2 holes `H1–H4` land at plate **H1 (+12.2, +15.7)**, **H2 (+12.2, −15.7)**, **H3 (−12.2, +15.7)**, **H4 (−12.2, −15.7)** mm | replaces the Ø6 access holes of AVP-M-007 |
+| Stock-baseboard holes | Omitted — the 4 × Ø2.0 mm holes at (±21.5, −26.0) / (±21.5, +32.0) mm are only for bolting a stock Holybro baseboard onto a plate | AVP-M-008 (not applicable) |
+| Power | `J1` 2×02 header at plate (25, −18) mm (pins 1, 2 = +5V; 3, 4 = GND), `C1` 10 µF 0805 at (25, −25) mm, `C2` 100 nF 0603 at (25, −29) mm, GND pours on F.Cu and B.Cu clipped to the outline and wire cut-outs | — |
+
+`+5V` leaves the side-by-side X1 pads 49–55 (rotated onto one row at board y = 122.44 mm): a 0.2 mm tie bar across pins 49..55, a 0.4 mm neck down from pin 51, a 0.4 mm run passing between the X1 pad row and the grounded hole H2 (clearances 0.41 / 0.30 mm), then a **1.0 mm** bus (x = 125.6 → 131.0 mm, then to `J1` pins 1–2 at y = 128.0 mm) and 0.5 mm capacitor branches. The zones are plain rectangles larger than the board; KiCad's zone filler clips them to the board outline and subtracts the two cut-outs when the board is loaded with its project file (that is why the fill step reloads the saved board — the committed pours follow the diamond exactly and leave the cut-outs empty).
+
+Plate-frame coordinates (X across, Y depth, Y up) map to the KiCad board (Y down) as `X_k = 110 + X_p`, `Y_k = 110 − Y_p`; the viewer model maps them to the stack frame as `X = 3.0 − Y_p`, `Z = −X_p`, the same placement as the recovered Avionics Plate in `models/payload_standard_stack.glb`.
+
+![Avionics-Plate-shaped plain carrier PCB](images/kicad-plain-avionics-plate-pcb.png)
+
+Schematic previews: [`kicad-plain-x1-sch.png`](images/kicad-plain-x1-sch.png), [`kicad-plain-pab-sch.png`](images/kicad-plain-pab-sch.png), [`kicad-plain-avionics-plate-sch.png`](images/kicad-plain-avionics-plate-sch.png). The 3D viewer shows the carriers under the 6X via the *Baseboard / carrier* select (presets *KiCad X1*, *KiCad PAB*, *KiCad Avionics Plate*) — see [`viewer.md`](viewer.md).
+
+**What the carriers are not.** They are **power-and-ground hookup references, not working PAB baseboards**. They have no power-path selector or input protection (the 5 V input must already be a clean 4.9–5.5 V rail; 6 V is the module's absolute maximum), no current-limited 5 V switches, no baseboard ID EEPROM or ID resistor, no USB, no debug connector, no IO MCU, no Ethernet PHY, CAN transceivers, RC input or PWM connectors, and no signal routing or breakout at all. On `plain-pab` and `plain-avionics-plate` the X2 pads exist on the PCB but carry only no-connect nets (GND excepted). The only purposes are to show the footprint placement, the pin-1 orientation, the grounded-hole hookup, the Avionics Plate outline option and a DRC-clean starting layout. **Do not fabricate as a complete carrier without adding the rest of the PAB baseboard blocks** ([`carrier-design.md`](carrier-design.md)).
+
+**Bill of materials (all three carriers):**
 
 | Ref | Value | Footprint (KiCad standard library unless noted) | Notes |
 |---|---|---|---|
-| `U1` | 6X module socket footprint | `Pixhawk6X:Pixhawk6X_Carrier_Module` / `_X1` | Not a purchased part: the Pixhawk 6X module mounts above it on two Hirose DF40HC(3.0) receptacles (X1, and X2 on `plain-pab`) and M2 standoffs through `H1–H4`. Mate at 3.0 mm. The carrier-side receptacle part numbers are `DF40HC(3.0)-100DS-0.4V(58)` and `DF40HC(3.0)-50DS-0.4V(51)`; ordering/suffix details TBC. |
-| `J1` | `5V_IN` | `Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical` (`plain-x1`) or `PinHeader_2x02_P2.54mm_Vertical` (`plain-pab`) | 5 V input, 6 V absolute maximum; pinout is on the silkscreen |
+| `U1` | 6X module socket footprint | `Pixhawk6X:Pixhawk6X_Carrier_Module` (full PAB) or `Pixhawk6X:Pixhawk6X_Carrier_Module_X1` (`plain-x1`) | Not a purchased part: the Pixhawk 6X module mounts above it on two Hirose DF40HC(3.0) receptacles (X1, and X2 on the full-PAB carriers) and M2 standoffs through `H1–H4`. Mate at 3.0 mm. The carrier-side receptacle part numbers are `DF40HC(3.0)-100DS-0.4V(58)` and `DF40HC(3.0)-50DS-0.4V(51)`; ordering/suffix details TBC. |
+| `J1` | `5V_IN` | `Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical` (`plain-x1`) or `PinHeader_2x02_P2.54mm_Vertical` (`plain-pab`, `plain-avionics-plate`) | 5 V input, 6 V absolute maximum; pinout is on the silkscreen |
 | `C1` | 10 µF | `Capacitor_SMD:C_0805_2012Metric` | Bulk capacitor on +5V (16 V+ X5R/X7R; no specific part number chosen) |
-| `C2` | 100 nF | `Capacitor_SMD:C_0603_1608Metric` | `plain-pab` only |
-| `MH1–MH4` | MountingHole | `MountingHole:MountingHole_3.2mm_M3` | M3 NPTH corner holes, excluded from BOM |
+| `C2` | 100 nF | `Capacitor_SMD:C_0603_1608Metric` | Full-PAB carriers only |
+| `MH1–MH4` | MountingHole | `MountingHole:MountingHole_3.2mm_M3` (`plain-x1`, `plain-pab`: M3 corner holes) or `Pixhawk6X:Pixhawk6X_MountingHole_M3_NPTH` (`plain-avionics-plate`: 3.0 mm cardinal holes) | NPTH mechanical holes, excluded from BOM |
 
 ## 7. Validation
 
@@ -158,30 +183,33 @@ Full-PAB schematic preview (A3 sheet; the X1-only sheet is A4): [`kicad-plain-pa
 
 | Check | Result (KiCad 8.0.4) |
 |---|---|
-| **Total: all 77 checks in `tools/check_kicad.py`** | **77 of 77 passed** |
-| Footprints load; DF40 pad size/pitch/columns/span/pin-1 orientation; composite offsets vs geometry JSON; grounded holes; courtyards; case envelope | passed |
+| **Total: all 120 checks in `tools/check_kicad.py`** | **120 of 120 passed** |
+| Footprints load; DF40 pad size/pitch/columns/span/pin-1 orientation; composite offsets vs geometry JSON; grounded holes; courtyards; case envelope; six expected footprint files | passed |
 | Symbol library pins/names/default footprints vs CSVs; `kicad-cli sym upgrade` accepts `Pixhawk6X.kicad_sym` | passed |
 | `pixhawk6x-plain-x1`: ERC `--severity-all` | **0 violations** |
 | `pixhawk6x-plain-x1`: DRC `--severity-all --schematic-parity` | **0 violations, 0 unconnected items, 0 parity issues** |
-| `pixhawk6x-plain-x1`: netlist | `+5V` 6 pins, `GND` 35 pins, 67 single-pin `unconnected-(U1-…)` nets |
-| `pixhawk6x-plain-pab`: ERC `--severity-all` | **0 violations** |
-| `pixhawk6x-plain-pab`: DRC `--severity-all --schematic-parity` | **0 violations, 0 unconnected items, 0 parity issues** |
-| `pixhawk6x-plain-pab`: netlist | `+5V` 8 pins, `GND` 51 pins, 103 single-pin `unconnected-(U1-…)` nets |
-| Board structure (pcbnew): U1 at (28, 23) mm, 62 × 46 mm outline, pad nets equal to netlist, 1.0 mm `+5V` trace, filled GND pours on F.Cu and B.Cu | passed for both |
+| `pixhawk6x-plain-x1`: netlist / structure | `+5V` 6 pins, `GND` 35 pins, 67 single-pin nets; U1 at (28, 23), 62 × 46 mm, 1.6 mm |
+| `pixhawk6x-plain-pab`: ERC / DRC | **0 violations** / **0 violations, 0 unconnected, 0 parity** |
+| `pixhawk6x-plain-pab`: netlist / structure | `+5V` 8 pins, `GND` 51 pins, 103 single-pin nets; U1 at (28, 23), 62 × 46 mm, 1.6 mm |
+| `pixhawk6x-plain-avionics-plate`: ERC `--severity-all` | **0 violations** |
+| `pixhawk6x-plain-avionics-plate`: DRC `--severity-all --schematic-parity` | **0 violations, 0 unconnected items, 0 parity issues** |
+| `pixhawk6x-plain-avionics-plate`: netlist / structure | `+5V` 8 pins, `GND` 51 pins, 103 single-pin nets; 210 × 210 mm, 3.0 mm thick, U1 at (110, 110) rotation 270° (−90°); grounded holes at plate (±12.2, ±15.7); Edge.Cuts = 8 outer items + 72 ellipse segments + 8 slot items; ellipse 35 × 15 at plate (0, +80); slot 50 × 20 at plate (0, −55); 4× 3.0 mm NPTH cardinal holes; GND pours clipped to the outline (F.Cu 21,362 mm², B.Cu 21,470 mm²) |
+| Board structure (pcbnew, all carriers): pad nets equal to netlist, 1.0 mm `+5V` trace (widths 0.2 / 0.4 / 0.5 / 1.0 mm), filled GND pours on F.Cu and B.Cu | passed |
+| `models/kicad_plain_carriers.glb`: valid glTF 2, unique node names, triangles with matching POSITION/NORMAL counts, stack-frame bounds for `kicad_carrier_x1` / `kicad_carrier_pab` (X −25..37, Y 0.40..2.07, Z −23..23 mm) and `kicad_carrier_avionics_plate` (X −102..108, Y −1.0..2.07, Z −105..105 mm) | passed (12,709 triangles, 930,540 bytes) |
 
 Notes:
 
-- The checker exports the schematic netlist with `kicad-cli` and assigns every PCB pad net from it, so the board and schematic are guaranteed to agree, including the single-pin `unconnected-(U1-<pin>-Pad<pad>)` nets KiCad creates for no-connect pins. That is why `--schematic-parity` is clean without exceptions.
-- `M3` mounting holes appear in both schematic and PCB (as `Mechanical:MountingHole` symbols) so footprint parity passes; they are non-plated, excluded from the BOM, and have no net.
+- The checker exports the schematic netlist with `kicad-cli` and checks that every PCB pad net matches it, including the single-pin `unconnected-(U1-<pin>-Pad<pad>)` nets KiCad creates for no-connect pins. That is why `--schematic-parity` is clean without exceptions; the generator assigns pad nets from the same exported netlist.
+- Mounting holes appear in both schematic and PCB (as `Mechanical:MountingHole` symbols with the matching footprint) so footprint parity passes; they are non-plated, excluded from the BOM, and have no net.
 - The boards were generated and verified with **KiCad 8.0.4**. KiCad 9 was not available here; the files use KiCad 8 formats and will be upgraded on first save in newer versions.
-- The `.kicad_prl` local-settings files created by KiCad/Python runs are git-ignored. `reports/` and the preview images are generated.
+- The `.kicad_prl` local-settings files created by KiCad/Python runs are git-ignored. `reports/` and the preview images are generated. Regenerating the `.kicad_pcb` files can jitter a few poured-zone vertices in the last decimals; re-run `check_kicad.py` after any regeneration.
 
 ## 8. Not included yet / next steps
 
-- **No 3D models.** No footprint has a 3D model assigned. The official Holybro 6X STEP is not redistributed here (see [`rights.md`](rights.md)); a simple first-party STEP of the module envelope/receptacles could be added later if a KiCad 3D preview is wanted.
+- **No 3D model inside the footprint files.** The footprints assign no 3D model and contain no Holybro geometry; instead `tools/generate_kicad_carrier_glb.py` builds `models/kicad_plain_carriers.glb` from the three generated KiCad boards for the 3D viewer (board body + cut-outs, F.Cu tracks, pads, drills, F.SilkS graphics; ground pours and silkscreen text are not meshed). A first-party STEP of the module envelope/receptacles could be added later if a KiCad 3D preview is wanted.
 - **No signal breakout or functional baseboard blocks.** Those remain design work for `avionics-plate` (and [`carrier-design.md`](carrier-design.md) lists the blocks).
-- **No hardware validation.** Pin-1 orientation, standoff/screw fit (M2), the 3.0 mm stack, solder paste/pad finish, and the DF40 land pattern all need checking against a physical module and the chosen fab's DFM rules before ordering.
-- **No license decision.** The `kicad/` content is this repo's own generated work and shares the repo's "no license chosen yet" status. It derives only from published facts (DS-010 pin names, Hirose land-pattern dimensions, DS-010/DS-012 module geometry).
-- **`avionics-plate` has not adopted the library yet.** Its README points here; that repo is still a recovery stub and should add the library tables/paths once it has a KiCad project to put them in.
+- **No hardware validation.** Pin-1 orientation, standoff/screw fit (M2, and M3 at the four cardinal holes), the 3.0 mm stack, the 3.0 mm Avionics-Plate-shaped PCB thickness, solder paste/pad finish and the DF40 land pattern all need checking against a physical module, the recovered plate and the chosen fab's DFM rules before ordering.
+- **`avionics-plate` has not adopted the library yet.** Its README points here; that repo is still a recovery stub and should add the library tables/paths and decide whether the PCB replaces or stacks on the mechanical plate.
+- **No license decision.** The `kicad/` content and `models/kicad_plain_carriers.glb` are this repo's own generated work and share the repo's "no license chosen yet" status. They derive only from published facts (DS-010 pin names, Hirose land-pattern dimensions, DS-010/DS-012 module geometry, Payload Standard Avionics Plate outline) and this repo's own boards.
 
-See ADR [`0005`](decisions/0005-kicad-footprints-and-reference-carriers.md) for the decision record.
+See ADR [`0005`](decisions/0005-kicad-footprints-and-reference-carriers.md) (library + plain carriers) and [`0006`](decisions/0006-avionics-plate-carrier-and-viewer.md) (Avionics-Plate-shaped carrier and KiCad carriers in the 3D viewer).
